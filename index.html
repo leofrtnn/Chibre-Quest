@@ -2479,6 +2479,197 @@ html.reduce-motion .fx6-dust { display: none; }
 .evo9-anim.s4 .ea-ring { display: none; }
 
 </style>
+  <style>
+/* =========================================================
+   SLIPLAND V10 — lobby, pastilles, barres en forme de bite (proportions fixes), objets, inventaire, invocation
+   ========================================================= */
+:root {
+  /* silhouette 6:1 — deux bourses à gauche, tige, gland bien dessiné à droite */
+  --bite10: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 40'%3E%3Ccircle cx='15' cy='25' r='14'/%3E%3Ccircle cx='33' cy='26.5' r='13'/%3E%3Crect x='28' y='9' width='176' height='22' rx='11'/%3E%3Cpath d='M190 5 C 214 2 237 9 237 20 C 237 31 214 38 190 35 C 196 26 196 14 190 5 Z'/%3E%3C/svg%3E");
+  --bite10-det: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 40'%3E%3Cpath d='M190 6 C 196 15 196 25 190 34' fill='none' stroke='%23000' stroke-opacity='.45' stroke-width='2.4'/%3E%3Cpath d='M231 17 q 3 3 0 6' fill='none' stroke='%23000' stroke-opacity='.5' stroke-width='1.8' stroke-linecap='round'/%3E%3Cpath d='M24 16 q 2 10 0 22' fill='none' stroke='%23000' stroke-opacity='.3' stroke-width='1.6'/%3E%3Crect x='40' y='12' width='140' height='4' rx='2' fill='%23fff' fill-opacity='.35'/%3E%3Cellipse cx='212' cy='12' rx='10' ry='3' fill='%23fff' fill-opacity='.45'/%3E%3Ccircle cx='10' cy='19' r='3' fill='%23fff' fill-opacity='.35'/%3E%3C/svg%3E");
+  /* version fine (12:1) pour les petites jauges */
+  --bite10m: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 20'%3E%3Ccircle cx='9' cy='12.5' r='7.5'/%3E%3Ccircle cx='19' cy='13.5' r='7'/%3E%3Crect x='16' y='5' width='196' height='10' rx='5'/%3E%3Cpath d='M204 2 C 222 0 238 5 238 10 C 238 15 222 20 204 18 C 208 13 208 7 204 2 Z'/%3E%3C/svg%3E");
+  --bite-ink: #1a0f22;
+}
+
+/* ---------- barres en forme de bite : proportions fixes, remplissage à l'intérieur ---------- */
+.hpbar, .bb-bar, .cm-bar, .sp-bar, .bite10 {
+  -webkit-mask: var(--bite10) center / 100% 100% no-repeat !important; mask: var(--bite10) center / 100% 100% no-repeat !important;
+  aspect-ratio: 6 / 1; height: auto !important; border: 0 !important; border-radius: 0 !important; position: relative; overflow: hidden; background: #2a1b2e !important;
+}
+.gbar, .oc-bar, .bite10m {
+  -webkit-mask: var(--bite10m) center / 100% 100% no-repeat !important; mask: var(--bite10m) center / 100% 100% no-repeat !important;
+  aspect-ratio: 12 / 1; height: auto !important; border: 0 !important; border-radius: 0 !important; position: relative; background: rgba(255,255,255,.18) !important;
+}
+.hpbar::after, .bb-bar::after, .cm-bar::after, .sp-bar::after, .bite10::after { content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 3; background: var(--bite10-det) center / 100% 100% no-repeat !important; }
+.gbar::after, .oc-bar::after, .bite10m::after { display: none; }
+/* contour noir de la silhouette, posé sur le parent (le masque ne coupe pas le contour) */
+.u-info, .bb-wrap, .cm-barw, .sp-box, .b10w { filter: drop-shadow(1.2px 0 0 var(--bite-ink)) drop-shadow(-1.2px 0 0 var(--bite-ink)) drop-shadow(0 1.2px 0 var(--bite-ink)) drop-shadow(0 -1.2px 0 var(--bite-ink)); }
+.b-field .hpbar { margin-top: 2px; }
+.b-field .hpbar .hptext, .hpbar .hptext { left: 14%; right: 18%; text-align: center; z-index: 4; font-size: clamp(9px, 2.8vw, 12px); line-height: 1; top: 50%; transform: translateY(-50%); bottom: auto; }
+.hpfill, .hpghost, .hpshield { top: 0; bottom: 0; }
+.hpfill { background: linear-gradient(180deg, #a6ff8f, #3fd457 55%, #1f9c38) !important; }
+.hpfill.mid { background: linear-gradient(180deg, #fff09a, #f3b72c 55%, #c98612) !important; }
+.hpfill.low { background: linear-gradient(180deg, #ffb2a3, #ef4a3c 55%, #b8251c) !important; }
+.b-field .gbar { margin-top: 2px; }
+.gbar i { background: linear-gradient(90deg, #ffe066, #ffb000) !important; }
+/* barre d'expérience sur la fiche */
+.xp10 { width: 120px; margin: 4px auto 0; }
+.xp10 .bite10 i { position: absolute; left: 0; top: 0; bottom: 0; background: linear-gradient(180deg, #ffffff, #f1ece0 55%, #cfc6ad); }
+.xp10 small { display: block; text-align: center; font-size: 10px; opacity: .8; margin-top: 2px; }
+
+/* ---------- pastilles de notification : jamais coupées ---------- */
+.bang { width: 20px !important; height: 20px !important; min-width: 20px; top: 2px !important; right: 2px !important; transform: none !important; z-index: 30; font-size: 12px !important; line-height: 20px !important; box-shadow: 0 0 0 2px #fff, 0 2px 4px rgba(0,0,0,.4); }
+.hs, .v3corner, .h3-mini, .pcard, .tmc, .gslot, .v3btn, .tm-floor, .h3-zone, .nv { overflow: visible; }
+.v3btn .bang { top: -6px !important; right: -6px !important; }
+
+/* ---------- lobby : gros boutons dans les coins, colonne droite unique ---------- */
+.home3 .h3-ava { width: 68px; height: 68px; }
+.v3corner { min-width: 64px; }
+.v3corner span { font-size: 0; width: 48px; height: 48px; display: grid; place-items: center; }
+.v3corner span x-i { width: 44px; height: 44px; }
+.v3corner b { font-size: 12px !important; }
+.home3 .h3-side { display: flex !important; flex-direction: column !important; gap: 6px !important; grid-template-columns: none !important; }
+.home3 .h3-side.r { right: 4px !important; top: 172px !important; }
+.home3 .h3-side.l { left: 6px !important; top: 250px !important; }
+.home3 .h3-side .hs { width: 68px !important; min-height: 54px; padding: 2px 0; }
+.home3 .h3-side .hs-ico { font-size: 0 !important; width: 42px; height: 42px; display: grid; place-items: center; }
+.home3 .h3-side .hs-ico x-i { width: 40px; height: 40px; }
+.home3 .h3-side .hs b { font-size: 10px !important; line-height: 1.1; text-align: center; }
+.home3 .h3-side .hs .bang { top: 0 !important; right: 6px !important; }
+@media (max-height: 700px) { .home3 .h3-side.r { top: 128px !important; gap: 2px !important; } .home3 .h3-side .hs { min-height: 52px; } .home3 .h3-side .hs-ico { width: 36px; height: 36px; } .home3 .h3-side .hs-ico x-i { width: 34px; height: 34px; } }
+
+/* ---------- objets : cartes illustrées par rareté ---------- */
+.icard { border-radius: 20px !important; border-width: 3px !important; overflow: hidden; }
+.icard .ic-ico { display: grid; place-items: center; inset: 10% 4% 20% 4% !important; }
+.icard .ic-ico svg, .icard .ic-ico svg.iart10 { width: 100% !important; height: 100% !important; margin: 0 !important; filter: drop-shadow(0 4px 3px rgba(0,0,0,.35)); }
+.icard .ic-lv { z-index: 2; font-weight: 900; text-shadow: 0 1px 0 rgba(255,255,255,.6); }
+.icard .ic-bot { z-index: 2; }
+.icard::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 5px; z-index: 2; }
+.icard.r-C::before { background: #a8b3c9; } .icard.r-R::before { background: #2f8fe0; } .icard.r-E::before { background: #9c3ce6; } .icard.r-L::before { background: linear-gradient(90deg, #ffd23f, #ff9f1a); } .icard.r-M::before { background: linear-gradient(90deg, #ff4d7a, #ffd23f, #4fffb0, #4fb0ff, #c065ff); }
+.icard.r-L .ic-ico svg, .icard.r-M .ic-ico svg { animation: float10 2.4s ease-in-out infinite; }
+@keyframes float10 { 50% { transform: translateY(-3px) rotate(-3deg); } }
+.icard .rar10 { position: absolute; left: 6px; top: 7px; z-index: 3; font: 900 9px var(--font-t); letter-spacing: .06em; padding: 1px 6px; border-radius: 99px; background: rgba(0,0,0,.55); color: #fff; }
+
+/* ---------- inventaire ---------- */
+.bag3 .igrid { gap: 12px !important; padding: 4px 12px 12px; }
+.bag3 .bag-res { gap: 10px !important; padding: 6px 12px; }
+.bag3 .br { border-radius: 18px; background: rgba(0,0,0,.25) !important; padding: 8px 4px; }
+.bag3 .br b { font-size: 18px !important; }
+.bag3 .br small { font-size: 10px; opacity: .8; }
+.bagtab10 { display: flex; gap: 8px; justify-content: center; margin: 8px 12px 4px; }
+.bagtab10 button { flex: 1; padding: 10px 6px; border-radius: 16px; background: rgba(0,0,0,.28); color: #fff; font: 900 13px var(--font-t); letter-spacing: .04em; border: 2px solid transparent; }
+.bagtab10 button.on { background: #5468e6; border-color: #8f9cf3; }
+.bagtab10 button em { font-style: normal; opacity: .7; margin-left: 4px; }
+
+/* ---------- invocation : Bite à branler ---------- */
+.bab3 .ht-card { background: radial-gradient(120% 90% at 50% 25%, rgba(255,255,255,.14), rgba(0,0,0,.25)) !important; border: 2px solid rgba(255,255,255,.16); }
+.bab3 .ht-glow { position: relative; min-height: 220px !important; }
+.bab3 .ht-glow::before { content: ''; position: absolute; left: 50%; top: 50%; width: 260px; height: 260px; margin: -130px; border-radius: 50%; background: repeating-conic-gradient(var(--bab-c, rgba(255,140,200,.35)) 0 10deg, transparent 10deg 24deg); -webkit-mask: radial-gradient(circle, #000 20%, transparent 68%); mask: radial-gradient(circle, #000 20%, transparent 68%); animation: spin 14s linear infinite; }
+.bab3 .bab.big { width: 150px !important; height: 190px !important; position: relative; animation: idle10 2.2s ease-in-out infinite; }
+@keyframes idle10 { 50% { transform: translateY(-6px) rotate(2deg); } }
+.bab3 .bab.big.jerk { animation: none; }
+.bab3 .ht-tab { position: relative; }
+.bab3 .ht-tab.on { box-shadow: 0 0 0 3px #ffd23f, 0 0 16px rgba(255,210,63,.5); }
+.bab3 .ht-btn { border-radius: 24px !important; min-height: 58px; font: 900 19px var(--font-t) !important; }
+.odds10 { display: flex; justify-content: center; gap: 6px; margin: 6px 0 2px; flex-wrap: wrap; }
+.odds10 span { font: 900 11px var(--font-t); padding: 3px 8px; border-radius: 99px; color: #fff; }
+.pity10 { width: min(260px, 70vw); margin: 6px auto 0; }
+.pity10 small { display: block; text-align: center; font-size: 11px; opacity: .85; margin-top: 3px; }
+/* révélation : carte de rareté */
+.rv10 { position: relative; text-align: center; padding: 10px 8px 4px; }
+.rv10 .rv-card { position: relative; margin: 0 auto; width: 230px; padding: 14px 10px 12px; border-radius: 26px; border: 4px solid var(--rc); background: radial-gradient(110% 80% at 50% 30%, color-mix(in srgb, var(--rc) 45%, #2a1650), #170d2b); box-shadow: 0 0 30px color-mix(in srgb, var(--rc) 60%, transparent); animation: card10 .55s cubic-bezier(.2,1.5,.4,1) both; }
+@keyframes card10 { from { transform: rotateY(90deg) scale(.6); opacity: 0; } }
+.rv10 .rv-spr { height: 200px; }
+.rv10 .rv-r { display: inline-block; margin-top: 4px; padding: 3px 12px; border-radius: 99px; background: var(--rc); color: #1a0f22; font: 900 14px var(--font-t); letter-spacing: .06em; }
+.rv10 .rv-n { font: 900 26px var(--font-t); color: #fff; margin-top: 6px; }
+.rv10 .rv-meta { font-size: 13px; opacity: .85; }
+.rv10 .rv-stars { color: var(--rc); letter-spacing: 3px; font-size: 18px; }
+.rv10.r-L .rv-card, .rv10.r-M .rv-card, .rv10.r-S .rv-card { animation: card10 .55s cubic-bezier(.2,1.5,.4,1) both, glow10 1.6s ease-in-out .6s infinite; }
+@keyframes glow10 { 50% { box-shadow: 0 0 50px var(--rc); } }
+
+/* ---------- divers ---------- */
+.reduce-motion .bab3 .ht-glow::before, .reduce-motion .bab3 .bab.big, .reduce-motion .icard .ic-ico svg { animation: none !important; }
+.spin10 { animation: spin 12s linear infinite; transform-box: fill-box; transform-origin: center; }
+.tw10 { animation: tw10 1.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes tw10 { 50% { opacity: .2; transform: scale(.5); } }
+.iart10 { width: 100%; height: 100%; overflow: visible; }
+.t10-drop { width: 170px; height: 170px; margin: 0 auto; } .t10-drop svg { width: 100%; height: 100%; filter: drop-shadow(0 10px 18px rgba(0,0,0,.35)); }
+.rv10 .rv-title { font: 900 22px var(--font-t); color: #ffd23f; margin-bottom: 8px; }
+.rv10 .rv-rays { top: 170px; }
+.rv10 .rv-info { margin-top: 10px; }
+.rv-dup { display: inline-block; padding: 4px 12px; border-radius: 99px; background: rgba(255,210,63,.2); color: #ffd23f; font-weight: 900; }
+.reduce-motion .spin10, .reduce-motion .tw10 { animation: none !important; }
+
+.home3 .h3-top { gap: 6px; }
+.home3 .h3-pills { flex-wrap: nowrap !important; gap: 4px !important; min-width: 0; }
+.home3 .h3-pills .v3pill { padding: 4px 8px 4px 4px !important; font-size: 13px !important; min-width: 0; }
+.home3 .h3-pills .v3pill i x-i { width: 22px; height: 22px; }
+.home3 .h3-zone h1 { font-size: clamp(20px, 6.6vw, 34px) !important; white-space: nowrap; padding: 0 8px; }
+@media (max-height: 700px) { .home3 .h3-side.r { top: 160px !important; } }
+
+.icard .rar10 { display: none; }
+.v3head h1 { font-size: clamp(26px, 8.5vw, 44px) !important; white-space: nowrap; }
+.bag3 .v3head h1, .item3 .v3head h1 { max-width: calc(100% - 150px); margin: 0 auto; overflow: hidden; text-overflow: ellipsis; }
+/* invocation : tout tient au-dessus de la barre de navigation */
+.bab3 .ht-glow { min-height: 150px !important; }
+.bab3 .ht-glow::before { width: 200px; height: 200px; margin: -100px; }
+.bab3 .bab.big { width: 112px !important; height: 142px !important; }
+.bab3 .ht-card { padding-bottom: 90px; }
+.bab3 .ht-btn { min-height: 50px; }
+.bab3 .v3scroll, .bab3 { overflow-y: auto; }
+/* évolution : la forme ultime reste dans sa carte */
+.ev9-card { overflow: hidden; }
+.ev9-spr svg { max-width: 100%; }
+
+/* ---------- compte et classement ---------- */
+.auth10 { background: radial-gradient(120% 80% at 50% 20%, #4a2f8a, #170d2b) !important; display: flex; align-items: center; justify-content: center; }
+.au-box { width: min(360px, 92vw); margin: auto; padding: 22px 18px; border-radius: 26px; background: rgba(0,0,0,.35); border: 2px solid rgba(255,255,255,.15); color: #fff; }
+.au-logo { text-align: center; font: 900 34px var(--font-t); color: #ffd23f; letter-spacing: .04em; margin-bottom: 14px; } .au-logo small { display: block; font: 700 13px var(--font); color: #fff; opacity: .8; letter-spacing: 0; }
+.au-tabs { display: flex; gap: 6px; margin-bottom: 14px; } .au-tabs button { flex: 1; padding: 10px 4px; border-radius: 14px; background: rgba(255,255,255,.08); color: #fff; font: 900 12px var(--font-t); letter-spacing: .04em; } .au-tabs button.on { background: #5468e6; }
+.au-box form { display: flex; flex-direction: column; gap: 10px; }
+.au-box label { display: flex; flex-direction: column; gap: 4px; font-weight: 800; font-size: 13px; }
+.au-box input { padding: 12px 14px; border-radius: 14px; border: 2px solid rgba(255,255,255,.2); background: rgba(255,255,255,.95); color: #1a0f22; font-size: 16px; }
+.au-err { min-height: 18px; color: #ff9ab4; font-weight: 800; font-size: 13px; text-align: center; margin: 2px 0; }
+.v3btn.wait { opacity: .7; }
+.ts-acc { text-align: center; font-size: 13px; color: #fff; margin-top: 10px; } .ts-acc button { color: #ffd23f; text-decoration: underline; font-weight: 800; }
+.lb10 { background: linear-gradient(180deg, #2a1d4a, #120a22) !important; }
+.lb10-me { margin: 6px 14px 8px; padding: 12px 16px; border-radius: 20px; background: linear-gradient(90deg, #5468e6, #8a5cff); color: #fff; display: grid; grid-template-columns: auto 1fr; column-gap: 12px; align-items: center; }
+.lb10-me span { grid-row: 1 / 3; font: 900 11px var(--font-t); opacity: .85; writing-mode: vertical-rl; transform: rotate(180deg); }
+.lb10-me b { font: 900 30px var(--font-t); } .lb10-me em { font-style: normal; font-weight: 800; } .lb10-me small { grid-column: 2; opacity: .8; }
+.lb10-list { display: flex; flex-direction: column; gap: 6px; padding: 0 14px; }
+.lb10-r { display: grid; grid-template-columns: 48px 1fr auto; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 16px; background: rgba(255,255,255,.07); color: #fff; }
+.lb10-r em { font: 900 20px var(--font-t); font-style: normal; text-align: center; color: #c9c2ff; } .lb10-r b { font-size: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .lb10-r span { font: 900 17px var(--font-t); }
+.lb10-r.me { background: rgba(255,210,63,.18); border: 2px solid #ffd23f; }
+.lb10-r.top1 em { color: #ffd23f; } .lb10-r.top2 em { color: #e6ecff; } .lb10-r.top3 em { color: #ffb37a; }
+.lb10-load, .lb10-err { text-align: center; color: #fff; padding: 40px 10px; } .lb10-err p { opacity: .8; }
+.lb10-load i { display: block; width: 180px; height: 30px; margin: 0 auto 10px; -webkit-mask: var(--bite10) center / 100% 100% no-repeat; mask: var(--bite10) center / 100% 100% no-repeat; background: linear-gradient(90deg, #ff4fa8 0 40%, rgba(255,255,255,.2) 40%); background-size: 250% 100%; animation: load10 1.2s linear infinite; }
+@keyframes load10 { from { background-position: 100% 0; } to { background-position: 0 0; } }
+.acc10 p { margin: 4px 0; } .acc10 .small { font-size: 12px; opacity: .8; }
+
+/* petits écrans (iPhone SE 1re gén., 320 px) : compteurs et gros boutons tiennent dans l'écran */
+@media (max-width: 360px) {
+  .home3 .h3-ava { width: 54px; height: 54px; }
+  .home3 .h3-pills .v3pill { padding: 3px 6px 3px 3px !important; font-size: 11px !important; gap: 2px; }
+  .home3 .h3-pills .v3pill i x-i { width: 16px; height: 16px; }
+  .home3 .h3-btns { gap: 8px; padding: 14px 8px 10px; }
+  .home3 .h3-btns .v3btn { font-size: 14px; padding: 16px 4px; letter-spacing: 0; }
+  .home3 .h3-btns em { font-size: 11px; padding: 2px 10px; }
+}
+@media (max-height: 600px) {
+  .home3 .h3-side.r { top: 140px !important; }
+  .home3 .h3-side .hs { min-height: 44px; }
+  .home3 .h3-side .hs-ico, .home3 .h3-side .hs-ico x-i { width: 30px !important; height: 30px !important; }
+  .home3 .h3-btns .v3btn { padding-top: 12px; padding-bottom: 12px; }
+  .home3 .h3-stage { min-height: 96px; }
+  .home3 .h3-row { zoom: .74; }
+  .home3 .h3-btns { padding-top: 12px; padding-bottom: 6px; }
+}
+.gf-btns .v3btn { min-width: 0; }
+@media (max-width: 360px) { .gf-btns { gap: 84px; padding: 0 8px; } .gf-btns .v3btn { font-size: 15px !important; padding-left: 4px; padding-right: 4px; } }
+.gf-sec.dim { color: rgba(255,255,255,.6); font-size: 12px; text-transform: none; letter-spacing: 0; }
+
+</style>
   <link rel="manifest" href="manifest.json">
 </head>
 <body>
@@ -3417,6 +3608,8 @@ window.G = window.G || {};
     bulbiz1: P('M12 7.5c4.6 0 7.5 3.3 7.5 7.2S16.4 21 12 21s-7.5-2.4-7.5-6.3S7.4 7.5 12 7.5z', '#ff9ec4') + P('M12 7.8c-.2-2.6.8-4.4 3-5.3.3 2.4-.9 4.4-3 5.3z', '#6fd65a') + L('M12 8v-2') + hi('M8 12.5c.8-1.5 2-2.4 3.4-2.7'),
     bulbiz2: P('M12 6.8l6.2 4.6-1.6 7.6L12 21.5l-4.6-2.5-1.6-7.6z', '#5fc8ff') + L('M5.8 11.4h12.4M12 6.8v14.7M7.4 19l4.6-7.6 4.6 7.6', '#1f5fb8', 1.1) + P('M12 7c-.2-2.6.8-4.4 3-5.3.3 2.4-.9 4.4-3 5.3z', '#4ff3c0') + hi('M8.4 10.6l2.4-2'),
     bulbiz3: P('M12 8c4.8 0 7.6 3.2 7.6 7S16.6 21.3 12 21.3 4.4 18.8 4.4 15 7.2 8 12 8z', '#ffc93c') + P('M7.6 8.6l1.4-5 3 3 3-3 1.4 5z', '#ffe680') + L('M8 14.5c1.2 1.6 6.8 1.6 8 0', '#b8650a', 1.3) + `<circle cx="12" cy="13" r="1.6" fill="#ff4d7a" stroke="#23153f" stroke-width="1"/>` + hi('M7.7 13c.6-1.6 1.7-2.6 3.2-3'),
+    bulbiz4: P('M12 7.6c4.8 0 7.8 3.3 7.8 7.2s-3.4 6.6-7.8 6.6-7.8-2.7-7.8-6.6S7.2 7.6 12 7.6z', '#c46bff') + P('M12 2.2l1.2 3 3.1.3-2.4 2 .8 3-2.7-1.7-2.7 1.7.8-3-2.4-2 3.1-.3z', '#fff3a0') + `<circle cx="12" cy="14.6" r="2.6" fill="#4fffe0" stroke="#23153f" stroke-width="1"/>` + hi('M7.6 13.4c.6-1.7 1.8-2.8 3.4-3.2'),
+    goutte: P('M12 2.8c3.4 4.6 6.4 8.2 6.4 11.8a6.4 6.4 0 01-12.8 0C5.6 11 8.6 7.4 12 2.8z', '#fbf8ee') + L('M8.6 14.4c.2 1.8 1.3 3 2.9 3.4', '#c9c2ad', 1.4) + hi('M9.2 9.6c.6-1 1.3-2 2-2.8'),
     atkdown: P('M14.5 3h3.5v3.5l-8 8-3.5-3.5z', '#dfe8ff') + L('M4.5 19.5l4-4M6 14l4 4', '#c98b4f', 2.2) + P('M18 20.5l3.5-4h-2.2V11h-2.6v5.5h-2.2z', '#ff5a6e'),
     defdown: P('M12 2.5l8 3v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10v-6z', '#7f8aa8') + L('M12 3l-1.5 5 3 3-2.5 4 1.2 5.5', '#23153f', 1.8),
     snail: P('M3 18.5h15c2 0 3-1 3-3V12', '#c99752') + C(10.5, 12.5, 5.5, '#ff9ec7') + L('M10.5 12.5m-2.6 0a2.6 2.6 0 105.2 0 1.4 1.4 0 10-2.8 0') + L('M19.5 12V8.5M21.5 12V9', O, 1.4),
@@ -3823,6 +4016,79 @@ window.G = window.G || {};
     if (has('drops')) [[-0.45, 0.3], [0.5, 0.55]].forEach(([dx, k]) => { const x = cx + sw * dx, y = shaftTop + gry + k * (shaftBottom - shaftTop - gry); o += `<path d="M${x} ${y - 8} q 6 9 0 12 q -6 -3 0 -12 z" fill="${g.sil ? '#0b0614' : '#bff4ff'}" stroke="${OL}" stroke-width="1.8"/>`; });
     return o;
   }
+
+  /* ---------- V10 : morphologies propres à chaque Zob ---------- */
+  function shaftShape(type, o) {
+    const { cx, sw, shaftTop: t, shaftBottom: b, u, OL, dark, light } = o, H = b - t + 4, x0 = cx - sw / 2, x1 = cx + sw / 2, r = sw / 2;
+    const st = `fill="url(#${u}s)" stroke="${OL}" stroke-width="4" stroke-linejoin="round"`;
+    if (type === 'taper') return `<path d="M${cx - sw * 0.36} ${t + r} Q ${cx - sw * 0.36} ${t} ${cx} ${t} Q ${cx + sw * 0.36} ${t} ${cx + sw * 0.36} ${t + r} L ${x1 + 2} ${b - r * 0.4} Q ${x1 + 2} ${b + 4} ${cx} ${b + 4} Q ${x0 - 2} ${b + 4} ${x0 - 2} ${b - r * 0.4} Z" ${st}/>`;
+    if (type === 'bulge') { const m = t + H * 0.55; return `<path d="M${x0 + 4} ${t + r} Q ${x0 + 4} ${t} ${cx} ${t} Q ${x1 - 4} ${t} ${x1 - 4} ${t + r} Q ${x1 + sw * 0.22} ${m} ${x1 - 2} ${b - 6} Q ${x1 - 2} ${b + 4} ${cx} ${b + 4} Q ${x0 + 2} ${b + 4} ${x0 + 2} ${b - 6} Q ${x0 - sw * 0.22} ${m} ${x0 + 4} ${t + r} Z" ${st}/>`; }
+    if (type === 'wave') { const a = sw * 0.18; return `<path d="M${x0} ${t + r} Q ${x0} ${t} ${cx} ${t} Q ${x1} ${t} ${x1} ${t + r} C ${x1 + a} ${t + H * 0.4}, ${x1 - a} ${t + H * 0.6}, ${x1} ${b - 4} Q ${x1} ${b + 4} ${cx} ${b + 4} Q ${x0} ${b + 4} ${x0} ${b - 4} C ${x0 - a} ${t + H * 0.6}, ${x0 + a} ${t + H * 0.4}, ${x0} ${t + r} Z" ${st}/>`; }
+    let out = `<rect x="${x0}" y="${t}" width="${sw}" height="${H}" rx="${r}" ${st}/>`;
+    if (type === 'segment') for (let i = 1; i <= 3; i++) { const y = t + r + (H - r - 10) * i / 4; out += `<path d="M${x0 + 1} ${y} Q ${cx} ${y + 9} ${x1 - 1} ${y}" stroke="${OL}" stroke-width="3" fill="none" opacity=".75"/><path d="M${x0 + 4} ${y + 4} Q ${cx} ${y + 12} ${x1 - 4} ${y + 4}" stroke="${light}" stroke-width="2" fill="none" opacity=".5"/>`; }
+    if (type === 'twist') { let sp = ''; for (let i = 0; i < 5; i++) { const y = t + r + i * (H - r) / 5; sp += `<path d="M${x0 - 2} ${y + 14} L ${x1 + 2} ${y}" />`; } out += `<g clip-path="url(#${u}c)" stroke="${dark}" stroke-width="7" opacity=".45">${sp}</g>`; }
+    return out;
+  }
+  function headShape(type, o) {
+    const { gcx, gcy, grx, gry, u, OL, top, glD } = o, st = `fill="url(#${u}g)" stroke="${OL}" stroke-width="4" stroke-linejoin="round"`;
+    const corona = (k = 1) => `<path d="M${gcx - grx * k + 3} ${gcy + gry * 0.45} Q ${gcx} ${gcy + gry * 1.28} ${gcx + grx * k - 3} ${gcy + gry * 0.45}" stroke="${OL}" stroke-width="3" fill="none" opacity=".8"/>`;
+    if (type === 'mushroom') { const R = grx * 1.55, H = gry * 1.05; return `<path d="M${gcx - R} ${gcy + gry * 0.5} Q ${gcx - R} ${gcy - H * 1.25} ${gcx} ${gcy - H * 1.2} Q ${gcx + R} ${gcy - H * 1.25} ${gcx + R} ${gcy + gry * 0.5} Q ${gcx} ${gcy + gry * 0.15} ${gcx - R} ${gcy + gry * 0.5} Z" ${st}/><path d="M${gcx - R + 6} ${gcy + gry * 0.42} Q ${gcx} ${gcy + gry * 0.95} ${gcx + R - 6} ${gcy + gry * 0.42}" stroke="${glD}" stroke-width="6" fill="none" opacity=".7"/>`; }
+    if (type === 'pointed') return `<path d="M${gcx - grx} ${gcy + gry * 0.55} Q ${gcx - grx * 1.05} ${gcy - gry * 0.4} ${gcx} ${gcy - gry * 1.65} Q ${gcx + grx * 1.05} ${gcy - gry * 0.4} ${gcx + grx} ${gcy + gry * 0.55} Q ${gcx} ${gcy + gry * 0.9} ${gcx - grx} ${gcy + gry * 0.55} Z" ${st}/>` + corona(0.96);
+    if (type === 'bulb') return `<circle cx="${gcx}" cy="${gcy - gry * 0.15}" r="${grx * 1.18}" ${st}/>` + corona(1.05);
+    if (type === 'flat') return `<ellipse cx="${gcx}" cy="${gcy + 4}" rx="${grx * 1.32}" ry="${gry * 0.78}" ${st}/>` + corona(1.25);
+    if (type === 'heart') return `<path d="M${gcx} ${gcy + gry * 0.9} C ${gcx - grx * 1.5} ${gcy + gry * 0.2}, ${gcx - grx * 1.25} ${gcy - gry * 1.55}, ${gcx} ${gcy - gry * 0.65} C ${gcx + grx * 1.25} ${gcy - gry * 1.55}, ${gcx + grx * 1.5} ${gcy + gry * 0.2}, ${gcx} ${gcy + gry * 0.9} Z" ${st}/>`;
+    return `<ellipse cx="${gcx}" cy="${gcy}" rx="${grx}" ry="${gry}" ${st}/>` + corona(1);
+  }
+  function extraHeads(lk, g, c) {
+    const { cx, sw, armY, OL, gcy, grx, gry } = g, n = lk.heads; let o = '';
+    const sides = n >= 3 ? [-1, 1] : [lk.headSide || 1];
+    for (const sd of sides) {
+      const nx = cx + sd * (sw / 2 + 34), ny = gcy + 4, r = grx * 0.62, ry = gry * 0.62;
+      o += `<path d="M${cx + sd * sw * 0.2} ${armY + 4} Q ${cx + sd * (sw / 2 + 30)} ${armY - 6} ${nx} ${ny + ry}" stroke="${OL}" stroke-width="${sw * 0.38 + 7}" fill="none" stroke-linecap="round"/><path d="M${cx + sd * sw * 0.2} ${armY + 4} Q ${cx + sd * (sw / 2 + 30)} ${armY - 6} ${nx} ${ny + ry}" stroke="${c.body}" stroke-width="${sw * 0.38}" fill="none" stroke-linecap="round"/>`;
+      o += `<ellipse cx="${nx}" cy="${ny}" rx="${r}" ry="${ry}" fill="${c.gl}" stroke="${OL}" stroke-width="3.5"/><path d="M${nx - r + 2} ${ny + ry * 0.4} Q ${nx} ${ny + ry * 1.2} ${nx + r - 2} ${ny + ry * 0.4}" stroke="${OL}" stroke-width="2.4" fill="none" opacity=".8"/>`;
+      o += `<circle cx="${nx - r * 0.35}" cy="${ny}" r="4" fill="#fff" stroke="${OL}" stroke-width="1.8"/><circle cx="${nx + r * 0.35}" cy="${ny}" r="4" fill="#fff" stroke="${OL}" stroke-width="1.8"/><circle cx="${nx - r * 0.35 + 1}" cy="${ny + 0.5}" r="2" fill="#140a1c"/><circle cx="${nx + r * 0.35 + 1}" cy="${ny + 0.5}" r="2" fill="#140a1c"/><path d="M${nx - 4} ${ny + ry * 0.5} q 4 3 8 0" stroke="${OL}" stroke-width="2" fill="none"/>`;
+    }
+    return o;
+  }
+  // couleurs de l'aboutissement par élément
+  const ELC = { CHAUD: ['#ffb400', '#ff4d1f', '#fff1a8'], FROID: ['#6fe3ff', '#2f7bff', '#e6fbff'], POILU: ['#9cff5a', '#2fae4a', '#f3ffd6'], GLUANT: ['#ffd27a', '#b5651d', '#fff2d6'], COSMIQUE: ['#e6ecff', '#8a7dff', '#ffffff'] };
+  function tierCols(lk) { const hh = lk.hue10 === undefined ? 260 : lk.hue10, E = ELC[lk.el] || ELC.COSMIQUE; return [hsl(hh + 35, 95, 66), hsl(hh, 75, 48), E[2], hsl(hh + 180, 85, 70)]; }
+  function wingPath(type, sd, cx, wy, k, c1, c2, c3, OL) {
+    const X = (v) => cx + sd * v, sk = `stroke="${OL}" stroke-width="3.5" stroke-linejoin="round"`;
+    switch (type) {
+      case 'bat': return `<path d="M${X(16)} ${wy} L ${X(60 * k)} ${wy - 80 * k} L ${X(84 * k)} ${wy - 40 * k} L ${X(120 * k)} ${wy - 70 * k} L ${X(122 * k)} ${wy - 10 * k} L ${X(150 * k)} ${wy - 22 * k} Q ${X(110 * k)} ${wy + 30} ${X(24)} ${wy + 30} Z" fill="${c2}" ${sk}/><path d="M${X(20)} ${wy + 8} L ${X(60 * k)} ${wy - 76 * k} M${X(24)} ${wy + 12} L ${X(118 * k)} ${wy - 64 * k} M${X(26)} ${wy + 18} L ${X(146 * k)} ${wy - 20 * k}" stroke="${c1}" stroke-width="2.5" opacity=".8"/>`;
+      case 'fin': return `<path d="M${X(18)} ${wy + 6} C ${X(60 * k)} ${wy - 20}, ${X(100 * k)} ${wy - 110 * k}, ${X(140 * k)} ${wy - 120 * k} C ${X(120 * k)} ${wy - 60 * k}, ${X(110 * k)} ${wy - 10}, ${X(28)} ${wy + 34} Z" fill="${c1}" ${sk} opacity=".92"/>${[0.3, 0.5, 0.7].map(t => `<path d="M${X(24)} ${wy + 20} Q ${X(80 * k)} ${wy - 40 * k * t * 2} ${X((60 + 80 * t) * k)} ${wy - 110 * k * t}" stroke="${c3}" stroke-width="2" fill="none" opacity=".7"/>`).join('')}`;
+      case 'flame': return [0, 1, 2].map(i => `<path class="flame" style="animation-delay:${i * 0.15}s" d="M${X(20)} ${wy + 20 - i * 4} Q ${X((60 + i * 22) * k)} ${wy - (40 + i * 25) * k} ${X((100 + i * 22) * k)} ${wy - (90 + i * 10) * k} Q ${X((80 + i * 20) * k)} ${wy - (30 + i * 10) * k} ${X(30)} ${wy + 30} Z" fill="${i === 1 ? c1 : c2}" ${sk}/>`).join('');
+      case 'crystal': return [[50, 80], [86, 112], [120, 70], [140, 30]].map(([x, y], i) => `<path d="M${X(22 + i * 6)} ${wy + 16} L ${X(x * k - 12)} ${wy - y * k + 18} L ${X(x * k)} ${wy - y * k} L ${X(x * k + 10)} ${wy - y * k + 26} Z" fill="${i % 2 ? c1 : c3}" ${sk}/>`).join('');
+      case 'leaf': return [[-20, 1], [10, 0.8], [40, 0.6]].map(([rot, sc]) => `<g transform="rotate(${sd * rot} ${X(20)} ${wy + 10})"><path d="M${X(20)} ${wy + 10} C ${X(60 * k * sc)} ${wy - 70 * k * sc}, ${X(130 * k * sc)} ${wy - 40 * k * sc}, ${X(140 * k * sc)} ${wy - 4} C ${X(100 * k * sc)} ${wy + 26}, ${X(50 * k * sc)} ${wy + 30}, ${X(20)} ${wy + 10} Z" fill="${c1}" ${sk}/><path d="M${X(22)} ${wy + 10} Q ${X(80 * k * sc)} ${wy - 20 * k} ${X(138 * k * sc)} ${wy - 4}" stroke="${c2}" stroke-width="2.5" fill="none"/></g>`).join('');
+      case 'mech': return [0, 1, 2, 3].map(i => `<rect x="${sd > 0 ? X(20 + i * 6) : X(20 + i * 6) - (70 + i * 14) * k}" y="${wy - 18 - i * 18 * k}" width="${(70 + i * 14) * k}" height="${12 * k + 4}" rx="5" fill="${i % 2 ? c2 : c3}" ${sk} transform="rotate(${-sd * (18 + i * 10)} ${X(20)} ${wy})"/>`).join('') + `<circle cx="${X(22)}" cy="${wy}" r="9" fill="${c1}" ${sk}/>`;
+      default: return `<path d="M${X(18)} ${wy} C ${X(70 * k)} ${wy - 90 * k}, ${X(130 * k)} ${wy - 60 * k}, ${X(118 * k)} ${wy + 10} C ${X(100 * k)} ${wy - 4}, ${X(96 * k)} ${wy + 22}, ${X(76 * k)} ${wy + 16} C ${X(66 * k)} ${wy + 34}, ${X(46 * k)} ${wy + 26}, ${X(26)} ${wy + 30} Z" fill="${c2}" ${sk} opacity=".95"/><path d="M${X(26)} ${wy + 6} Q ${X(80 * k)} ${wy - 50 * k} ${X(112 * k)} ${wy}" stroke="${c3}" stroke-width="3" fill="none" opacity=".7"/>`;
+    }
+  }
+  function tierBack(lk, g) {
+    const { cx, top, ballY, gcx, gcy, grx, OL } = g, [c1, c2, c3, c4] = tierCols(lk); let o = '';
+    if (lk.tier >= 7) {
+      const my = (top + ballY) / 2;
+      o += `<g class="rays10">${Array.from({ length: 12 }, (_, i) => { const a = i * 30; return `<path d="M${cx} ${my} L ${cx + 150 * Math.cos((a - 4) * Math.PI / 180)} ${my + 150 * Math.sin((a - 4) * Math.PI / 180)} L ${cx + 150 * Math.cos((a + 4) * Math.PI / 180)} ${my + 150 * Math.sin((a + 4) * Math.PI / 180)} Z" fill="${c1}" opacity=".18"/>`; }).join('')}</g>`;
+      if (lk.halo10 === 'ring') o += `<ellipse cx="${gcx}" cy="${gcy - 32}" rx="${grx + 26}" ry="12" fill="none" stroke="${c3}" stroke-width="6"/><ellipse cx="${gcx}" cy="${gcy - 32}" rx="${grx + 26}" ry="12" fill="none" stroke="${c1}" stroke-width="2.5"/>`;
+      else if (lk.halo10 === 'sun') o += `<circle cx="${gcx}" cy="${gcy - 6}" r="${grx + 34}" fill="none" stroke="${c1}" stroke-width="5" stroke-dasharray="6 7" opacity=".9"/>`;
+      else o += `<path d="M${gcx - grx - 30} ${gcy + 8} A ${grx + 30} ${grx + 30} 0 0 1 ${gcx + grx + 30} ${gcy + 8}" fill="none" stroke="${c4}" stroke-width="6" opacity=".85"/>`;
+    }
+    const k = lk.tier >= 7 ? 1.2 : 0.78, wy = g.armY - 6;
+    if (lk.wings10) o += wingPath(lk.wingType || 'feather', -1, cx, wy, k, c1, c2, c3, OL) + wingPath(lk.wingType || 'feather', 1, cx, wy, k, c1, c2, c3, OL);
+    return o;
+  }
+  function tierFront(lk, g) {
+    const { cx, sw, shaftTop, shaftBottom, gcx, gcy, grx, gry, top, OL } = g, [c1, c2, c3] = tierCols(lk); let o = '';
+    // veines lumineuses (forme 6+)
+    o += `<g fill="none" stroke="${c1}" stroke-width="2.6" stroke-linecap="round" opacity=".9" class="glow10"><path d="M${cx - sw * 0.12} ${shaftBottom - 8} q -10 -30 4 -56 q 10 -20 -2 -44"/><path d="M${cx + sw * 0.16} ${shaftBottom - 20} q 8 -24 -2 -46"/></g>`;
+    if (lk.tier >= 7) {
+      // couronne de lumière et orbes
+      for (let i = 0; i < 5; i++) { const a = -0.8 + i * 0.4, x = gcx + Math.sin(a) * (grx + 10), y = top - 6 - Math.cos(a) * 10; o += `<path d="M${x - 5} ${y + 6} L ${x} ${y - 16 - (i === 2 ? 10 : 0)} L ${x + 5} ${y + 6} Z" fill="${c3}" stroke="${OL}" stroke-width="2"/>`; }
+      o += [[-1, 0.2], [1, 0.4], [-1, 0.75], [1, 0.9]].map(([sd, k], i) => `<circle class="orb10" style="animation-delay:${i * 0.4}s" cx="${cx + sd * (sw / 2 + 40)}" cy="${shaftTop + (shaftBottom - shaftTop) * k}" r="${5 - i * 0.6}" fill="${c1}" stroke="${c3}" stroke-width="2"/>`).join('');
+    }
+    return o;
+  }
   /* ---------- Créature SVG ---------- */
   G.creatureSVG = function (lk, opt = {}) {
     const u = 'c' + (++UID);
@@ -3880,6 +4146,7 @@ window.G = window.G || {};
     if (has('aura') || opt.boss) back += `<circle class="aura" cx="${cx}" cy="${(top + ballY) / 2}" r="${110}" fill="url(#${u}a)"/>`;
     const GEO = { cx, top, ballY, ballR, ballDX, sw, shaftTop, shaftBottom, gcx, gcy, grx, gry, armY, OL, h, s, l, sil: !!opt.silhouette, u };
     if (lk.anat && lk.anat.length) back += anatBack(lk.anat, GEO);
+    if (lk.tier >= 6) back += tierBack(lk, GEO);
     if (has('speed')) for (let i = 0; i < 4; i++) back += `<path d="M${cx - 70 - i * 6} ${130 + i * 26} h-${40 + i * 10}" stroke="${hsl(h, 90, 75)}" stroke-width="5" stroke-linecap="round" opacity=".7"/>`;
     if (has('wings')) {
       const wy = armY - 10;
@@ -3901,13 +4168,17 @@ window.G = window.G || {};
     if (lk.hat === 'afro') back += `<g fill="#3b2314" stroke="${OL}" stroke-width="3">${[[-30, -6], [30, -6], [0, -22], [-20, -28], [20, -28], [-38, 12], [38, 12]].map(([dx, dy]) => `<circle cx="${gcx + dx * W}" cy="${top + 10 + dy}" r="${24 * Math.min(W, 1.2)}"/>`).join('')}</g>`;
     if (lk.hat === 'cowl') back += `<path d="M${gcx - grx - 14} ${gcy + gry + 6} Q ${gcx - grx - 20} ${top - 20} ${gcx} ${top - 26} Q ${gcx + grx + 20} ${top - 20} ${gcx + grx + 14} ${gcy + gry + 6} Z" fill="#241634" stroke="${OL}" stroke-width="3.5"/>`;
 
-    // jambes
+    // jambes (V10 : selon la morphologie)
     const lx = ballDX * 0.75;
+    if (lk.legs === 'none') mid += `<ellipse cx="${cx}" cy="258" rx="${50 * W}" ry="7" fill="${hsl(h, 80, 70)}" opacity=".35" class="hover10"/>`;
+    else if (lk.legs === 'tentacles') { let tt = ''; for (let i = 0; i < 4; i++) { const x0 = cx - ballDX * 0.9 + i * ballDX * 0.6; tt += `<path d="M${x0} ${ballY + ballR - 8} q ${i % 2 ? 14 : -14} 18 ${i % 2 ? -4 : 4} 34 q ${i % 2 ? -10 : 10} 8 ${i % 2 ? 6 : -6} 12"/>`; } mid += `<g stroke="${OL}" stroke-width="13" fill="none" stroke-linecap="round">${tt}</g><g stroke="${dark}" stroke-width="8" fill="none" stroke-linecap="round">${tt}</g>`; }
+    else {
     mid += `<g stroke="${OL}" stroke-width="3.5" fill="${dark}">
       <rect x="${cx - lx - 7}" y="${ballY + ballR - 14}" width="14" height="${30 - ballR * 0.1 + 10}" rx="6"/>
       <rect x="${cx + lx - 7}" y="${ballY + ballR - 14}" width="14" height="${30 - ballR * 0.1 + 10}" rx="6"/>
       <ellipse cx="${cx - lx - 6}" cy="${Math.min(258, ballY + ballR + 22)}" rx="15" ry="8" fill="${lk.shiny ? '#8a5a00' : '#3a2a4a'}"/>
       <ellipse cx="${cx + lx + 6}" cy="${Math.min(258, ballY + ballR + 22)}" rx="15" ry="8" fill="${lk.shiny ? '#8a5a00' : '#3a2a4a'}"/></g>`;
+    }
     // chaussures (pied gauche à l'écran / pied droit)
     const footY = Math.min(258, ballY + ballR + 22);
     if (GE.pg && !opt.silhouette) mid += shoe(GE.pg.v, cx - lx - 6, footY, OL, -1, u);
@@ -3921,6 +4192,7 @@ window.G = window.G || {};
       }
       mid += `<g stroke="${OL}" stroke-width="9" fill="none" stroke-linecap="round">${cl}</g><g stroke="${hsl(h, s, l - 8)}" stroke-width="5" fill="none" stroke-linecap="round">${cl}</g>`;
     }
+    if (lk.balls === 3) mid += `<circle cx="${cx}" cy="${ballY + ballR * 0.35}" r="${ballR * 0.92}" fill="url(#${u}b)" stroke="${OL}" stroke-width="4"/>`;
     // bourses
     mid += `<g stroke="${OL}" stroke-width="4"><circle cx="${cx - ballDX}" cy="${ballY}" r="${ballR}" fill="url(#${u}b)"/><circle cx="${cx + ballDX}" cy="${ballY}" r="${ballR}" fill="url(#${u}b)"/></g>
       <ellipse cx="${cx - ballDX - ballR * 0.35}" cy="${ballY - ballR * 0.4}" rx="${ballR * 0.25}" ry="${ballR * 0.16}" fill="#fff" opacity=".35"/>
@@ -3962,7 +4234,8 @@ window.G = window.G || {};
     if (lk.wpn === 'daggers') g += weapon('dagger', handL[0], handL[1], u, OL, -1);
     if (lk.wpn === 'claws') g += weapon('claw', handL[0], handL[1], u, OL, -1);
     // tige
-    g += `<rect x="${cx - sw / 2}" y="${shaftTop}" width="${sw}" height="${shaftBottom - shaftTop + 4}" rx="${sw / 2}" fill="url(#${u}s)" stroke="${OL}" stroke-width="4"/>`;
+    if (lk.heads > 1 && !opt.silhouette) g += extraHeads(lk, GEO, { gl, glD, glL, body, dark, light });
+    g += shaftShape(lk.shaft, { cx, sw, shaftTop, shaftBottom, u, OL, dark, light, gry });
     g += `<rect x="${cx - sw / 2 + sw * 0.2}" y="${shaftTop + gry}" width="${sw * 0.12}" height="${Math.max(10, shaftBottom - shaftTop - gry - 30)}" rx="${sw * 0.06}" fill="#fff" opacity=".22"/>`;
     g += `<path d="M${cx + sw / 2 - 5} ${shaftTop + gry + 6} V ${shaftBottom - 14}" stroke="${light}" stroke-width="3" stroke-linecap="round" opacity=".55"/>`;
     if (!opt.silhouette) {
@@ -3979,8 +4252,7 @@ window.G = window.G || {};
     if (has('bandana')) g += `<path d="M${cx - sw / 2 - 2} ${gcy + gry + 2} L ${cx + sw / 2 + 2} ${gcy + gry + 2} L ${cx} ${gcy + gry + 34} Z" fill="#d6283f" stroke="${OL}" stroke-width="3.5"/><circle cx="${cx - 6}" cy="${gcy + gry + 12}" r="2.5" fill="#fff"/><circle cx="${cx + 7}" cy="${gcy + gry + 16}" r="2.5" fill="#fff"/>`;
     if (lk.acc && !opt.silhouette && lk.acc !== 'earring') g += accessory(lk.acc, { cx, sw, gcy, gry, armY, shaftBottom, OL, h, u });
     // gland
-    g += `<ellipse cx="${gcx}" cy="${gcy}" rx="${grx}" ry="${gry}" fill="url(#${u}g)" stroke="${OL}" stroke-width="4"/>`;
-    g += `<path d="M${gcx - grx + 3} ${gcy + gry * 0.45} Q ${gcx} ${gcy + gry * 1.28} ${gcx + grx - 3} ${gcy + gry * 0.45}" stroke="${OL}" stroke-width="3" fill="none" opacity=".8"/>`;
+    g += headShape(lk.head, { gcx, gcy, grx, gry, u, OL, top, glD });
     g += `<path d="M${gcx} ${top + 3} v 7" stroke="${OL}" stroke-width="2.6" stroke-linecap="round" opacity=".55"/>`;
     g += `<ellipse cx="${gcx - grx * 0.45}" cy="${gcy - gry * 0.5}" rx="${grx * 0.22}" ry="${gry * 0.16}" fill="#fff" opacity=".55" transform="rotate(-25 ${gcx - grx * 0.45} ${gcy - gry * 0.5})"/>`;
     if (lk.hat === 'cowl') g += `<path fill-rule="evenodd" d="M${gcx - grx - 12} ${gcy + gry + 4} Q ${gcx - grx - 18} ${top - 18} ${gcx} ${top - 22} Q ${gcx + grx + 18} ${top - 18} ${gcx + grx + 12} ${gcy + gry + 4} Q ${gcx} ${gcy + gry - 6} ${gcx - grx - 12} ${gcy + gry + 4} Z M ${gcx - grx + 4} ${gcy + 6} Q ${gcx} ${top - 6} ${gcx + grx - 4} ${gcy + 6} Q ${gcx} ${gcy + gry + 6} ${gcx - grx + 4} ${gcy + 6} Z" fill="#2e1d44" stroke="${OL}" stroke-width="3"/>`;
@@ -4007,6 +4279,7 @@ window.G = window.G || {};
     g += `</g>`;
 
     if (lk.anat && lk.anat.length) g += anatFront(lk.anat, GEO);
+    if (lk.tier >= 6 && !opt.silhouette) g += tierFront(lk, GEO);
     mid += `<g class="lean" transform="rotate(${curve} ${cx} ${ballY - 10})">${g}</g>`;
     if (has('stars') || lk.shiny) {
       const pts = [[36, 70], [205, 60], [24, 170], [214, 160], [120, 28]];
@@ -6529,7 +6802,7 @@ window.G = window.G || {};
     G.S.team = ['zboub', 'popaul', 'kiki', pick];
     G.S.starter = true; G.save(true);
     await G.revealCreature(pick, r, 'Bienvenue dans l\'équipe !');
-    await G.dialog('kiki', 'Kiki', "Descends dans le Gouffre étage par étage avec le bouton COMBATTRE. Les étages ne donnent pas d'XP : fais monter tes Zobs en leur donnant du Jus de Zob depuis leur fiche. Le Jus se gagne à l'ENTRAÎNEMENT, sur les boss et dans le coffre. Et avec tes gemmes, va branler la Bite à branler pour invoquer de nouveaux Zobs ! <x-i class=ic-gem></x-i>");
+    await G.dialog('kiki', 'Kiki', "Descends dans le Gouffre étage par étage avec le bouton COMBATTRE. Les étages ne donnent pas d'XP : fais monter tes Zobs en leur donnant des Gouttes de sperme depuis leur fiche. Les Gouttes de sperme se gagnent à l'ENTRAÎNEMENT, sur les boss et dans le coffre. Et avec tes gemmes, va branler la Bite à branler pour invoquer de nouveaux Zobs ! <x-i class=ic-gem></x-i>");
     G.hub();
   };
 
@@ -7116,7 +7389,7 @@ window.G = window.G || {};
 
   /* ================== RESSOURCES ================== */
   G.RES = {
-    jus:    { n: 'Jus de Zob', ico: '<x-i class=ic-flask></x-i>', d: 'Potion d\'XP. Sert à monter le niveau des créatures.' },
+    jus:    { n: 'Goutte de sperme', ico: '<x-i class=ic-flask></x-i>', d: 'Potion d\'XP. Sert à monter le niveau des créatures.' },
     ore:    { n: 'Minerai de Burne', ico: '<x-i class=ic-ore></x-i>', d: 'Sert à monter le niveau des objets, à l\'entraînement et à l\'ascension.' },
     cristal:{ n: 'Cristal d\'Évolution', ico: '<x-i class=ic-crystal></x-i>', d: 'Indispensable pour faire évoluer une créature.' },
     eclat:  { n: 'Vœu', ico: '<x-i class=ic-wish></x-i>', d: 'Sert à l\'ascension des Zobs (1 vœu pour ★1, 2 pour ★2... jusqu\'à ★5).' },
@@ -7221,7 +7494,7 @@ window.G = window.G || {};
     const checks = [
       { n: `Niveau ${R.lvl}`, ok: e.lvl >= R.lvl },
       { n: `${R.cristal} ${G.RES.cristal.ico} Cristaux`, ok: G.res('cristal') >= R.cristal, have: G.res('cristal'), need: R.cristal },
-      { n: `${G.fmtK(R.jus)} ${G.RES.jus.ico} Jus de Zob`, ok: G.res('jus') >= R.jus },
+      { n: `${G.fmtK(R.jus)} ${G.RES.jus.ico} Goutte de sperme`, ok: G.res('jus') >= R.jus },
     ];
     if (R.cond) checks.push({ n: G.COND[R.cond].n, ok: G.COND[R.cond].ok(e) });
     return { s, R, checks, ok: checks.every(c => c.ok) };
@@ -7629,13 +7902,13 @@ window.G = window.G || {};
 
   /* ================== BOUTIQUE ================== */
   G.SHOP = [
-    { id: 'deal', n: 'OFFRE DU JOUR', sub: '1 Bite Astrale + 300 Jus', cost: { gems: 300 }, was: 900, give: { egg_astral: 1, jus: 300 }, lim: 1, eggs: ['astral'], hot: 1 },
+    { id: 'deal', n: 'OFFRE DU JOUR', sub: '1 Bite Astrale + 300 Gouttes de sperme', cost: { gems: 300 }, was: 900, give: { egg_astral: 1, jus: 300 }, lim: 1, eggs: ['astral'], hot: 1 },
     { id: 'small', n: 'PETIT PACK', sub: '1 Bite à branler + 5 Pierres d\'évolution', cost: { gems: 250 }, was: 400, give: { egg_mystere: 1, cristal: 5 }, lim: 2, eggs: ['mystere'] },
     { id: 'medium', n: 'PACK MOYEN', sub: '3 Bites à branler + 2 Vœux', cost: { gems: 700 }, was: 1100, give: { egg_mystere: 3, eclat: 2 }, lim: 1, eggs: ['mystere', 'mystere'] },
     { id: 'big', n: 'PACK DU SEIGNEUR', sub: '1 Bite Cosmique + 2 Vœux', cost: { gems: 2000 }, was: 3500, give: { egg_cosmique: 1, eclat: 2 }, lim: 1, eggs: ['cosmique'] },
     { id: 'keys', n: 'TROUSSEAU', sub: '5 Clés de Donjon', cost: { gems: 100 }, give: { keys: 5 }, lim: 3 },
     { id: 'ore', n: 'SAC DE MINERAI', sub: '3 000 Minerai de Burne', cost: { poils: 60 }, give: { ore: 3000 }, lim: 5 },
-    { id: 'jus', n: 'TONNEAU DE JUS', sub: '20 000 Jus de Zob', cost: { poils: 60 }, give: { jus: 20000 }, lim: 5 },
+    { id: 'jus', n: 'TONNEAU DE GOUTTES', sub: '20 000 Gouttes de sperme', cost: { poils: 60 }, give: { jus: 20000 }, lim: 5 },
     { id: 'cris', n: 'GÉODE', sub: '4 Cristaux d\'Évolution', cost: { poils: 90 }, give: { cristal: 4 }, lim: 3 },
   ];
 
@@ -7835,7 +8108,7 @@ window.G = window.G || {};
       const minsTo = (k) => { const per = 1440 / r[k]; const carry = (G.S.chest.carry[k] || 0) + r[k] * el / 86400000; const frac = carry - Math.floor(carry); return { pct: frac * 100, min: Math.ceil((1 - frac) * per) }; };
       const can = el >= G.CHEST_MIN;
       box.innerHTML = `<h2>COFFRE NIV ${G.chestLv()}</h2>
-        <div class="cm-rates"><span><i><x-i class=ic-ore></x-i></i>${perDay('ore')}</span><span><i><x-i class=ic-flask></x-i></i>${perDay('jus')}</span><span><i><x-i class=ic-gem></x-i></i>${perDay('gems')}</span></div>
+        <div class="cm-rates"><span><i><x-i class=ic-ore></x-i></i>${perDay('ore')}</span><span><i><x-i class=ic-goutte></x-i></i>${perDay('jus')}</span><span><i><x-i class=ic-gem></x-i></i>${perDay('gems')}</span></div>
         ${details ? `<div class="cm-det">${['eclat', 'frag'].map(k => { const x = minsTo(k); return `<div class="cmd"><div class="cmd-h"><i>${G.resIco(k)}</i><b>${r[k].toFixed(1).replace('.0', '')}/jour</b><span>${x.min} minutes</span></div><div class="cmd-bar"><i style="width:${x.pct}%"></i></div></div>`; }).join('')}
           <p class="cm-note">+1 objet aléatoire toutes les 6 h · Stockage max 24 h · Ouvrable dès 30 min</p>
           <div class="cm-prev"><b>Contenu potentiel :</b> objets ${['C', 'R', 'E', 'L'].map(x => `<span style="color:${G.RARITY[x].col}">${G.RARITY[x].n}</span>`).join(' · ')}</div></div>` : ''}
@@ -7955,7 +8228,7 @@ window.G = window.G || {};
           <div class="c3a-r">
             <button class="c3-eff" id="cEff"><x-i class=ic-sparkle></x-i> ${effects.length} effets actifs</button>
             <div class="c3-icons"><button id="cVivid"><span>${e.shiny ? '<x-i class=ic-star></x-i>' : '<x-i class=ic-sparkle></x-i>'}</span><b>STYLE</b></button><button id="cStats"><span><x-i class=ic-chart></x-i></span><b>STATS</b></button><button id="cTrain"><span><x-i class=ic-dumbbell></x-i></span><b>ENTRAÎN.</b></button></div>
-            <button class="v3btn teal" id="cLvl" ${atCap ? 'disabled' : ''}>${atCap ? 'MAX' : '<x-i class=ic-arrowup></x-i> NIVEAU'}<em class="badge ${atCap ? 'warn' : ''}">${atCap ? (e.asc < 5 ? 'Ascension requise' : 'Niveau max') : '<x-i class=ic-flask></x-i> ' + G.fmtK(need)}</em></button>
+            <button class="v3btn teal" id="cLvl" ${atCap ? 'disabled' : ''}>${atCap ? 'MAX' : '<x-i class=ic-arrowup></x-i> NIVEAU'}<em class="badge ${atCap ? 'warn' : ''}">${atCap ? (e.asc < 5 ? 'Ascension requise' : 'Niveau max') : '<x-i class=ic-goutte></x-i> ' + G.fmtK(need)}</em></button>
           </div>
         </div>
       </div>
@@ -7971,10 +8244,10 @@ window.G = window.G || {};
     G.$('#cVivid', el).onclick = () => { G.cosPicker(sid); };
     G.$('#cEff', el).onclick = () => G.alert(`<x-i class=ic-sparkle></x-i> Effets actifs (${effects.length})`, `<div class="effl">${effects.map(x => `<p>${x}</p>`).join('') || '<p class="muted">Aucun</p>'}</div>`);
     G.$('#cLvl', el).onclick = async () => {
-      const i = await G.choose('<x-i class=ic-arrowup></x-i> Monter de niveau', `<p class="center">Niveau ${e.lvl} → ? · Tu as <x-i class=ic-flask></x-i> <b>${G.fmtK(G.res('jus'))}</b> Jus de Zob</p><p class="center muted">Prochain niveau : <x-i class=ic-flask></x-i> ${G.fmtK(need)}</p>`, ['+1 niveau', '+5 niveaux', 'Maximum possible', 'Annuler']);
+      const i = await G.choose('<x-i class=ic-arrowup></x-i> Monter de niveau', `<p class="center">Niveau ${e.lvl} → ? · Tu as <x-i class=ic-goutte></x-i> <b>${G.fmtK(G.res('jus'))}</b> Goutte de sperme</p><p class="center muted">Prochain niveau : <x-i class=ic-goutte></x-i> ${G.fmtK(need)}</p>`, ['+1 niveau', '+5 niveaux', 'Maximum possible', 'Annuler']);
       if (i > 2 || i < 0) return;
       const n = G.levelWithJus(sid, i === 0 ? 1 : i === 1 ? 5 : 999);
-      if (!n) { G.toast('Pas assez de <x-i class=ic-flask></x-i> Jus de Zob ! (coffre, donjons XP, récompenses)'); G.sfx('miss'); return; }
+      if (!n) { G.toast('Pas assez de <x-i class=ic-goutte></x-i> Goutte de sperme ! (coffre, donjons XP, récompenses)'); G.sfx('miss'); return; }
       G.sfx('level'); G.fx.burst(innerWidth / 2, innerHeight * 0.4, { color: ['#ff6fd8', '#fff'], n: 30, shape: 'star', gravity: -0.05 });
       G.toast(`<x-i class=ic-arrowup></x-i> +${n} niveau${n > 1 ? 'x' : ''} !`); G.save();
       await G.perkPrompt(sid); again();
@@ -9392,7 +9665,7 @@ window.G.dailyPopup = function () { return Promise.resolve(window.G.daily30Scree
     const checks = [
       { n: `Niveau ${R.lvl} (niveau max du stade ${G.ROMAN[s]})`, ok: e.lvl >= R.lvl },
       { n: `${R.cristal} ${G.RES.cristal.ico} Cristaux`, ok: G.res('cristal') >= R.cristal, have: G.res('cristal'), need: R.cristal },
-      { n: `${G.fmtK(R.jus)} ${G.RES.jus.ico} Jus de Zob`, ok: G.res('jus') >= R.jus },
+      { n: `${G.fmtK(R.jus)} ${G.RES.jus.ico} Goutte de sperme`, ok: G.res('jus') >= R.jus },
     ];
     if (R.cond) checks.push({ n: G.COND[R.cond].n, ok: G.COND[R.cond].ok(e) });
     return { s, R, checks, ok: checks.every(c => c.ok) };
@@ -9717,7 +9990,7 @@ window.G.dailyPopup = function () { return Promise.resolve(window.G.daily30Scree
     epeebois:    { n: 'Épée en Bois', r: 'C', ico: I('sword'), d: 'Ça pique quand même.', m: { atk: 0.1 } },
     bouclierbois:{ n: 'Bouclier en Bois', r: 'C', ico: I('shield'), d: 'Absorbe une partie des coups.', m: { def: 0.1 }, f: { dmgRed: 0.04 } },
     dague:       { n: 'Dague Rouillée', r: 'C', ico: I('dagger'), d: 'Petite, rapide, critique.', m: { crit: 0.08, atk: 0.04 } },
-    fiole:       { n: 'Fiole de Jus Tiède', r: 'C', ico: I('flask'), d: 'Une gorgée de temps en temps.', f: { regen: 0.03 } },
+    fiole:       { n: 'Fiole Tiède', r: 'C', ico: I('flask'), d: 'Une gorgée de temps en temps.', f: { regen: 0.03 } },
     micro:       { n: 'Micro de Karaoké', r: 'C', ico: I('music'), d: 'Motive toute l\'équipe.', f: { auraAtk: 0.03 } },
     baguette:    { n: 'Baguette Magique', r: 'R', ico: I('sparkle'), d: 'Renforce les soins et les boucliers.', m: { atk: 0.06 }, f: { healBoost: 0.2 } },
     baton:       { n: 'Bâton de Druide', r: 'R', ico: I('tree'), d: 'Un soigneur ne sort jamais sans.', m: { hp: 0.08 }, f: { healBoost: 0.15 } },
@@ -10077,8 +10350,8 @@ window.G.dailyPopup = function () { return Promise.resolve(window.G.daily30Scree
           <div class="gf-kind k-${kind}">${G.icon(KIND[kind].ico)} ${KIND[kind].n.toUpperCase()} — NIVEAU ${n}</div>
           <p class="gf-theme"><span style="background:${T.col}">${T.ico}</span>Élément dominant : <b>${T.n}</b>. Aligne des zobs de <b>${G.TYPES[counter].ico} ${G.TYPES[counter].n}</b> (dégâts x2).</p>
           <div class="gf-foes">${foes.map(f => `<div class="gf-foe ${f.boss ? 'boss' : ''}"><div class="gf-fs">${G.speciesSVG(f.sid, f.stage || 0, { boss: f.boss, plain: true })}</div><small>${G.TYPES[f.t].ico} Niv${f.lvl}${f.role === 'tank' ? ' ' + G.ROLES.tank.ico : ''}</small></div>`).join('')}</div>
-          <div class="gf-sec">RÉCOMPENSES</div>
-          <div class="rw-mats">${G.rewardChips(rw)}<span class="rchip"><i>${G.icon('arrowup')}</i>${G.fmt(G.gouffreXp(n))} XP</span>${kind === 'boss' || kind === 'major' ? `<span class="rchip"><i>${G.icon('ring')}</i>Équipement</span>` : ''}</div>
+          ${Object.keys(rw).length || G.gouffreXp(n) > 0 || kind === 'boss' || kind === 'major' ? '<div class="gf-sec">RÉCOMPENSES</div>' : '<div class="gf-sec dim">Progression : avance vers le prochain boss et les coffres</div>'}
+          <div class="rw-mats">${G.rewardChips(rw)}${G.gouffreXp(n) > 0 ? `<span class="rchip"><i>${G.icon('arrowup')}</i>${G.fmt(G.gouffreXp(n))} XP</span>` : ''}${kind === 'boss' || kind === 'major' ? `<span class="rchip"><i>${G.icon('ring')}</i>Équipement</span>` : ''}</div>
         </div>
         <div class="gf-sec">PALIERS</div>
         <div class="gf-ms">${ms.map(x => `<div class="gfm ${x.ok ? 'ok' : ''}"><b>Niveau ${x.m}</b><div class="rw-mats">${G.rewardChips(Object.fromEntries(Object.entries(x.r).filter(([, v]) => v)))}</div>${x.ok ? `<button class="v3btn gold" data-ms="${x.m}">RÉCUPÉRER</button>` : `<span class="muted small">${x.m - g.best} niveaux</span>`}</div>`).join('')}</div>
@@ -10109,7 +10382,7 @@ window.G.dailyPopup = function () { return Promise.resolve(window.G.daily30Scree
         if (go === 0) G.gouffreFight(backFn); else (backFn || G.home)();
       } else {
         g.tries = (g.tries || 0) + 1; G.save();
-        await G.alert(G.icon('skull') + ' Défaite', `<p class="center">Le niveau ${n} résiste. Pistes :</p><p class="center small">• monte le niveau de tes créatures avec le Jus de Zob<br>• fais-les évoluer pour débloquer le niveau max suivant<br>• équipe et améliore des objets<br>• utilise des zobs de <b>${G.TYPES[counter].n}</b> contre ce niveau<br>• l'entraînement et le coffre donnent des ressources</p>`);
+        await G.alert(G.icon('skull') + ' Défaite', `<p class="center">Le niveau ${n} résiste. Pistes :</p><p class="center small">• monte le niveau de tes créatures avec le Goutte de sperme<br>• fais-les évoluer pour débloquer le niveau max suivant<br>• équipe et améliore des objets<br>• utilise des zobs de <b>${G.TYPES[counter].n}</b> contre ce niveau<br>• l'entraînement et le coffre donnent des ressources</p>`);
         G.gouffreFight(backFn);
       }
     } });
@@ -10440,7 +10713,7 @@ window.G.dailyPopup = function () { return Promise.resolve(window.G.daily30Scree
     if (r && had) { r.entry.stars = 1; r.star = false; r.wish = true; G.addRes({ eclat: 1 }); }
     return r;
   };
-  G.RES.jus.n = 'Jus de Zob (XP)'; G.RES.jus.d = 'Objet d\'expérience : donne-le à un Zob depuis sa fiche pour le faire monter de niveau.';
+  G.RES.jus.n = 'Goutte de sperme'; G.RES.jus.d = 'Objet d\'expérience : donne-le à un Zob depuis sa fiche pour le faire monter de niveau.';
 
   /* ================== 3. EXPÉRIENCE : aucun gain automatique ================== */
   G.gouffreXp = () => 0;
@@ -11046,7 +11319,7 @@ window.G.dailyPopup = function () { return Promise.resolve(window.G.daily30Scree
         let rw = {}; const items = [];
         if (res.win) {
           const l = avgLvl(sids);
-          // XP TRAIN : des potions d'XP (Jus de Zob) à donner ensuite depuis la fiche du Zob
+          // XP TRAIN : des Gouttes de sperme (XP) à donner ensuite depuis la fiche du Zob
           if (tab === 'xp') rw = { jus: G.ECO.xpTrain(l, 1) };
           else {
             // BOSS : pierres d'évolution, XP, minerai et parfois un objet (référence : écran « Rewards »)
@@ -11055,7 +11328,7 @@ window.G.dailyPopup = function () { return Promise.resolve(window.G.daily30Scree
           }
           G.addRes(rw); G.stat('wins');
         }
-        if (res.win) await G.rewardsPopup(rw, items, tab === 'xp' ? 'Donne le Jus de Zob à tes Zobs depuis leur fiche (bouton NIVEAU).' : '');
+        if (res.win) await G.rewardsPopup(rw, items, tab === 'xp' ? 'Donne les Gouttes de sperme à tes Zobs depuis leur fiche (bouton NIVEAU).' : '');
         else await G.alert('<x-i class=ic-skull></x-i> Échec', '<p class="center">La clé est perdue. Renforce ton équipe et reviens !</p>');
         G.trainingScreen(tab);
       } });
@@ -11352,7 +11625,7 @@ window.G.dailyPopup = function () { return Promise.resolve(window.G.daily30Scree
     return lk;
   };
   G.lookFor = function (sid, stage, shiny, boss) {
-    if (!boss && G.SPECIES[sid] && G.SPECIES[sid].sk && !(G.BOSSES && G.BOSSES[sid])) { const lk = G.formLook(sid, stage || 0); if (shiny) lk.shiny = 1; return lk; }
+    if (!boss && G.SPECIES[sid] && G.SPECIES[sid].sk && (!(G.BOSSES && G.BOSSES[sid]) || stage > 0 || (G.S && G.S.coll && G.S.coll[sid]))) { const lk = G.formLook(sid, stage || 0); if (shiny) lk.shiny = 1; return lk; }
     return _lookFor(sid, stage, shiny, boss);
   };
   G.formNames = function (sid) {
@@ -11430,7 +11703,7 @@ window.G.dailyPopup = function () { return Promise.resolve(window.G.daily30Scree
   if (G.DB6 && G.DB6.tranches) G.DB6.tranches.forEach(t => { const f = t.rw; t.rw = (k) => strip(f(k)); });
   if (G.SHOP) {
     G.SHOP = G.SHOP.filter(p => !(p.give && p.give.cristal && Object.keys(p.give).length === 1));
-    G.SHOP.forEach(p => { if (p.give && p.give.cristal) { p.give = Object.assign(strip(p.give), { jus: 2000 }); p.sub = p.sub.replace(/ \+ 5 Pierres d.évolution/, ' + 2 000 Jus'); } });
+    G.SHOP.forEach(p => { if (p.give && p.give.cristal) { p.give = Object.assign(strip(p.give), { jus: 2000 }); p.sub = p.sub.replace(/ \+ 5 Pierres d.évolution/, ' + 2 000 Gouttes de sperme'); } });
   }
 
   /* ================== 3. ÉVOLUTION ================== */
@@ -11516,21 +11789,20 @@ window.G.dailyPopup = function () { return Promise.resolve(window.G.daily30Scree
     const e = G.S.coll[sid]; if (!e) return;
     const back = done || (() => G.creatureScreen(sid));
     const c = G.evoCheck(sid), f = G.formOf(e), names = G.formNames(sid);
-    const card = (stage, cls, extra = '') => `<div class="ev9-card ${cls}"><div class="ev9-spr">${G.speciesSVG(sid, stage, { shiny: e.shiny })}</div><b>${esc(names[stage])}</b><small>FORME ${stage + 1}/5</small>${extra}</div>`;
+    const card = (stage, cls, extra = '') => `<div class="ev9-card ${cls}"><div class="ev9-spr">${G.speciesSVG(sid, stage, { shiny: e.shiny })}</div><b>${esc(names[stage])}</b><small>FORME ${stage + 1}/${G.EVO_MAX}</small>${extra}</div>`;
     let body;
     if (c.max) {
       const mast = G.isMastered(e);
-      body = `<div class="ev9-final">${card(4, 'cur', `<em class="ev9-tag ${mast ? 'gold' : ''}">${mast ? 'FORME FINALE MAÎTRISÉE' : 'FORME FINALE'}</em>`)}</div>
+      body = `<div class="ev9-final">${card(G.EVO_MAX - 1, 'cur', `<em class="ev9-tag ${mast ? 'gold' : ''}">FORME ULTIME</em>`)}</div>
         <div class="ev9-req">
-          <div class="rq9 ${mast ? 'ok' : ''}"><span>${G.icon('star')}</span><b>Maîtrise</b><em>Niv ${Math.min(e.lvl, G.MASTERY_LVL)}/${G.MASTERY_LVL}</em></div>
           <div class="rq9"><span>${G.icon('arrowup')}</span><b>Niveau max</b><em>${e.lvl}/${G.MAX_LVL}</em></div>
         </div>`;
     } else {
-      const R = c.R, ok1 = e.lvl >= R.lvl, ok2 = c.have >= c.need;
+      const R = c.R, ok1 = e.lvl >= R.lvl;
       body = `<div class="ev9-pair">${card(f - 1, 'cur', `<em class="ev9-lv">Niv ${e.lvl}/${G.lvlCap(e)}</em>`)}<div class="ev9-arrow">${G.icon('arrowup')}</div>${card(f, 'next', `<em class="ev9-lv">Niv max ${G.EVO_CAPS[f + 1]}</em>`)}</div>
         <div class="ev9-req">
           <div class="rq9 ${ok1 ? 'ok' : ''}"><span>${G.icon(ok1 ? 'check' : 'lock')}</span><b>Niveau ${R.lvl}</b><em>${Math.min(e.lvl, R.lvl)}/${R.lvl}</em></div>
-          <div class="rq9 big ${ok2 ? 'ok' : ''}"><span class="art">${G.ART[c.k]()}</span><b>${esc(G.RES[c.k].n)}</b><em><strong>${c.have}</strong>/${c.need}</em>${ok2 ? '' : `<small>Il en manque ${c.missing} · coffres dès l'étage ${c.minFloor}</small>`}</div>
+          ${(c.items || [{ k: c.k, have: c.have, need: c.need, missing: c.missing, minFloor: c.minFloor }]).map(x => { const okx = x.have >= x.need; return `<div class="rq9 big ${okx ? 'ok' : ''}"><span class="art">${G.ART[x.k]()}</span><b>${esc(G.RES[x.k].n)}</b><em><strong>${x.have}</strong>/${x.need}</em>${okx ? '' : `<small>Il en manque ${x.missing} · coffres dès l'étage ${x.minFloor}</small>`}</div>`; }).join('')}
         </div>`;
     }
     const el = G.page('evo9', `<button class="tm-back abs" data-close>‹</button><div class="v3head"><h1>ÉVOLUTION</h1></div>
@@ -11553,7 +11825,7 @@ window.G.dailyPopup = function () { return Promise.resolve(window.G.daily30Scree
   G.evoAnim = async function (sid, from, to, before, after) {
     const e = G.S.coll[sid], names = G.formNames(sid);
     const m = G.h(`<div class="modal-wrap evo9-anim"><div class="ea-rays"></div><div class="ea-stage"><div class="ea-spr old">${G.speciesSVG(sid, from, { shiny: e.shiny })}</div><div class="ea-spr new">${G.speciesSVG(sid, to, { shiny: e.shiny })}</div><div class="ea-ring"></div><div class="ea-ring r2"></div></div>
-      <div class="ea-name"><small>FORME ${to + 1}/5</small><b>${esc(names[to])}</b></div>
+      <div class="ea-name"><small>FORME ${to + 1}/${G.EVO_MAX}</small><b>${esc(names[to])}</b></div>
       <div class="ea-stats">${[['hp', 'heart', 'PV'], ['atk', 'bolt', 'ATQ'], ['def', 'shield', 'DÉF'], ['spd', 'fast', 'VIT']].map(([k, ic, n], i) => `<div style="--i:${i}"><span>${G.icon(ic)}</span><small>${n}</small><b>${G.fmt(before[k])} → <em>${G.fmt(after[k])}</em></b></div>`).join('')}</div>
       <button class="v3btn teal big ea-ok">SUPER !</button></div>`);
     G.$('#modals').appendChild(m);
@@ -11578,7 +11850,7 @@ window.G.dailyPopup = function () { return Promise.resolve(window.G.daily30Scree
     _cre(sid, back);
     const el = document.querySelector('.cre3'); if (!el) return;
     const e = G.S.coll[sid], c = G.evoCheck(sid);
-    const st = G.$('.c3-left b.roman', el); if (st) st.textContent = G.formOf(e) + '/5';
+    const st = G.$('.c3-left b.roman', el); if (st) st.textContent = G.formOf(e) + '/' + G.EVO_MAX;
     const sl = G.$('.c3-left small:nth-of-type(3)', el); if (sl && /STADE/.test(sl.textContent)) sl.textContent = 'FORME';
     G.$$('.c3-left small', el).forEach(s => { if (s.textContent.trim() === 'STADE') s.textContent = 'FORME'; });
     const ev = G.$('#cEvo', el);
@@ -11754,6 +12026,457 @@ window.G.dailyPopup = function () { return Promise.resolve(window.G.daily30Scree
     const p = _sb.call(this, opt);
     p.then(() => { if (G.music.current()) G.music.play('lobby'); else wanted = 'lobby'; });
     return p;
+  };
+})(window.G);
+
+</script>
+  <script>
+/* =========================================================
+   SLIPLAND V10 — 7 formes à morphologie propre, Bulbiz à 4 raretés, 10 000 étages, Goutte de sperme
+   ========================================================= */
+(function (G) {
+  'use strict';
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+  /* ================== 1. SEPT FORMES ================== */
+  // forme 1 → 20 · forme 2 → 30 · forme 3 → 40 · forme 4 → 50 · forme 5 → 100 · forme 6 → 200 · forme 7 (ultime, débloquée au niveau 200)
+  G.EVO_MAX = 7;
+  G.EVO_CAPS = [0, 20, 30, 40, 50, 100, 200, 200];
+  G.MAX_LVL = 200;
+  G.lvlCap = (e) => G.EVO_CAPS[clamp((e && e.evo) || 1, 1, 7)];
+  G.maxStage = () => 6;
+  G.stageFromEvo = (sid, evo) => clamp((evo || 1) - 1, 0, 6);
+  G.formOf = (e) => clamp(((e && e.evo) || 1), 1, 7);
+  G.isMastered = (e) => !!e && (e.evo || 1) >= 7;
+
+  // « génome » : la morphologie propre à chaque Zob (tête, tige, bourses, pattes, têtes, ailes)
+  const HEADS = { TANK: ['flat', 'round', 'bulb'], ASSASSIN: ['pointed', 'pointed', 'round'], MAGE: ['mushroom', 'bulb', 'pointed'], BERSERKER: ['round', 'flat', 'pointed'], SOIGNEUR: ['heart', 'bulb', 'mushroom'], BARDE: ['mushroom', 'heart', 'round'] };
+  const SHAFTS = { TANK: ['segment', 'bulge', 'rect'], ASSASSIN: ['taper', 'wave', 'twist'], MAGE: ['twist', 'taper', 'wave'], BERSERKER: ['bulge', 'segment', 'taper'], SOIGNEUR: ['wave', 'rect', 'twist'], BARDE: ['wave', 'twist', 'bulge'] };
+  const LEGS = { TANK: ['stubby', 'stubby', 'tentacles'], ASSASSIN: ['stubby', 'none', 'stubby'], MAGE: ['none', 'none', 'tentacles'], BERSERKER: ['stubby', 'stubby', 'stubby'], SOIGNEUR: ['none', 'stubby', 'none'], BARDE: ['tentacles', 'none', 'stubby'] };
+  const PROP = { TANK: { len: 0.82, w: 1.5, bs: 1.35 }, ASSASSIN: { len: 1.4, w: 0.78, bs: 0.8 }, MAGE: { len: 1.15, w: 0.9, bs: 0.85 }, BERSERKER: { len: 1.12, w: 1.25, bs: 1.15 }, SOIGNEUR: { len: 1.0, w: 1.05, bs: 1.0 }, BARDE: { len: 1.2, w: 0.95, bs: 0.95 } };
+  G.genome = function (sid) {
+    const sp = G.SPECIES[sid], c = sp.c, h = G.hash(sid + "zob10") >>> 0, pick = (a, k = 0) => a[(h >>> k) % a.length];
+    const P = PROP[c] || PROP.SOIGNEUR, j = (k) => 1 + (((h >>> k) % 9) - 4) * 0.05;
+    return {
+      head: pick(HEADS[c] || HEADS.BARDE, 1), shaft: pick(SHAFTS[c] || SHAFTS.BARDE, 3), legs: pick(LEGS[c] || LEGS.BARDE, 5),
+      balls: (h >>> 7) % 4 === 0 ? 3 : 2, heads: c === 'BERSERKER' || c === 'MAGE' || (h >>> 9) % 5 === 0 ? ((h >>> 11) % 3 === 0 ? 3 : 2) : 1, headSide: (h >>> 12) % 2 ? 1 : -1,
+      wings: c !== 'TANK' || (h >>> 13) % 3 === 0,
+      wingType: ({ CHAUD: ['flame', 'bat'], FROID: ['fin', 'crystal'], POILU: ['leaf', 'feather'], GLUANT: ['crystal', 'bat'], COSMIQUE: ['mech', 'feather'] }[sp.t] || ['feather'])[(h >>> 14) % 2], halo: ['ring', 'sun', 'arc'][(h >>> 15) % 3],
+      len: P.len * j(2), w: P.w * j(4), bs: P.bs * j(6), curve: ((h >>> 8) % 11 - 5) * 1.6,
+    };
+  };
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const _formLook = G.formLook; // forme V9 (5 formes) : base commune + détails anatomiques
+  G.formLook = function (sid, stage) {
+    const f = clamp(stage || 0, 0, 6), sp = G.SPECIES[sid], gn = G.genome(sid);
+    // formes 1 à 5 : progression V9, puis la morphologie propre prend le dessus
+    const lk = _formLook(sid, Math.min(f, 4));
+    const T = [0, 0.3, 0.55, 0.8, 1, 1, 1][f];
+    lk.len = lerp(lk.len, gn.len * 1.05, T); lk.w = lerp(lk.w, gn.w, T); lk.bs = lerp(lk.bs, gn.bs, T);
+    if (f >= 2) lk.head = gn.head;
+    if (f >= 3) lk.shaft = gn.shaft;
+    if (f >= 3) lk.curve = gn.curve;
+    if (f >= 4) { lk.legs = gn.legs; lk.balls = gn.balls; }
+    if (f >= 5) { lk.heads = gn.heads >= 2 ? 2 : 1; lk.headSide = gn.headSide; lk.tier = 6; lk.el = sp.t; lk.wings10 = gn.wings; lk.wingType = gn.wingType; lk.halo10 = gn.halo; lk.hue10 = lk.h; lk.scale = 1.16; }
+    if (f >= 6) { lk.heads = gn.heads; lk.tier = 7; lk.wings10 = true; lk.scale = 1.2; lk.ex = (lk.ex || []).concat('stars'); }
+    lk.scale = [0.84, 0.92, 1, 1.07, 1.12, 1.16, 1.2][f];
+    return lk;
+  };
+  G.formNames = function (sid) {
+    const sp = G.SPECIES[sid], n = sp.n, ev = sp.evo || [];
+    const a = ev[0] && ev[0].n, b = ev[1] && ev[1].n;
+    const base = /^(Petit|P'tit) /i.test(n) ? 'Bébé ' + n.replace(/^(Petit|P'tit) /i, '') : "P'tit " + n;
+    const top = b || a || n;
+    return [base, n, a || n + ' Adulte', b || (a ? a + ' Alpha' : n + ' Alpha'), top + ' Ultime', top + ' Céleste', top + ' Absolu'];
+  };
+  G.formName = (sid, stage) => { const sp = G.SPECIES[sid]; if (!sp || !sp.sk) return sp ? sp.n : sid; return G.formNames(sid)[clamp(stage || 0, 0, 6)]; };
+
+  /* ================== 2. BULBIZ : 4 RARETÉS, 2 ÉVOLUTIONS CHACUNE ================== */
+  // forme 2 et 3 : Bulbiz · formes 4 et 5 : Bulbiz Rare · formes 6 et 7 : Bulbiz Royal · forme 7 : + 1 Bulbiz Ultime
+  Object.assign(G.RES.cristal, { n: 'Bulbiz', d: 'Formes 2 et 3. Uniquement dans les coffres.' });
+  Object.assign(G.RES.bulbiz2, { d: 'Formes 4 et 5. Coffres dès l\'étage 30.' });
+  Object.assign(G.RES.bulbiz3, { d: 'Formes 6 et 7. Coffres dès l\'étage 120.' });
+  G.RES.bulbiz4 = { n: 'Bulbiz Ultime', ico: '<x-i class=ic-bulbiz4></x-i>', d: 'Forme 7 (ultime). Coffres dès l\'étage 240.' };
+  G.BULBIZ_KEYS = ['cristal', 'bulbiz2', 'bulbiz3', 'bulbiz4'];
+  G.BULBIZ_LOOT.types = [
+    { k: 'cristal', minFloor: 1, chance: 0.8, perFloor: 0.0008, max: 0.95, qty: [1, 3] },
+    { k: 'bulbiz2', minFloor: 30, chance: 0.15, perFloor: 0.0006, max: 0.6, qty: [1, 2] },
+    { k: 'bulbiz3', minFloor: 120, chance: 0.06, perFloor: 0.00012, max: 0.4, qty: [1, 1] },
+    { k: 'bulbiz4', minFloor: 240, chance: 0.015, perFloor: 0.00003, max: 0.25, qty: [1, 1] },
+  ];
+  G.EVO10 = [null,
+    { lvl: 20, cost: { cristal: 3 } },
+    { lvl: 30, cost: { cristal: 6 } },
+    { lvl: 40, cost: { bulbiz2: 3 } },
+    { lvl: 50, cost: { bulbiz2: 6 } },
+    { lvl: 100, cost: { bulbiz3: 4 } },
+    { lvl: 200, cost: { bulbiz3: 6, bulbiz4: 1 } },
+  ];
+  G.evoCheck = function (sid) {
+    const e = G.S.coll[sid]; if (!e) return null;
+    const s = e.evo || 1; if (s >= G.EVO_MAX) return { max: true, s };
+    const R = G.EVO10[s], keys = Object.keys(R.cost);
+    const items = keys.map(k => { const T = G.BULBIZ_LOOT.types.find(t => t.k === k); return { k, need: R.cost[k], have: G.res(k), missing: Math.max(0, R.cost[k] - G.res(k)), minFloor: T.minFloor }; });
+    const lvlOk = e.lvl >= R.lvl, costOk = items.every(x => x.have >= x.need);
+    const main = items[0];
+    return { s, R: Object.assign({ cristal: main.need }, R), k: main.k, need: main.need, have: main.have, missing: main.missing, minFloor: main.minFloor, items,
+      checks: [{ n: `Niveau ${R.lvl}`, ok: lvlOk }].concat(items.map(x => ({ n: `${x.need} ${G.RES[x.k].n}`, ok: x.have >= x.need, have: x.have, need: x.need }))), ok: lvlOk && costOk };
+  };
+  G.canEvolve = (sid) => { const c = G.evoCheck(sid); return !!(c && c.ok); };
+  G.doEvolve = function (sid) {
+    const c = G.evoCheck(sid); if (!c || !c.ok) return false;
+    const e = G.S.coll[sid], spend = {}; c.items.forEach(x => { spend[x.k] = -x.need; });
+    G.addRes(spend);
+    e.evo = c.s + 1; e.stage = G.stageFromEvo(sid, e.evo);
+    G.S.dex.caught[G.formKey(sid, e.stage)] = 1; G.markSeen(sid, e.stage);
+    G.stat('evos'); G.statMax('maxEvo', e.evo); G.addBP(10); G.save();
+    return true;
+  };
+
+  /* ================== 3. 10 000 ÉTAGES ================== */
+  G.FLOOR_MAX = 10000;
+  if (G.GOUFFRE) {
+    // niveau des ennemis jusqu'à 200 (étage 235), puis puissance qui monte doucement jusqu'à l'étage 10 000
+    G.GOUFFRE.lvlOf = (n) => Math.min(200, Math.round(1 + (Math.min(n, G.FLOOR_MAX) - 1) * 0.85));
+    G.GOUFFRE.overK = (n) => { n = Math.min(n, G.FLOOR_MAX); return (1 + Math.min(0.25, n * 0.004)) * (n > 235 ? 1 + 0.0045 * (n - 235) + 0.0000004 * Math.pow(n - 235, 2) : 1); };
+    G.GOUFFRE.milestones = [25, 50, 75, 100, 150, 200, 250, 300, 400, 500, 650, 800, 1000, 1250, 1500, 2000, 2500, 3000, 4000, 5000, 6000, 7000, 8000, 9000, 10000];
+    const _ms = G.GOUFFRE.milestoneReward;
+    G.GOUFFRE.milestoneReward = (m) => Object.assign(_ms(m), { gems: Math.round(100 + Math.min(m, 10000) / 2) });
+  }
+  const _win = G.gouffreWin;
+  G.gouffreWin = function (n, sids) {
+    const out = _win.call(this, Math.min(n, G.FLOOR_MAX), sids);
+    const g = G.gouffreState();   // (gouffreState recrée l'objet : le lire après la victoire)
+    if (g.lvl > G.FLOOR_MAX) g.lvl = G.FLOOR_MAX;
+    g.best = Math.min(g.best, G.FLOOR_MAX);
+    out.maxed = g.best >= G.FLOOR_MAX; G.save();
+    return out;
+  };
+  G.floorFmt = (n) => n >= 10000 ? '10 000' : G.fmt(n);
+
+  /* ================== 4. GOUTTE DE SPERME (ancien « Jus de Zob ») ================== */
+  Object.assign(G.RES.jus, { n: 'Goutte de sperme', ico: '<x-i class=ic-goutte></x-i>', d: 'Expérience : donne-la à un Zob depuis sa fiche pour le faire monter de niveau.' });
+
+  /* ================== 5. MIGRATION ================== */
+  const _mig = G.migrate;
+  G.migrate = function () {
+    _mig();
+    const S = G.S;
+    if (!S.v10) {
+      // les anciens Zobs de forme 5 au-delà du niveau 100 restent au niveau atteint ; le plafond ne retire rien
+      for (const sid in S.coll) { const e = S.coll[sid]; e.evo = clamp(e.evo || 1, 1, 7); e.stage = e.evo - 1; }
+      S.res.bulbiz4 = S.res.bulbiz4 || 0;
+      const g = S.gouffre; if (g) { g.lvl = Math.min(g.lvl, G.FLOOR_MAX); g.best = Math.min(g.best, G.FLOOR_MAX); }
+      S.v10 = 1;
+    }
+  };
+})(window.G);
+
+</script>
+  <script>
+/* =========================================================
+   SLIPLAND V10 — Interface : illustrations (objets, Bulbiz, Goutte), inventaire, barres, invocation, révélation
+   ========================================================= */
+(function (G) {
+  'use strict';
+  const esc = (s) => G.esc(s);
+  let AID = 0;
+  const SVG = (inner) => `<svg class="art" viewBox="0 0 64 64" aria-hidden="true">${inner}</svg>`;
+
+  /* ================== GOUTTE DE SPERME (XP) ================== */
+  G.ART.jus = () => { const u = 'gt' + (++AID); return SVG(`<defs><radialGradient id="${u}a" cx=".38" cy=".3" r=".75"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#f6f1e2"/><stop offset="1" stop-color="#cfc6ad"/></radialGradient></defs>
+    <ellipse cx="32" cy="59" rx="15" ry="3.5" fill="rgba(0,0,0,.25)"/>
+    <path d="M32 4c9 12 19 22 19 33a19 19 0 01-38 0C13 26 23 16 32 4z" fill="url(#${u}a)" stroke="#5d4f3a" stroke-width="2.4"/>
+    <path d="M22 33c1-6 4-11 8-15" stroke="#fff" stroke-width="3.4" stroke-linecap="round" fill="none"/>
+    <text x="32" y="47" text-anchor="middle" font-family="Lilita One, sans-serif" font-size="14" fill="#ff4fa8" stroke="#7a1e52" stroke-width=".6">XP</text>
+    <path d="M51 10l1.4 3 3 1.4-3 1.4L51 19l-1.4-3-3-1.4 3-1.4z" fill="#fff"/>`); };
+
+  /* ================== BULBIZ ULTIME ================== */
+  G.ART.bulbiz4 = () => { const u = 'b4' + (++AID); return SVG(`<defs><radialGradient id="${u}b" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#ffe9ff"/><stop offset=".5" stop-color="#c46bff"/><stop offset="1" stop-color="#4b1a8a"/></radialGradient><linearGradient id="${u}r" x1="0" x2="1"><stop offset="0" stop-color="#ff4d7a"/><stop offset=".33" stop-color="#ffd23f"/><stop offset=".66" stop-color="#4fffb0"/><stop offset="1" stop-color="#4fb0ff"/></linearGradient></defs>
+    <circle cx="32" cy="36" r="27" fill="none" stroke="url(#${u}r)" stroke-width="3" opacity=".8" class="spin10"/>
+    <ellipse cx="32" cy="60" rx="17" ry="3" fill="rgba(0,0,0,.28)"/>
+    <path d="M32 18c12 0 20 9 20 20 0 11-8.6 19-20 19S12 49 12 38c0-11 8-20 20-20z" fill="url(#${u}b)" stroke="#2c0b52" stroke-width="2.4"/>
+    <path d="M32 2l3 7 7.5.7-5.7 5 1.7 7.3L32 18.3 25.5 22l1.7-7.3-5.7-5L29 9z" fill="#fff3a0" stroke="#6a3a00" stroke-width="1.8" stroke-linejoin="round"/>
+    <circle cx="32" cy="38" r="6" fill="#4fffe0" stroke="#2c0b52" stroke-width="2"/><circle cx="30" cy="36" r="2" fill="#fff"/>
+    <path d="M20 31c2-5 6-8 10-9" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none" opacity=".7"/>`); };
+
+  /* ================== OBJETS : illustration encadrée selon la rareté ================== */
+  const RC = { C: ['#e9edf4', '#9aa6bd'], R: ['#c9ecff', '#2f8fe0'], E: ['#f1d6ff', '#9c3ce6'], L: ['#fff1b8', '#ff9f1a'], M: ['#ffd0de', '#ff4d7a'] };
+  G.itemArt = function (id) {
+    const I = G.ITEMS[id]; if (!I) return '';
+    const raw = G.itemSVG(id); if (!raw) return I.ico || '';
+    const r = I.r || 'C', [c1, c2] = RC[r] || RC.C, u = 'ia' + (++AID);
+    const vb = (raw.match(/viewBox="([^"]+)"/) || [0, '0 0 100 100'])[1], inner = raw.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '');
+    let deco = `<circle cx="50" cy="50" r="40" fill="url(#${u}g)"/>`;
+    if (r === 'R' || r === 'E' || r === 'L' || r === 'M') deco += [[16, 20], [84, 26], [80, 82], [20, 78]].map(([x, y], i) => `<path class="tw10" style="animation-delay:${i * .4}s" d="M${x} ${y - 5}l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5z" fill="#fff"/>`).join('');
+    if (r === 'E') deco += `<path d="M50 12 L83 31 V69 L50 88 L17 69 V31 Z" fill="none" stroke="${c2}" stroke-width="2.5" opacity=".6"/>`;
+    if (r === 'L' || r === 'M') deco = `<g class="spin10" style="transform-origin:50px 50px">${Array.from({ length: 12 }, (_, i) => `<path d="M50 50 L${50 + 50 * Math.cos((i * 30 - 5) * Math.PI / 180)} ${50 + 50 * Math.sin((i * 30 - 5) * Math.PI / 180)} L${50 + 50 * Math.cos((i * 30 + 5) * Math.PI / 180)} ${50 + 50 * Math.sin((i * 30 + 5) * Math.PI / 180)} Z" fill="${r === 'M' ? `hsl(${i * 30},90%,70%)` : c1}" opacity=".35"/>`).join('')}</g>` + deco + `<circle cx="50" cy="50" r="42" fill="none" stroke="${r === 'M' ? `url(#${u}p)` : c2}" stroke-width="3"/>`;
+    return `<svg class="iart10 r-${r}" viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="${u}g"><stop offset="0" stop-color="${c1}" stop-opacity=".9"/><stop offset="1" stop-color="${c2}" stop-opacity="0"/></radialGradient><linearGradient id="${u}p" x1="0" x2="1"><stop offset="0" stop-color="#ff4d7a"/><stop offset=".5" stop-color="#ffd23f"/><stop offset="1" stop-color="#4fb0ff"/></linearGradient></defs>${deco}<svg x="12" y="10" width="76" height="76" viewBox="${vb}">${inner}</svg></svg>`;
+  };
+  for (const k in G.ITEMS) { const a = G.itemArt(k); if (a) G.ITEMS[k].ico = a; }
+
+  /* ================== INVENTAIRE : onglets Objets / Ressources ================== */
+  let bagTab = 'items';
+  const _bag = G.bagGrid;
+  G.bagGrid = function () {
+    _bag();
+    const el = document.querySelector('.bag3'); if (!el) return;
+    const items = el.querySelector('.igrid'), res = el.querySelector('.bag-res');
+    if (!items || !res || el.querySelector('.bagtab10')) return;
+    const n = G.S.inv.length;
+    items.insertAdjacentHTML('beforebegin', `<div class="bagtab10"><button data-bt="items" class="${bagTab === 'items' ? 'on' : ''}">OBJETS<em>${n}</em></button><button data-bt="res" class="${bagTab === 'res' ? 'on' : ''}">RESSOURCES</button></div>`);
+    const apply = () => { items.style.display = bagTab === 'items' ? '' : 'none'; res.style.display = bagTab === 'res' ? '' : 'none'; G.$$('.bagtab10 button', el).forEach(b => b.classList.toggle('on', b.dataset.bt === bagTab)); };
+    G.$$('.bagtab10 button', el).forEach(b => b.onclick = () => { bagTab = b.dataset.bt; G.sfx('click'); apply(); });
+    apply();
+  };
+
+  /* ================== FICHE : barre d'expérience en forme de bite ================== */
+  const _cre = G.creatureScreen;
+  G.creatureScreen = function (sid, back) {
+    _cre(sid, back);
+    const el = document.querySelector('.cre3'); if (!el) return;
+    const e = G.S.coll[sid], cap = G.lvlCap(e), need = G.xpNeed(e.lvl), p = e.lvl >= cap ? 1 : Math.min(1, (e.xp || 0) / need);
+    const lc = G.$('.c3-left .lcap', el);
+    if (lc && !G.$('.xp10', el)) lc.insertAdjacentHTML('afterend', `<div class="xp10 b10w"><div class="bite10"><i style="width:${p * 100}%"></i></div><small>${e.lvl >= cap ? 'MAX' : Math.floor(p * 100) + ' %'}</small></div>`);
+  };
+
+  /* ================== ENTRAÎNEMENT : la Goutte remplace la fiole ================== */
+  const _tr = G.trainingScreen;
+  G.trainingScreen = function (tab) { _tr(tab); const p = document.querySelector('.train7 .potion3'); if (p) p.outerHTML = `<div class="t10-drop">${G.ART.jus()}</div>`; };
+
+  /* ================== RÉVÉLATION D'UN ZOB (invocation, intro) ================== */
+  const STARS = { C: 1, R: 2, E: 3, L: 4, M: 5, S: 5 };
+  G.revealCreature = function (sid, res, title = 'Nouveau Zob !') {
+    const sp = G.SPECIES[sid], R = G.RARITY[sp.r], e = (res && res.entry) || G.S.coll[sid];
+    if (R.ord >= 2) G.sfx('rare'); else G.sfx('level');
+    if (R.ord >= 3) G.fx.confetti(110);
+    const info = res && res.isNew ? '<span class="newtag">NOUVEAU !</span>' : res && res.wish ? `<span class="rv-dup">${G.icon('wish')} Doublon : +1 Vœu</span>` : '';
+    return G.choose('', `<div class="rv10 r-${sp.r}" style="--rc:${R.col}"><div class="rv-title">${esc(title)}</div>
+      <div class="rv-rays" style="--rc:${R.col}"></div>
+      <div class="rv-card"><div class="rv-spr">${G.speciesSVG(sid, e.stage, { shiny: e.shiny, rar: sp.r })}</div>
+        <div class="rv-stars">${'★'.repeat(STARS[sp.r] || 1)}</div><span class="rv-r">${R.n.toUpperCase()}</span>
+        <div class="rv-n">${esc(G.formName(sid, e.stage))}</div>
+        <div class="rv-meta">${G.TYPES[sp.t].ico} ${G.TYPES[sp.t].n} · ${G.CLASSES[sp.c].ico} ${G.CLASSES[sp.c].n}</div></div>
+      <div class="rv-info">${info}</div></div>`, ['Génial !'], null, { cls: 'reveal-wrap' });
+  };
+
+  /* ================== INVOCATION : taux visibles, garantie en jauge ================== */
+  const _h = G.hatchScreen;
+  G.hatchScreen = function () {
+    _h();
+    const el = document.querySelector('.bab3'); if (!el) return;
+    const sel = (G.$('.ht-tab.on', el) || {}).dataset; const k = (sel && sel.e) || 'mystere', E = G.EGGS[k];
+    const col = { mystere: 'rgba(255,140,200,.4)', astral: 'rgba(110,170,255,.45)', cosmique: 'rgba(190,120,255,.5)' }[k];
+    el.style.setProperty('--bab-c', col);
+    const card = G.$('.ht-card', el), btn = G.$('#h1', el);
+    if (card && btn && !card.querySelector('.odds10')) {
+      btn.insertAdjacentHTML('beforebegin', `<div class="odds10">${Object.entries(E.rates).sort((a, b) => G.RARITY[b[0]].ord - G.RARITY[a[0]].ord).map(([r, v]) => `<span style="background:${G.RARITY[r].col}">${G.RARITY[r].n} ${v}%</span>`).join('')}</div>
+        <div class="pity10 b10w"><div class="bite10"><i style="position:absolute;left:0;top:0;bottom:0;width:${Math.min(100, (G.S.eggPity[k] || 0) / E.pity * 100)}%;background:linear-gradient(180deg,#ffd76a,#ff9f1a)"></i></div><small>${G.RARITY[E.pityR].n} garanti : ${G.S.eggPity[k] || 0}/${E.pity}</small></div>`);
+    }
+  };
+})(window.G);
+
+</script>
+  <script>
+/* Configuration publique du backend en ligne (Supabase).
+   La clé "anon" est publique par conception : elle ne donne aucun droit sans compte,
+   toutes les données sont protégées par les règles RLS et les fonctions serveur (server/schema.sql). */
+window.SLIPLAND_ONLINE = {
+  url: 'https://kuyjdibqqxixzkzeojub.supabase.co',
+  anon: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt1eWpkaWJxcXhpeHpremVvanViIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU5NzQ1OTksImV4cCI6MjExMTU1MDU5OX0.V_arx3c1J9l_ikYe8R06Rlu8Ub3IXtLz6fyK59V38I8'
+};
+
+</script>
+  <script>
+/* =========================================================
+   SLIPLAND V10 — Comptes et classement en ligne (Supabase : Auth + Postgres + fonctions serveur)
+   - Compte obligatoire pour jouer : création, connexion, déconnexion, session renouvelée automatiquement
+   - Progression sauvegardée sur le serveur (retrouvée depuis un autre appareil)
+   - Classement réel : lu depuis le serveur ; l'étage est validé côté serveur (plausibilité, bornes)
+   Côté client : seulement l'URL du projet et la clé publique « anon » (prévue pour être publique ;
+   la sécurité repose sur les règles RLS et les fonctions serveur). Aucun secret ici.
+   ========================================================= */
+(function (G) {
+  'use strict';
+  const CFG = window.SLIPLAND_ONLINE || {};
+  const SKEY = 'slipland_session_v1';
+  const esc = (s) => G.esc(s);
+  const configured = () => !!(CFG.url && CFG.anon);
+  let session = null;
+  try { session = JSON.parse(localStorage.getItem(SKEY) || 'null'); } catch (e) { session = null; }
+  const store = () => { try { if (session) localStorage.setItem(SKEY, JSON.stringify(session)); else localStorage.removeItem(SKEY); } catch (e) { } };
+
+  async function http(path, opt = {}, auth = true) {
+    const headers = Object.assign({ apikey: CFG.anon, 'Content-Type': 'application/json' }, opt.headers || {});
+    if (auth && session) headers.Authorization = 'Bearer ' + session.access_token;
+    const r = await fetch(CFG.url + path, Object.assign({}, opt, { headers }));
+    const txt = await r.text(); let body = null; try { body = txt ? JSON.parse(txt) : null; } catch (e) { body = txt; }
+    if (!r.ok) { const msg = (body && (body.msg || body.message || body.error_description || body.error)) || ('HTTP ' + r.status); const err = new Error(msg); err.status = r.status; err.body = body; throw err; }
+    return body;
+  }
+  function setSession(s) {
+    if (!s || !s.access_token) { session = null; store(); return; }
+    session = { access_token: s.access_token, refresh_token: s.refresh_token, expires_at: s.expires_at || Math.floor(Date.now() / 1000) + (s.expires_in || 3600), user: { id: s.user.id, email: s.user.email, pseudo: (s.user.user_metadata || {}).pseudo } };
+    store();
+  }
+  async function fresh() {
+    if (!session) return false;
+    if (session.expires_at - Date.now() / 1000 > 90) return true;
+    try { setSession(await http('/auth/v1/token?grant_type=refresh_token', { method: 'POST', body: JSON.stringify({ refresh_token: session.refresh_token }) }, false)); return true; }
+    catch (e) { if (e.status === 400 || e.status === 401) { session = null; store(); } return false; }
+  }
+  const rpc = async (fn, args = {}) => { if (!(await fresh())) throw new Error('NON_CONNECTE'); return http('/rest/v1/rpc/' + fn, { method: 'POST', body: JSON.stringify(args) }); };
+  const FR = (m) => {
+    m = String(m || '');
+    if (/PSEUDO_PRIS/.test(m)) return 'Ce pseudo est déjà pris.';
+    if (/PSEUDO_INVALIDE/.test(m)) return 'Pseudo : 3 à 16 caractères (lettres, chiffres, - et _).';
+    if (/Invalid login credentials/i.test(m)) return 'E-mail ou mot de passe incorrect.';
+    if (/already registered|already been registered/i.test(m)) return 'Un compte existe déjà avec cet e-mail.';
+    if (/Password should be at least/i.test(m)) return 'Mot de passe trop court (8 caractères minimum).';
+    if (/valid email|invalid email|Unable to validate email/i.test(m)) return 'Adresse e-mail invalide.';
+    if (/Email not confirmed/i.test(m)) return 'Confirme ton adresse e-mail avant de te connecter.';
+    if (/rate limit|too many/i.test(m)) return 'Trop de tentatives, réessaie dans un moment.';
+    if (/Failed to fetch|NetworkError|Load failed/i.test(m)) return 'Pas de connexion au serveur. Vérifie ton réseau.';
+    if (/Database error saving new user/i.test(m)) return 'Ce pseudo est déjà pris ou invalide.';
+    return m;
+  };
+
+  G.online = {
+    configured, get session() { return session; }, FR,
+    user: () => session && session.user,
+    async signUp(pseudo, email, password) {
+      if (!/^[A-Za-z0-9_-]{3,16}$/.test(pseudo)) throw new Error('PSEUDO_INVALIDE');
+      const free = await http('/rest/v1/rpc/pseudo_free', { method: 'POST', body: JSON.stringify({ p: pseudo }) }, false);
+      if (!free) throw new Error('PSEUDO_PRIS');
+      const r = await http('/auth/v1/signup', { method: 'POST', body: JSON.stringify({ email, password, data: { pseudo } }) }, false);
+      if (r && r.access_token) setSession(r); else if (r && r.session) setSession(r.session);
+      if (!session) throw new Error('Email not confirmed');
+      return session.user;
+    },
+    async signIn(email, password) { setSession(await http('/auth/v1/token?grant_type=password', { method: 'POST', body: JSON.stringify({ email, password }) }, false)); return session.user; },
+    async signOut() { try { if (session) await http('/auth/v1/logout', { method: 'POST' }); } catch (e) { } session = null; store(); },
+    async ready() { return configured() && !!session && (await fresh() || !!session); },
+    getSave: () => rpc('get_save'),
+    leaderboard: (n = 100) => rpc('get_leaderboard', { p_limit: n }),
+    myRank: () => rpc('my_rank'),
+    async push(force) {
+      if (!configured() || !session || !G.S) return null;
+      const data = JSON.parse(JSON.stringify(G.S)); delete data.__cloud;
+      const r = await rpc('save_progress', { p_data: data, p_version: (G.S.cloudVersion || 0) });
+      if (r && r.ok) { G.S.cloudVersion = r.version; G.S.cloudBest = r.best_floor; G.S.account = session.user.id; G._saveLocalOnly = true; try { G.save(true); } finally { G._saveLocalOnly = false; } }
+      return r;
+    },
+  };
+
+  /* ---------- synchronisation : chaque sauvegarde locale part aussi sur le serveur (regroupée) ---------- */
+  let pushT = null, pushing = false;
+  G.cloudSync = function (delay = 6000) {
+    if (!configured() || !session) return;
+    clearTimeout(pushT);
+    pushT = setTimeout(async () => {
+      if (pushing) return G.cloudSync(2000); pushing = true;
+      try {
+        const r = await G.online.push();
+        if (r && r.conflict) await G.resolveConflict();
+        G.cloudStatus = 'ok';
+      } catch (e) { G.cloudStatus = 'off'; }
+      pushing = false;
+    }, delay);
+  };
+  const _save = G.save;
+  G.save = function (force) { const r = _save.apply(this, arguments); if (!G._saveLocalOnly) G.cloudSync(); return r; };
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && session) G.cloudSync(0); });
+  const _win = G.gouffreWin; if (_win) G.gouffreWin = function () { const r = _win.apply(this, arguments); G.cloudSync(800); return r; };
+
+  // charger la partie du compte (nouvel appareil, autre joueur, conflit)
+  G.applyCloud = function (cloud) {
+    if (!cloud || !cloud.data) return false;
+    const d = cloud.data; d.cloudVersion = cloud.version; d.account = session.user.id;
+    localStorage.setItem('chibrequest_save_v1', JSON.stringify(d)); G.load(); return true;
+  };
+  G.resolveConflict = async function () {
+    const c = await G.online.getSave();
+    const i = await G.choose('Autre appareil', `<p class="center">Une progression plus récente existe sur ton compte (étage ${c.best_floor}).</p>`, ['Charger la progression du compte', 'Garder cette partie']);
+    if (i === 0) { G.applyCloud(c); G.home(); } else { G.S.cloudVersion = c.version; G.cloudSync(0); }
+  };
+  // après connexion : la sauvegarde du compte prime ; un compte vide reçoit la partie locale
+  G.afterLogin = async function (isNew) {
+    const c = await G.online.getSave();
+    const localOther = G.S.account && G.S.account !== session.user.id;
+    if (c && c.data) { G.applyCloud(c); return 'cloud'; }
+    if (localOther) { localStorage.removeItem('chibrequest_save_v1'); G.load(); }
+    G.S.account = session.user.id; G.S.name = session.user.pseudo || G.S.name; G.S.cloudVersion = 0;
+    await G.online.push(true);
+    return isNew ? 'new' : 'import';
+  };
+
+  /* ---------- écran de compte (obligatoire) ---------- */
+  G.authScreen = function (done, mode = 'signup') {
+    const el = G.page('auth10', `<div class="au-box"><div class="au-logo">SLIPLAND<small>Compte obligatoire pour jouer</small></div>
+      ${!configured() ? `<p class="au-err">Le service en ligne n'est pas encore configuré sur cette version du jeu.</p>` : `
+      <div class="au-tabs"><button data-m="signup" class="${mode === 'signup' ? 'on' : ''}">CRÉER UN COMPTE</button><button data-m="login" class="${mode === 'login' ? 'on' : ''}">SE CONNECTER</button></div>
+      <form id="auF" autocomplete="on">
+        ${mode === 'signup' ? '<label>Pseudo<input id="auP" maxlength="16" autocomplete="nickname" placeholder="3 à 16 caractères" required></label>' : ''}
+        <label>E-mail<input id="auE" type="email" autocomplete="email" required></label>
+        <label>Mot de passe<input id="auW" type="password" minlength="8" autocomplete="${mode === 'signup' ? 'new-password' : 'current-password'}" placeholder="8 caractères minimum" required></label>
+        <p class="au-err" id="auErr"></p>
+        <button class="v3btn ${mode === 'signup' ? 'red' : 'blue'} big" id="auGo" type="submit">${mode === 'signup' ? 'CRÉER MON COMPTE' : 'SE CONNECTER'}</button>
+      </form>`}</div>`, null);
+    G.$$('[data-m]', el).forEach(b => b.onclick = () => G.authScreen(done, b.dataset.m));
+    const f = G.$('#auF', el); if (!f) return;
+    f.onsubmit = async (ev) => {
+      ev.preventDefault();
+      const btn = G.$('#auGo', el), err = G.$('#auErr', el); btn.disabled = true; err.textContent = ''; btn.classList.add('wait');
+      try {
+        if (mode === 'signup') await G.online.signUp(G.$('#auP', el).value.trim(), G.$('#auE', el).value.trim(), G.$('#auW', el).value);
+        else await G.online.signIn(G.$('#auE', el).value.trim(), G.$('#auW', el).value);
+        const how = await G.afterLogin(mode === 'signup');
+        G.toast(how === 'cloud' ? 'Progression du compte chargée' : 'Compte prêt : ta progression est sauvegardée en ligne', 'gold');
+        done && done();
+      } catch (e) { err.textContent = FR(e.message); btn.disabled = false; btn.classList.remove('wait'); }
+    };
+  };
+
+  /* ---------- écran titre : JOUER exige un compte ---------- */
+  const _title = G.title;
+  G.title = function () {
+    _title();
+    const play = G.$('#tsPlay'); if (!play) return;
+    const go = () => { G.sfx('win'); if (!G.S.starter) G.intro(); else G.hub(); };
+    play.onclick = async () => {
+      if (session && configured()) { go(); G.cloudSync(0); return; }
+      G.authScreen(() => go());
+    };
+    const box = play.parentElement;
+    if (session && configured()) box.insertAdjacentHTML('beforeend', `<p class="ts-acc">Connecté : <b>${esc(session.user.pseudo || session.user.email)}</b> · <button id="tsOut">Se déconnecter</button></p>`);
+    const out = G.$('#tsOut'); if (out) out.onclick = async () => { await G.online.signOut(); G.title(); };
+  };
+
+  /* ---------- classement réel ---------- */
+  G.leaderScreen = function () {
+    const el = G.page('lb10', `<button class="tm-back abs" data-close>‹</button><div class="v3head"><h1>CLASSEMENT</h1></div>
+      <div class="lb10-me" id="lbMe"></div><div class="v3scroll"><div class="lb10-list" id="lbList"><div class="lb10-load"><i></i><p>Chargement du classement...</p></div></div><div style="height:90px"></div></div>`, null);
+    const back = G.$('[data-close]', el); back.onclick = () => { G.sfx('click'); G.home(); };
+    const fail = (m) => { const l = G.$('#lbList'); if (l) l.innerHTML = `<div class="lb10-err"><b>Classement indisponible</b><p>${esc(m)}</p><button class="v3btn blue" id="lbRetry">RÉESSAYER</button></div>`; const r = G.$('#lbRetry'); if (r) r.onclick = () => G.leaderScreen(); };
+    if (!configured()) return fail('Le service en ligne n\'est pas configuré.');
+    if (!session) return fail('Connecte-toi pour voir le classement.');
+    G.cloudSync(0);
+    Promise.all([G.online.leaderboard(100), G.online.myRank()]).then(([rows, me]) => {
+      const l = G.$('#lbList'), m = G.$('#lbMe'); if (!l) return;
+      if (m) m.innerHTML = me && me.rank ? `<span>TON RANG</span><b>#${me.rank}</b><em>${esc(me.pseudo)} · étage ${G.floorFmt ? G.floorFmt(me.best_floor) : me.best_floor}</em><small>${me.total} joueur${me.total > 1 ? 's' : ''} classé${me.total > 1 ? 's' : ''}</small>` : `<span>TON RANG</span><b>—</b><em>Franchis un étage pour entrer au classement</em>`;
+      if (!rows || !rows.length) { l.innerHTML = '<div class="lb10-err"><b>Aucun joueur classé pour l\'instant</b><p>Sois le premier à franchir un étage !</p></div>'; return; }
+      l.innerHTML = rows.map(r => `<div class="lb10-r ${r.me ? 'me' : ''} ${r.rank <= 3 ? 'top' + r.rank : ''}"><em>${r.rank}</em><b>${esc(r.pseudo)}</b><span>${G.icon('flag')} ${G.floorFmt ? G.floorFmt(r.best_floor) : r.best_floor}</span></div>`).join('');
+    }).catch(e => fail(FR(e.message)));
+  };
+  G.rankScreen = G.leaderScreen;
+
+  /* ---------- réglages : compte ---------- */
+  const _set = G.settings3;
+  if (_set) G.settings3 = function () {
+    _set();
+    const host = document.querySelector('.vol9'); if (!host) return;
+    host.insertAdjacentHTML('beforebegin', `<div class="vol9 acc10"><h3>${G.icon('person')} COMPTE</h3>${session ? `<p><b>${esc(session.user.pseudo || '')}</b> · ${esc(session.user.email || '')}</p><p class="small">Progression sauvegardée en ligne${G.S.cloudBest !== undefined ? ` · étage validé ${G.S.cloudBest}` : ''}</p><button class="v3btn dark" id="acOut">SE DÉCONNECTER</button>` : '<p>Non connecté</p>'}</div>`);
+    const o = document.getElementById('acOut'); if (o) o.onclick = async () => { await G.online.signOut(); G.title(); };
   };
 })(window.G);
 
