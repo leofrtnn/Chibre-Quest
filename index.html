@@ -2668,6 +2668,7 @@ html.reduce-motion .fx6-dust { display: none; }
 .gf-btns .v3btn { min-width: 0; }
 @media (max-width: 360px) { .gf-btns { gap: 84px; padding: 0 8px; } .gf-btns .v3btn { font-size: 15px !important; padding-left: 4px; padding-right: 4px; } }
 .gf-sec.dim { color: rgba(255,255,255,.6); font-size: 12px; text-transform: none; letter-spacing: 0; }
+.bagtab10 button:disabled { opacity: 1; cursor: default; }
 
 </style>
   <link rel="manifest" href="manifest.json">
@@ -12225,7 +12226,7 @@ window.G.dailyPopup = function () { return Promise.resolve(window.G.daily30Scree
     if (!items || !res || el.querySelector('.bagtab10')) return;
     const n = G.S.inv.length;
     items.insertAdjacentHTML('beforebegin', `<div class="bagtab10"><button data-bt="items" class="${bagTab === 'items' ? 'on' : ''}">OBJETS<em>${n}</em></button><button data-bt="res" class="${bagTab === 'res' ? 'on' : ''}">RESSOURCES</button></div>`);
-    const apply = () => { items.style.display = bagTab === 'items' ? '' : 'none'; res.style.display = bagTab === 'res' ? '' : 'none'; G.$$('.bagtab10 button', el).forEach(b => b.classList.toggle('on', b.dataset.bt === bagTab)); };
+    const apply = () => { items.style.display = bagTab === 'items' ? '' : 'none'; res.style.display = bagTab === 'res' ? '' : 'none'; G.$$('.bagtab10 button', el).forEach(b => { b.classList.toggle('on', b.dataset.bt === bagTab); b.disabled = b.dataset.bt === bagTab; }); };
     G.$$('.bagtab10 button', el).forEach(b => b.onclick = () => { bagTab = b.dataset.bt; G.sfx('click'); apply(); });
     apply();
   };
