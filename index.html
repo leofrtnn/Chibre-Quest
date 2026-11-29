@@ -2303,6 +2303,182 @@ html.reduce-motion .fx6-dust { display: none; }
 .team3 .tmc.sel .pc-check { opacity: .85; transform: scale(.7); }
 
 </style>
+  <style>
+/* =========================================================
+   SLIPLAND V9 — barres en forme de bite, boutons façon référence, évolution, combats, chargement
+   ========================================================= */
+:root {
+  /* silhouette horizontale : bourses à gauche, tige, gland à droite (masque étiré sur la barre) */
+  --bite-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 40' preserveAspectRatio='none'%3E%3Ccircle cx='13' cy='25' r='13'/%3E%3Ccircle cx='24' cy='25' r='13'/%3E%3Crect x='20' y='8' width='160' height='24' rx='12'/%3E%3Cellipse cx='180' cy='20' rx='19' ry='17'/%3E%3C/svg%3E");
+}
+
+/* ---------- barres de vie, de tour, de progression, de chargement : forme de bite ---------- */
+.hpbar, .gbar, .bb-bar, .cm-bar, .oc-bar, .sp-bar, .bite9 {
+  -webkit-mask: var(--bite-mask) center / 100% 100% no-repeat; mask: var(--bite-mask) center / 100% 100% no-repeat;
+  border: 0 !important; border-radius: 0 !important; position: relative;
+}
+.hpbar::after, .gbar::after, .bb-bar::after, .cm-bar::after, .oc-bar::after, .sp-bar::after, .bite9::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(90deg, rgba(0,0,0,.28) 0 11%, transparent 11.5% 88.5%, rgba(0,0,0,.35) 89% 90%, rgba(255,255,255,.18) 90.5% 100%),
+              linear-gradient(180deg, rgba(255,255,255,.28), rgba(255,255,255,0) 45%, rgba(0,0,0,.2));
+}
+.b-field .hpbar { height: 18px !important; background: #1a0d14; margin-top: 2px; }
+.b-field .hptext { z-index: 2; font-size: 10.5px; line-height: 18px; padding-left: 6%; }
+.b-field .gbar { height: 9px; margin-top: 3px; background: rgba(255,255,255,.18); }
+.gbar i { background: linear-gradient(90deg, #ffd23f, #ffb000); }
+.bb-bar { height: 24px !important; }
+.cm-bar { height: 12px !important; background: rgba(0,0,0,.35); }
+.cm-bar i { background: linear-gradient(90deg, #ff8fd8, #ff4fa8) !important; }
+.oc-bar { height: 12px !important; }
+
+/* ---------- boutons : formes, anneau clair, couleurs pleines comme les captures de référence ---------- */
+.v3btn { border: 0 !important; border-radius: 26px !important; font-family: var(--font-t); letter-spacing: .03em; color: #fff; text-shadow: none;
+  box-shadow: 0 0 0 4px var(--ring, rgba(255,255,255,.35)), inset 0 -5px 0 rgba(0,0,0,.18) !important; transition: transform .08s, filter .15s; }
+.v3btn::before { display: none !important; }
+.v3btn.blue, .v3btn.indigo { background: #5468e6 !important; --ring: #8f9cf3; }
+.v3btn.red { background: #e05a45 !important; --ring: #f2907e; }
+.v3btn.teal { background: #58ccb8 !important; --ring: #a9efe2; }
+.v3btn.orange, .v3btn.gold { background: #e8a23c !important; --ring: #ffd391; color: #fff; }
+.v3btn.pink { background: #f0569a !important; --ring: #ff9cc6; }
+.v3btn.dark { background: #2b2330 !important; --ring: #4c4253; }
+.v3btn:disabled { filter: saturate(.35) brightness(.85); opacity: .9; }
+.v3btn:active:not(:disabled) { transform: translateY(3px) scale(.985); box-shadow: 0 0 0 4px var(--ring), inset 0 -2px 0 rgba(0,0,0,.18) !important; }
+.v3btn.big { min-height: 62px; font-size: 21px; }
+.v3btn .badge { border-radius: 99px; background: rgba(0,0,0,.35); }
+
+/* ---------- moins de texte ---------- */
+.v3hint, .gf-theme, .db-mech p, .h3-zone small::after { display: none !important; }
+
+/* ---------- compteur de Bulbiz (toujours visible, jamais masqué) ---------- */
+.bzbar { display: flex; justify-content: center; gap: 8px; margin: 6px auto 4px; position: relative; z-index: 20; }
+.bz { display: flex; align-items: center; gap: 4px; padding: 3px 12px 3px 4px; border-radius: 99px; background: rgba(10,5,25,.72); border: 2px solid rgba(255,255,255,.18); }
+.bz i { width: 30px; height: 30px; display: grid; place-items: center; }
+.bz i svg { width: 100%; height: 100%; }
+.bz b { font: 900 17px var(--font-t); color: #fff; min-width: 1.2em; text-align: center; }
+.bz.hl { border-color: #ffd23f; box-shadow: 0 0 12px rgba(255,210,63,.55); }
+.bzi { display: inline-block; width: 18px; height: 18px; vertical-align: -4px; } .bzi svg { width: 100%; height: 100%; }
+
+/* ---------- écran d'évolution ---------- */
+.evo9 { background: radial-gradient(120% 80% at 50% 30%, #4a2f8a, #1d1238 70%) !important; }
+.evo9 .v3head h1 { font-size: 34px; }
+.ev9-pair { display: grid; grid-template-columns: 1fr 40px 1fr; align-items: center; gap: 4px; padding: 6px 8px; }
+.ev9-card { text-align: center; background: rgba(255,255,255,.08); border-radius: 22px; padding: 10px 6px 12px; border: 2px solid rgba(255,255,255,.14); }
+.ev9-card.next { background: radial-gradient(90% 70% at 50% 40%, rgba(255,210,63,.25), rgba(255,255,255,.06)); border-color: #ffd23f; box-shadow: 0 0 18px rgba(255,210,63,.35); }
+.ev9-spr { height: 150px; display: grid; place-items: center; } .ev9-spr svg { height: 100%; }
+.ev9-card b { display: block; font: 900 15px var(--font-t); color: #fff; line-height: 1.1; margin-top: 4px; }
+.ev9-card small { display: block; font-size: 11px; opacity: .75; letter-spacing: .06em; }
+.ev9-lv { display: inline-block; margin-top: 6px; padding: 2px 10px; border-radius: 99px; background: rgba(0,0,0,.35); font-style: normal; font-weight: 900; color: #ffd23f; }
+.ev9-arrow { display: grid; place-items: center; } .ev9-arrow x-i { width: 34px; height: 34px; transform: rotate(90deg); animation: ev9a 1s ease-in-out infinite; }
+@keyframes ev9a { 50% { transform: rotate(90deg) translateY(-6px); } }
+.ev9-final { display: flex; justify-content: center; padding: 8px 40px; }
+.ev9-final .ev9-card { width: 220px; } .ev9-final .ev9-spr { height: 200px; }
+.ev9-tag { display: inline-block; margin-top: 6px; padding: 3px 10px; border-radius: 99px; background: #5468e6; font-style: normal; font-weight: 900; font-size: 12px; }
+.ev9-tag.gold { background: linear-gradient(90deg, #ffd23f, #ff9f1a); color: #3a2200; }
+.ev9-req { display: flex; flex-direction: column; gap: 10px; padding: 12px 16px; }
+.rq9 { display: grid; grid-template-columns: 44px 1fr auto; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 18px; background: rgba(0,0,0,.3); border: 2px solid rgba(255,255,255,.12); color: #fff; }
+.rq9 > span { width: 40px; height: 40px; display: grid; place-items: center; } .rq9 > span x-i { width: 28px; height: 28px; } .rq9 > span.art svg { width: 44px; height: 44px; }
+.rq9 b { font-size: 16px; } .rq9 em { font-style: normal; font: 900 22px var(--font-t); }
+.rq9 em strong { color: #ff8a8a; } .rq9.ok em strong { color: #6dff9e; }
+.rq9.ok { border-color: #58ccb8; background: rgba(88,204,184,.15); }
+.rq9 small { grid-column: 2 / 4; font-size: 12px; color: #ffd0d0; margin-top: -4px; }
+.ev9-btns { position: absolute; left: 16px; right: 16px; bottom: max(24px, env(safe-area-inset-bottom)); }
+.ev9-btns .v3btn { width: 100%; }
+
+/* ---------- animation d'évolution : préparation, effets, transformation, révélation, statistiques ---------- */
+.evo9-anim { background: radial-gradient(circle at 50% 40%, #2a1650, #07030f 75%) !important; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
+.ea-rays { position: absolute; left: 50%; top: 38%; width: 900px; height: 900px; margin: -450px 0 0 -450px; opacity: 0; background: repeating-conic-gradient(rgba(255,214,90,.5) 0 7deg, transparent 7deg 18deg); border-radius: 50%; -webkit-mask: radial-gradient(circle, #000 15%, transparent 60%); mask: radial-gradient(circle, #000 15%, transparent 60%); transition: opacity .6s; animation: spin 9s linear infinite; }
+.ea-stage { position: relative; width: 230px; height: 250px; }
+.ea-spr { position: absolute; inset: 0; display: grid; place-items: center; transition: transform .5s cubic-bezier(.3,1.6,.4,1), opacity .35s, filter .35s; }
+.ea-spr svg { height: 100%; }
+.ea-spr.new { opacity: 0; transform: scale(.4); filter: brightness(8); }
+.ea-ring { position: absolute; left: 50%; top: 50%; width: 40px; height: 40px; margin: -20px; border-radius: 50%; border: 4px solid #ffd23f; opacity: 0; }
+.ea-name, .ea-stats, .ea-ok { opacity: 0; transform: translateY(14px); transition: all .4s cubic-bezier(.2,1.4,.4,1); }
+.ea-name { text-align: center; color: #fff; } .ea-name small { display: block; letter-spacing: .1em; opacity: .7; } .ea-name b { font: 900 30px var(--font-t); color: #ffd23f; }
+.ea-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: min(340px, 90vw); }
+.ea-stats > div { background: rgba(255,255,255,.08); border-radius: 14px; padding: 6px 10px; display: grid; grid-template-columns: 24px auto 1fr; align-items: center; gap: 6px; color: #fff; }
+.ea-stats small { opacity: .7; font-weight: 900; } .ea-stats b { text-align: right; } .ea-stats em { color: #6dff9e; font-style: normal; }
+.ea-ok { min-width: 220px; }
+.evo9-anim.s1 .ea-spr.old { animation: shake9 .12s linear infinite; filter: drop-shadow(0 0 14px #fff) brightness(1.4); }
+.evo9-anim.s2 .ea-ring { animation: ring9 .9s ease-out infinite; } .evo9-anim.s2 .ea-ring.r2 { animation-delay: .45s; }
+.evo9-anim.s2 .ea-spr.old { filter: brightness(6) drop-shadow(0 0 30px #fff); transform: scale(.85); }
+.evo9-anim.s3 .ea-spr.old { opacity: 0; transform: scale(1.6); }
+.evo9-anim.s3 .ea-spr.new { opacity: 1; transform: scale(1.12); filter: brightness(5); }
+.evo9-anim.s4 .ea-spr.new { transform: scale(1); filter: drop-shadow(0 10px 18px rgba(0,0,0,.5)); }
+.evo9-anim.s4 .ea-rays { opacity: 1; }
+.evo9-anim.s4 .ea-name, .evo9-anim.s5 .ea-name { opacity: 1; transform: none; }
+.evo9-anim.s5 .ea-stats, .evo9-anim.s5 .ea-ok { opacity: 1; transform: none; }
+.evo9-anim.s5 .ea-stats > div { animation: tile8 .4s cubic-bezier(.2,1.6,.4,1) both; animation-delay: calc(var(--i) * 90ms); }
+@keyframes shake9 { 0% { transform: translate(-2px, 1px); } 50% { transform: translate(2px, -1px); } 100% { transform: translate(-1px, -2px); } }
+@keyframes ring9 { from { opacity: .9; transform: scale(1); } to { opacity: 0; transform: scale(9); } }
+.mast9 { position: absolute; left: 50%; bottom: 4px; transform: translateX(-50%); padding: 2px 10px; border-radius: 99px; background: linear-gradient(90deg, #ffd23f, #ff9f1a); color: #3a2200; font: 900 12px var(--font-t); font-style: normal; }
+.c3-spr { position: relative; }
+#cEvo .badge .bzi { margin-right: 2px; }
+
+/* ---------- coffre : table des Bulbiz ---------- */
+.cm-bz h3 { text-align: center; margin: 10px 0 6px; letter-spacing: .08em; }
+.bzt { display: flex; flex-direction: column; gap: 6px; }
+.bzt-r { display: grid; grid-template-columns: 38px 1fr auto auto; align-items: center; gap: 8px; padding: 4px 10px; border-radius: 14px; background: rgba(0,0,0,.25); }
+.bzt-r i svg { width: 36px; height: 36px; } .bzt-r b { font-size: 14px; } .bzt-r span { font-size: 12px; opacity: .85; } .bzt-r em { font: 900 18px var(--font-t); font-style: normal; }
+.bzt-r.lock { opacity: .55; } .bzt-r.lock i { filter: grayscale(1); }
+.bzt-n { text-align: center; font-size: 12px; opacity: .7; margin: 4px 0 0; }
+
+/* ---------- combats : décor, pas de noms au-dessus des Zobs, Zobs plus grands ---------- */
+.battle-screen > .biome-bg { display: none; }
+.battle-screen > .bt9-bg, .bt9-bg { position: absolute !important; inset: 0; z-index: 0 !important; pointer-events: none; height: 100%; }
+.bt9-bg svg { width: 100%; height: 100%; display: block; }
+.bt9-bg .bb9 { animation: bub9 9s linear infinite; }
+@keyframes bub9 { from { transform: translateY(0); opacity: 0; } 15% { opacity: 1; } to { transform: translateY(-260px); opacity: 0; } }
+.battle-screen > :not(.bt9-bg) { position: relative; z-index: 1; }
+.battle-screen > .b-journal { position: absolute; z-index: 40; }
+.b-field .u-name { font-size: 0 !important; gap: 4px; }
+.b-field .u-name > span { font-size: 11px; }
+.b-field .unit .u-sprite { filter: drop-shadow(0 8px 10px rgba(0,0,0,.45)); }
+.b-field .unit { cursor: pointer; -webkit-touch-callout: none; user-select: none; }
+.reduce-motion .bt9-bg .bb9 { animation: none; }
+
+/* ---------- fiche d'un Zob en combat (appui long) ---------- */
+.us9-wrap { align-items: flex-end; }
+.us9 { width: 100%; max-width: 520px; margin: 0 auto; background: linear-gradient(180deg, #2b1f45, #170f29); border-radius: 26px 26px 0 0; padding: 16px 16px max(16px, env(safe-area-inset-bottom)); color: #fff; border-top: 3px solid #8f9cf3; animation: sheetUp .22s ease-out; }
+.us9.foe { border-top-color: #f2907e; }
+@keyframes sheetUp { from { transform: translateY(40px); opacity: 0; } }
+.us9-top { display: grid; grid-template-columns: 96px 1fr; gap: 12px; align-items: center; }
+.us9-spr { height: 104px; } .us9-spr svg { height: 100%; }
+.us9 h2 { margin: 0; font: 900 22px var(--font-t); } .us9 p { margin: 2px 0; font-size: 13px; opacity: .85; }
+.us9-el { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; vertical-align: -5px; }
+.us9-hp b { font: 900 20px var(--font-t); color: #6dff9e; }
+.us9-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 10px 0; }
+.us9-stats > div { background: rgba(255,255,255,.07); border-radius: 12px; padding: 6px 2px; text-align: center; } .us9-stats b { display: block; font: 900 17px var(--font-t); } .us9-stats small { opacity: .7; font-size: 10px; }
+.us9-sts { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.st9 { font-size: 12px; padding: 3px 8px; border-radius: 99px; } .st9.good { background: rgba(93,255,152,.18); border: 1px solid #5dff98; } .st9.bad { background: rgba(255,107,136,.18); border: 1px solid #ff6b88; }
+.us9-sk { display: flex; flex-direction: column; gap: 6px; max-height: 32vh; overflow-y: auto; }
+.sk9 { background: rgba(255,255,255,.06); border-radius: 12px; padding: 6px 10px; } .sk9 b { font-size: 14px; } .sk9 em { float: right; font-style: normal; color: #f2b84b; font-weight: 900; font-size: 12px; } .sk9 p { margin: 2px 0 0; font-size: 12px; opacity: .8; }
+.us9-gear { display: flex; gap: 8px; margin-top: 10px; } .us9-gear .gslot { width: 54px; }
+
+/* ---------- réglages du son ---------- */
+.vol9 { margin: 8px 12px 14px; padding: 12px 14px; border-radius: 18px; background: rgba(0,0,0,.28); color: #fff; }
+.vol9 h3 { margin: 0 0 8px; font-size: 15px; letter-spacing: .06em; }
+.v9row { display: grid; grid-template-columns: 90px 1fr 34px; align-items: center; gap: 8px; margin: 6px 0; font-weight: 800; font-size: 14px; }
+.v9row input[type=range] { width: 100%; accent-color: #58ccb8; }
+.v9row em { font-style: normal; text-align: right; opacity: .8; }
+.tog9 { grid-column: 2 / 4; justify-self: start; width: 54px; height: 30px; border-radius: 99px; background: #4c4253; position: relative; transition: background .2s; }
+.tog9 i { position: absolute; left: 3px; top: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; transition: left .2s; }
+.tog9.on { background: #58ccb8; } .tog9.on i { left: 27px; }
+
+/* ---------- chargement : un Zob évolue pendant que la barre se remplit ---------- */
+.splash .sp-spr { transition: transform .25s cubic-bezier(.3,1.6,.4,1); }
+.splash .sp-spr.pop9 { animation: pop9 .35s cubic-bezier(.3,1.6,.4,1); }
+@keyframes pop9 { 0% { transform: scale(.6); filter: brightness(4); } 100% { transform: scale(1); } }
+.splash .sp-bar { height: 22px !important; background: rgba(0,0,0,.4); width: min(300px, 80vw); }
+.splash .sp-bar i { background: linear-gradient(90deg, #ff8fd8, #ff4fa8); transition: width .25s; }
+/* Zobs plus grands en combat (le dessin garde de la marge pour les auras) */
+.b-field .unit .u-sprite .u-flip > svg { transform: scale(1.42); transform-origin: 50% 88%; }
+.b-field .unit.boss .u-sprite .u-flip > svg { transform: scale(1.15); }
+.ev9-btns .v3btn { width: 100%; box-sizing: border-box; margin: 0; }
+.ev9-btns { left: 20px; right: 20px; }
+#modals { z-index: 80; } /* les fenêtres passent devant les nombres flottants du combat */
+.evo9-anim.s4 .ea-ring { display: none; }
+
+</style>
   <link rel="manifest" href="manifest.json">
 </head>
 <body>
@@ -3237,6 +3413,10 @@ window.G = window.G || {};
     blood: P('M12 2.5c3 4.6 6.5 8.4 6.5 12.2A6.5 6.5 0 0112 21a6.5 6.5 0 01-6.5-6.3C5.5 10.9 9 7.1 12 2.5z', '#e0264b') + hi('M8.8 14.5c0 1.6 1 2.9 2.4 3.4'),
     atkup: P('M14.5 3h3.5v3.5l-8 8-3.5-3.5z', '#dfe8ff') + L('M4.5 19.5l4-4M6 14l4 4', '#c98b4f', 2.2) + P('M18 11l3.5 4h-2.2v5.5h-2.6V15h-2.2z', '#4ee07a'),
     defup: P('M10 3l6.5 2.4v5c0 4-2.7 7-6.5 8.2C6.2 17.4 3.5 14.4 3.5 10.4v-5z', '#4f8bff') + P('M18.5 11l3.5 4h-2.2v5.5h-2.6V15H15z', '#4ee07a'),
+    // V9 : Bulbiz (ressource d'évolution), trois raretés
+    bulbiz1: P('M12 7.5c4.6 0 7.5 3.3 7.5 7.2S16.4 21 12 21s-7.5-2.4-7.5-6.3S7.4 7.5 12 7.5z', '#ff9ec4') + P('M12 7.8c-.2-2.6.8-4.4 3-5.3.3 2.4-.9 4.4-3 5.3z', '#6fd65a') + L('M12 8v-2') + hi('M8 12.5c.8-1.5 2-2.4 3.4-2.7'),
+    bulbiz2: P('M12 6.8l6.2 4.6-1.6 7.6L12 21.5l-4.6-2.5-1.6-7.6z', '#5fc8ff') + L('M5.8 11.4h12.4M12 6.8v14.7M7.4 19l4.6-7.6 4.6 7.6', '#1f5fb8', 1.1) + P('M12 7c-.2-2.6.8-4.4 3-5.3.3 2.4-.9 4.4-3 5.3z', '#4ff3c0') + hi('M8.4 10.6l2.4-2'),
+    bulbiz3: P('M12 8c4.8 0 7.6 3.2 7.6 7S16.6 21.3 12 21.3 4.4 18.8 4.4 15 7.2 8 12 8z', '#ffc93c') + P('M7.6 8.6l1.4-5 3 3 3-3 1.4 5z', '#ffe680') + L('M8 14.5c1.2 1.6 6.8 1.6 8 0', '#b8650a', 1.3) + `<circle cx="12" cy="13" r="1.6" fill="#ff4d7a" stroke="#23153f" stroke-width="1"/>` + hi('M7.7 13c.6-1.6 1.7-2.6 3.2-3'),
     atkdown: P('M14.5 3h3.5v3.5l-8 8-3.5-3.5z', '#dfe8ff') + L('M4.5 19.5l4-4M6 14l4 4', '#c98b4f', 2.2) + P('M18 20.5l3.5-4h-2.2V11h-2.6v5.5h-2.2z', '#ff5a6e'),
     defdown: P('M12 2.5l8 3v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10v-6z', '#7f8aa8') + L('M12 3l-1.5 5 3 3-2.5 4 1.2 5.5', '#23153f', 1.8),
     snail: P('M3 18.5h15c2 0 3-1 3-3V12', '#c99752') + C(10.5, 12.5, 5.5, '#ff9ec7') + L('M10.5 12.5m-2.6 0a2.6 2.6 0 105.2 0 1.4 1.4 0 10-2.8 0') + L('M19.5 12V8.5M21.5 12V9', O, 1.4),
@@ -3371,6 +3551,17 @@ window.G = window.G || {};
     if (ac && ac.state === 'suspended') ac.resume();
     return ac;
   }
+  // V9 : bus de volume (général > effets / musique)
+  let bus = null;
+  G.audioBus = function () {
+    const a = actx(); if (!a) return null;
+    if (!bus) { bus = { master: a.createGain(), sfx: a.createGain(), music: a.createGain() }; bus.sfx.connect(bus.master); bus.music.connect(bus.master); bus.master.connect(a.destination); }
+    const st = (G.S && G.S.settings) || {};
+    const v = (k, d) => (st[k] === undefined ? d : st[k]);
+    bus.master.gain.value = v('volMaster', 0.9); bus.sfx.gain.value = st.sound === 0 ? 0 : v('volSfx', 0.9); bus.music.gain.value = st.music === 0 ? 0 : v('volMusic', 0.55);
+    return bus;
+  };
+  G.actx = actx;
   function tone(freq, dur, type = 'square', vol = 0.08, slide = 0, delay = 0) {
     const a = actx(); if (!a) return;
     const t0 = a.currentTime + delay;
@@ -3378,18 +3569,19 @@ window.G = window.G || {};
     o.type = type; o.frequency.setValueAtTime(freq, t0);
     if (slide) o.frequency.exponentialRampToValueAtTime(Math.max(30, freq + slide), t0 + dur);
     g.gain.setValueAtTime(vol, t0); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
-    o.connect(g); g.connect(a.destination); o.start(t0); o.stop(t0 + dur + 0.02);
+    o.connect(g); g.connect((G.audioBus() || {}).sfx || a.destination); o.start(t0); o.stop(t0 + dur + 0.02);
   }
   function noise(dur, vol = 0.1, delay = 0) {
     const a = actx(); if (!a) return;
     const len = Math.floor(a.sampleRate * dur), buf = a.createBuffer(1, len, a.sampleRate), d = buf.getChannelData(0);
     for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
     const s = a.createBufferSource(), g = a.createGain(); s.buffer = buf; g.gain.value = vol;
-    s.connect(g); g.connect(a.destination); s.start(a.currentTime + delay);
+    s.connect(g); g.connect((G.audioBus() || {}).sfx || a.destination); s.start(a.currentTime + delay);
   }
   G.sfx = function (name) {
     if (!G.S || !G.S.settings.sound) return;
     try {
+      G.audioBus();
       switch (name) {
         case 'click': tone(660, 0.06, 'square', 0.04); break;
         case 'hit': noise(0.12, 0.12); tone(180, 0.1, 'sawtooth', 0.05, -80); break;
@@ -3408,6 +3600,9 @@ window.G = window.G || {};
         case 'boss': tone(80, 1.0, 'sawtooth', 0.09, -30); tone(120, 1.0, 'square', 0.04, -50, 0.2); noise(0.6, 0.06, 0.1); break;
         case 'shield': tone(800, 0.15, 'sine', 0.05, -300); break;
         case 'swoosh': noise(0.15, 0.05); break;
+        case 'evolve': [262, 330, 392, 523, 659, 784, 1047].forEach((f, i) => tone(f, 0.22, 'triangle', 0.06, 0, i * 0.12)); tone(110, 1.6, 'sawtooth', 0.04, 220, 0); noise(0.5, 0.05, 0.9); [1047, 1319, 1568, 2093].forEach((f, i) => tone(f, 0.4, 'sine', 0.05, 0, 1.0 + i * 0.08)); break;
+        case 'chest': tone(196, 0.12, 'square', 0.06); tone(262, 0.12, 'square', 0.05, 0, 0.1); noise(0.25, 0.08, 0.25); [784, 988, 1319, 1568].forEach((f, i) => tone(f, 0.18, 'triangle', 0.05, 0, 0.3 + i * 0.07)); break;
+        case 'impact': noise(0.08, 0.14); tone(90, 0.16, 'sine', 0.12, -40); break;
       }
     } catch (e) { /* audio non dispo */ }
   };
@@ -3599,6 +3794,35 @@ window.G = window.G || {};
     return lk;
   };
 
+
+  /* ---------- V9 : détails anatomiques qui apparaissent au fil des évolutions ---------- */
+  function anatCol(g, dl, ds = 0) { return g.sil ? '#0b0614' : hsl(g.h, g.s + ds, g.l + dl); }
+  function anatBack(list, g) {
+    const has = (k) => list.includes(k); let o = '';
+    const { cx, ballY, ballR, ballDX, sw, shaftTop, shaftBottom, gcx, gcy, grx, gry, OL } = g, top = gcy - gry;
+    const sk = `stroke="${OL}" stroke-width="3.5" stroke-linejoin="round"`;
+    if (has('tail')) o += `<path d="M${cx + ballDX + ballR * 0.6} ${ballY + 6} C ${cx + ballDX + ballR + 40} ${ballY + 20}, ${cx + ballDX + ballR + 60} ${ballY - 40}, ${cx + ballDX + ballR + 30} ${ballY - 70} C ${cx + ballDX + ballR + 50} ${ballY - 52}, ${cx + ballDX + ballR + 44} ${ballY - 10}, ${cx + ballDX + ballR + 2} ${ballY + 18} Z" fill="${anatCol(g, -6)}" ${sk}/><path d="M${cx + ballDX + ballR + 30} ${ballY - 70} l 14 -6 l -4 14 z" fill="${anatCol(g, 18)}" ${sk}/>`;
+    if (has('fins')) { const y = (shaftTop + shaftBottom) / 2; o += `<path d="M${cx - sw / 2 + 2} ${y - 18} L ${cx - sw / 2 - 34} ${y - 30} Q ${cx - sw / 2 - 26} ${y} ${cx - sw / 2 - 30} ${y + 22} L ${cx - sw / 2 + 2} ${y + 14} Z" fill="${anatCol(g, 12, 10)}" ${sk}/><path d="M${cx + sw / 2 - 2} ${y - 18} L ${cx + sw / 2 + 34} ${y - 30} Q ${cx + sw / 2 + 26} ${y} ${cx + sw / 2 + 30} ${y + 22} L ${cx + sw / 2 - 2} ${y + 14} Z" fill="${anatCol(g, 12, 10)}" ${sk}/><path d="M${cx - sw / 2 - 6} ${y - 16} L ${cx - sw / 2 - 22} ${y + 6} M${cx + sw / 2 + 6} ${y - 16} L ${cx + sw / 2 + 22} ${y + 6}" stroke="${OL}" stroke-width="2" opacity=".5"/>`; }
+    if (has('crest')) for (let i = 0; i < 5; i++) { const a = -0.9 + i * 0.45, r0 = grx * 0.92, x = gcx + Math.sin(a) * r0, y = gcy - Math.cos(a) * gry * 0.95, tx = gcx + Math.sin(a) * (r0 + 22 + (i === 2 ? 10 : 0)), ty = gcy - Math.cos(a) * (gry + 22 + (i === 2 ? 10 : 0)); o += `<path d="M${x - 8} ${y + 4} L ${tx} ${ty} L ${x + 8} ${y + 4} Z" fill="${anatCol(g, -10, 10)}" ${sk}/>`; }
+    if (has('leaves')) o += `<path d="M${gcx} ${top + 4} C ${gcx - 10} ${top - 30}, ${gcx - 44} ${top - 30}, ${gcx - 50} ${top - 14} C ${gcx - 34} ${top - 4}, ${gcx - 14} ${top}, ${gcx} ${top + 4} Z" fill="${g.sil ? '#0b0614' : '#6fd65a'}" ${sk}/><path d="M${gcx} ${top + 4} C ${gcx + 10} ${top - 34}, ${gcx + 40} ${top - 40}, ${gcx + 52} ${top - 24} C ${gcx + 36} ${top - 8}, ${gcx + 16} ${top - 2}, ${gcx} ${top + 4} Z" fill="${g.sil ? '#0b0614' : '#4fbf46'}" ${sk}/><path d="M${gcx} ${top + 2} q -22 -16 -42 -14 M${gcx} ${top + 2} q 22 -20 44 -20" stroke="${OL}" stroke-width="1.6" fill="none" opacity=".5"/>`;
+    if (has('embers')) for (let i = 0; i < 3; i++) { const x = gcx - 22 + i * 22, hgt = 30 + (i === 1 ? 16 : 0); o += `<path class="flame" style="animation-delay:${i * 0.17}s" d="M${x - 9} ${top + 10} Q ${x - 12} ${top - hgt * 0.6} ${x} ${top - hgt} Q ${x + 12} ${top - hgt * 0.6} ${x + 9} ${top + 10} Z" fill="${g.sil ? '#0b0614' : i === 1 ? '#ffb400' : '#ff5a1f'}" stroke="${OL}" stroke-width="2.5"/>`; }
+    if (has('crystals')) [[-1, -0.3], [1, -0.4], [-1, 0.5]].forEach(([sd, k], i) => { const bx = cx + sd * (ballDX + ballR * 0.55), by = ballY + k * ballR, ln = 22 + i * 6; o += `<path d="M${bx - 7} ${by} L ${bx + sd * ln * 0.7} ${by - ln} L ${bx + 7} ${by + 4} Z" fill="${g.sil ? '#0b0614' : hsl(g.h + 30, 80, 72)}" ${sk}/><path d="M${bx + sd * 2} ${by - 3} L ${bx + sd * ln * 0.55} ${by - ln * 0.8}" stroke="#fff" stroke-width="2" opacity=".7"/>`; });
+    if (has('antenna')) o += `<path d="M${gcx - grx * 0.4} ${top + 6} q -8 -30 -20 -44 M${gcx + grx * 0.4} ${top + 6} q 8 -30 20 -44" stroke="${OL}" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="${gcx - grx * 0.4 - 20}" cy="${top - 38}" r="7" fill="${g.sil ? '#0b0614' : '#ff4fa3'}" stroke="${OL}" stroke-width="3"/><circle cx="${gcx + grx * 0.4 + 20}" cy="${top - 38}" r="7" fill="${g.sil ? '#0b0614' : '#4ff3ff'}" stroke="${OL}" stroke-width="3"/>`;
+    return o;
+  }
+  function anatFront(list, g) {
+    const has = (k) => list.includes(k); let o = '';
+    const { cx, sw, shaftTop, shaftBottom, gcx, gcy, grx, gry, armY, OL, ballY, ballR, ballDX } = g, top = gcy - gry;
+    const sk = `stroke="${OL}" stroke-width="3" stroke-linejoin="round"`;
+    if (has('veins')) o += `<g fill="none" stroke="${anatCol(g, -22, 10)}" stroke-width="3.2" stroke-linecap="round" opacity=".85"><path d="M${cx - sw * 0.18} ${shaftBottom - 10} q -8 -22 2 -40 q 8 -16 -2 -36"/><path d="M${cx + sw * 0.2} ${shaftBottom - 14} q 9 -18 0 -34 q -6 -10 4 -24"/><path d="M${cx - sw * 0.17} ${shaftBottom - 50} q 10 -4 16 -16"/></g>`;
+    if (has('plates')) for (let i = 0; i < 3; i++) { const y = armY + 8 + i * Math.max(12, (shaftBottom - armY - 24) / 3); o += `<path d="M${cx - sw / 2 + 1} ${y} Q ${cx} ${y + 10} ${cx + sw / 2 - 1} ${y} L ${cx + sw / 2 - 1} ${y + 7} Q ${cx} ${y + 17} ${cx - sw / 2 + 1} ${y + 7} Z" fill="${g.sil ? '#0b0614' : hsl(g.h, 15, 70)}" ${sk}/>`; }
+    if (has('bolts')) [[-0.3, 0.25], [0.3, 0.45], [-0.25, 0.7]].forEach(([dx, k]) => { const x = cx + sw * dx, y = shaftTop + gry + k * (shaftBottom - shaftTop - gry); o += `<circle cx="${x}" cy="${y}" r="4.5" fill="${g.sil ? '#0b0614' : '#c9d3e6'}" stroke="${OL}" stroke-width="2"/><path d="M${x - 2.5} ${y} h5" stroke="${OL}" stroke-width="1.5"/>`; });
+    if (has('mane')) { let m = ''; for (let i = 0; i < 9; i++) { const a = Math.PI * (0.05 + i * 0.1125), x = cx + Math.cos(a) * (sw * 0.62 + 8), y = shaftBottom - 12 - Math.sin(a) * 4; m += `<ellipse cx="${cx + (x - cx) * 1}" cy="${y}" rx="11" ry="9" fill="${anatCol(g, -14, -10)}" stroke="${OL}" stroke-width="2.5"/>`; } o += m; }
+    if (has('horns')) o += `<path d="M${gcx - grx * 0.55} ${top + 10} C ${gcx - grx * 0.9} ${top - 10}, ${gcx - grx * 1.1} ${top - 28}, ${gcx - grx * 0.8} ${top - 40} C ${gcx - grx * 0.7} ${top - 22}, ${gcx - grx * 0.45} ${top - 8}, ${gcx - grx * 0.25} ${top + 4} Z" fill="${g.sil ? '#0b0614' : '#fff1d6'}" ${sk}/><path d="M${gcx + grx * 0.55} ${top + 10} C ${gcx + grx * 0.9} ${top - 10}, ${gcx + grx * 1.1} ${top - 28}, ${gcx + grx * 0.8} ${top - 40} C ${gcx + grx * 0.7} ${top - 22}, ${gcx + grx * 0.45} ${top - 8}, ${gcx + grx * 0.25} ${top + 4} Z" fill="${g.sil ? '#0b0614' : '#fff1d6'}" ${sk}/>`;
+    if (has('eye3')) o += `<ellipse cx="${gcx}" cy="${gcy - gry * 0.52}" rx="7" ry="9" fill="#fff" ${sk}/><circle cx="${gcx}" cy="${gcy - gry * 0.5}" r="4" fill="${g.sil ? '#0b0614' : hsl(g.h + 180, 70, 45)}"/><circle cx="${gcx - 1.5}" cy="${gcy - gry * 0.56}" r="1.6" fill="#fff"/>`;
+    if (has('drops')) [[-0.45, 0.3], [0.5, 0.55]].forEach(([dx, k]) => { const x = cx + sw * dx, y = shaftTop + gry + k * (shaftBottom - shaftTop - gry); o += `<path d="M${x} ${y - 8} q 6 9 0 12 q -6 -3 0 -12 z" fill="${g.sil ? '#0b0614' : '#bff4ff'}" stroke="${OL}" stroke-width="1.8"/>`; });
+    return o;
+  }
   /* ---------- Créature SVG ---------- */
   G.creatureSVG = function (lk, opt = {}) {
     const u = 'c' + (++UID);
@@ -3654,6 +3878,8 @@ window.G = window.G || {};
     }
     // aura
     if (has('aura') || opt.boss) back += `<circle class="aura" cx="${cx}" cy="${(top + ballY) / 2}" r="${110}" fill="url(#${u}a)"/>`;
+    const GEO = { cx, top, ballY, ballR, ballDX, sw, shaftTop, shaftBottom, gcx, gcy, grx, gry, armY, OL, h, s, l, sil: !!opt.silhouette, u };
+    if (lk.anat && lk.anat.length) back += anatBack(lk.anat, GEO);
     if (has('speed')) for (let i = 0; i < 4; i++) back += `<path d="M${cx - 70 - i * 6} ${130 + i * 26} h-${40 + i * 10}" stroke="${hsl(h, 90, 75)}" stroke-width="5" stroke-linecap="round" opacity=".7"/>`;
     if (has('wings')) {
       const wy = armY - 10;
@@ -3780,6 +4006,7 @@ window.G = window.G || {};
     else if (lk.wpn && lk.wpn !== 'none' && !opt.silhouette) g += weapon(lk.wpn === 'daggers' ? 'dagger' : lk.wpn === 'claws' ? 'claw' : lk.wpn, handR[0], handR[1], u, OL, 1);
     g += `</g>`;
 
+    if (lk.anat && lk.anat.length) g += anatFront(lk.anat, GEO);
     mid += `<g class="lean" transform="rotate(${curve} ${cx} ${ballY - 10})">${g}</g>`;
     if (has('stars') || lk.shiny) {
       const pts = [[36, 70], [205, 60], [24, 170], [214, 160], [120, 28]];
@@ -4431,7 +4658,7 @@ window.G = window.G || {};
   function buildScreen(opt) {
     const run = G.RUN;
     const scr = G.h(`<div class="screen battle-screen">
-      ${G.biomeBG(B.biome)}
+      ${G.battleBG ? G.battleBG(B.biome) : G.biomeBG(B.biome)}
       <div class="b-top">
         <div class="b-title">${opt.title || ''}</div>
         <div class="timeline" id="timeline"></div>
@@ -4482,7 +4709,8 @@ window.G = window.G || {};
         <div class="hpbar"><div class="hpghost"></div><div class="hpfill"></div><div class="hpshield"></div><div class="hptext"></div></div><div class="gbar"><i></i></div>
       </div>
     </div>`);
-    el.addEventListener('click', () => onUnitTap(u));
+    el.addEventListener('click', () => { if (el._long && Date.now() - el._long < 700) return; onUnitTap(u); });
+    if (G.bindLongPress) G.bindLongPress(el, () => G.unitSheet(u));
     u.el = el;
     G.$(side).appendChild(el);
     refresh(u);
@@ -6262,6 +6490,7 @@ window.G = window.G || {};
     const iv = setInterval(() => {
       k++; const bar = G.$('#spBar'), m = G.$('#spMsg');
       if (bar) bar.style.width = Math.min(100, k / steps * 100) + '%';
+      const spr = document.querySelector('.splash .sp-spr'); if (spr && G.formLook) { spr.innerHTML = G.speciesSVG('kiki', Math.min(4, k - 1)); spr.classList.remove('pop9'); void spr.offsetWidth; spr.classList.add('pop9'); }
       if (m) m.textContent = msgs[Math.min(msgs.length - 1, k + Math.floor(Math.random() * 2))];
       if (k >= steps) { clearInterval(iv); setTimeout(cb, 250); }
     }, 260);
@@ -7586,7 +7815,7 @@ window.G = window.G || {};
   }
   async function evChestPopup() {
     const P = G.S.ev.chestPending; const c = G.evChestContent(P.stage); for (const k in c) if (!c[k]) delete c[k];
-    G.addRes(c); G.S.ev.chestPending = null; G.save(); G.sfx('rare'); G.fx.confetti(80);
+    G.addRes(c); if (G.evChestBulbiz) { const b = G.evChestBulbiz(P.stage); Object.assign(c, b); Object.defineProperty(c, '__chest', { value: true }); } G.S.ev.chestPending = null; G.save(); G.sfx('rare'); G.fx.confetti(80);
     await G.choose('<x-i class=ic-gift></x-i> Coffre du Boss Mensuel', `<div class="chest"><x-i class=ic-chest></x-i></div><p class="center">Le mois est terminé ! Tu avais atteint le stade <b>${P.stage}</b>.</p><div class="rw-mats">${G.rewardChips(c)}</div>`, ['Super !']);
   }
   function bpClaimable() { const b = G.bpState(), lv = G.bpLevel(); for (let i = 1; i <= lv; i++) { if (!b.cf[i]) return true; if (b.elite && !b.ce[i]) return true; } return false; }
@@ -7606,8 +7835,8 @@ window.G = window.G || {};
       const minsTo = (k) => { const per = 1440 / r[k]; const carry = (G.S.chest.carry[k] || 0) + r[k] * el / 86400000; const frac = carry - Math.floor(carry); return { pct: frac * 100, min: Math.ceil((1 - frac) * per) }; };
       const can = el >= G.CHEST_MIN;
       box.innerHTML = `<h2>COFFRE NIV ${G.chestLv()}</h2>
-        <div class="cm-rates"><span><i><x-i class=ic-ore></x-i></i>${perDay('ore')}</span><span><i><x-i class=ic-flask></x-i></i>${perDay('jus')}</span><span><i><x-i class=ic-crystal></x-i></i>${r.cristal.toFixed(1)}/jour</span></div>
-        ${details ? `<div class="cm-det">${['cristal', 'eclat', 'frag', 'gems'].map(k => { const x = minsTo(k); return `<div class="cmd"><div class="cmd-h"><i>${G.resIco(k)}</i><b>${r[k].toFixed(1).replace('.0', '')}/jour</b><span>${x.min} minutes</span></div><div class="cmd-bar"><i style="width:${x.pct}%"></i></div></div>`; }).join('')}
+        <div class="cm-rates"><span><i><x-i class=ic-ore></x-i></i>${perDay('ore')}</span><span><i><x-i class=ic-flask></x-i></i>${perDay('jus')}</span><span><i><x-i class=ic-gem></x-i></i>${perDay('gems')}</span></div>
+        ${details ? `<div class="cm-det">${['eclat', 'frag'].map(k => { const x = minsTo(k); return `<div class="cmd"><div class="cmd-h"><i>${G.resIco(k)}</i><b>${r[k].toFixed(1).replace('.0', '')}/jour</b><span>${x.min} minutes</span></div><div class="cmd-bar"><i style="width:${x.pct}%"></i></div></div>`; }).join('')}
           <p class="cm-note">+1 objet aléatoire toutes les 6 h · Stockage max 24 h · Ouvrable dès 30 min</p>
           <div class="cm-prev"><b>Contenu potentiel :</b> objets ${['C', 'R', 'E', 'L'].map(x => `<span style="color:${G.RARITY[x].col}">${G.RARITY[x].n}</span>`).join(' · ')}</div></div>` : ''}
         <button class="cm-toggle" id="cmT">${details ? 'Masquer les détails' : 'Afficher les détails'}</button>
@@ -7632,7 +7861,7 @@ window.G = window.G || {};
     const col = Object.values(G.RARITY).find(x => x.ord === best).col;
     const m = G.h(`<div class="modal-wrap chest-open"><div class="co-rays" style="--c:${col}"></div><div class="chest3 big shake"><i></i></div><div class="co-loot"></div><button class="v3btn gold" id="coOk" style="display:none">SUPER !</button></div>`);
     G.$('#modals').appendChild(m);
-    G.sfx('boing');
+    G.sfx('chest');
     await G.sleep(900); m.querySelector('.chest3').classList.remove('shake'); m.querySelector('.chest3').classList.add('open');
     G.flash(col); G.sfx(best >= 2 ? 'rare' : 'coin'); if (best >= 3) G.fx.confetti(120);
     const loot = m.querySelector('.co-loot');
@@ -11022,7 +11251,7 @@ window.G.dailyPopup = function () { return Promise.resolve(window.G.daily30Scree
   G.resArt = (k) => k === 'gems' ? G.ART.gems() : k.startsWith('egg_') ? `<div class="bab art">${G.babSVG(k.slice(4), 'a' + (++AID))}</div>` : G.ART[k] ? G.ART[k]() : G.resIco(k);
 
   /* ================== RÉCOMPENSES : tuiles illustrées, rareté, apparition en cascade ================== */
-  const RW_RAR = { jus: 'C', ore: 'C', keys: 'C', frag: 'R', gems: 'R', cristal: 'E', eclat: 'L', egg_mystere: 'E', egg_astral: 'L', egg_cosmique: 'M' };
+  const RW_RAR = { jus: 'C', ore: 'C', keys: 'C', frag: 'R', gems: 'R', cristal: 'R', bulbiz2: 'E', bulbiz3: 'L', eclat: 'L', egg_mystere: 'E', egg_astral: 'L', egg_cosmique: 'M' };
   G.rewardGrid = (rw, items = []) => {
     const tiles = Object.entries(rw || {}).filter(([, v]) => v > 0).map(([k, v]) => ({ r: RW_RAR[k] || 'C', art: G.resArt(k), v: G.fmtK(v), n: G.resName(k) }))
       .concat(items.map(id => ({ r: G.ITEMS[id].r, art: G.ITEMS[id].ico, v: '1', n: G.ITEMS[id].n, item: 1 })));
@@ -11065,6 +11294,466 @@ window.G.dailyPopup = function () { return Promise.resolve(window.G.daily30Scree
       if (S.res && S.res.dust) { S.res.ore = (S.res.ore || 0) + S.res.dust * 5; S.res.dust = 0; }
       S.v8 = 1;
     }
+  };
+})(window.G);
+
+</script>
+  <script>
+/* =========================================================
+   SLIPLAND V9 — Évolutions en 5 formes, Bulbiz, niveaux jusqu'à 200
+   - Forme 1 : base commune à tous les Zobs (mêmes proportions), identité par les yeux, l'expression et la couleur
+   - Formes 2 à 5 : transformation progressive (proportions, anatomie, expression), forme 5 = forme finale unique
+   - Plafonds : forme 1 → 20, forme 2 → 30, forme 3 → 40, forme 4 → 50, forme 5 → 200 (maîtrise visuelle au niveau 60)
+   - Bulbiz : 3 raretés, obtenus UNIQUEMENT dans les coffres, selon l'étage atteint (table configurable)
+   ========================================================= */
+(function (G) {
+  'use strict';
+  const esc = (s) => G.esc(s);
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+  /* ================== 1. NIVEAUX ET FORMES ================== */
+  G.EVO_MAX = 5;
+  G.EVO_CAPS = [0, 20, 30, 40, 50, 200];
+  G.MAX_LVL = 200;
+  G.MASTERY_LVL = 60;
+  G.lvlCap = (e) => G.EVO_CAPS[clamp((e && e.evo) || 1, 1, 5)];
+  G.maxStage = () => 4;
+  G.stageFromEvo = (sid, evo) => clamp((evo || 1) - 1, 0, 4);
+  G.formOf = (e) => clamp(((e && e.evo) || 1), 1, 5);
+  G.isMastered = (e) => !!e && (e.evo || 1) >= 5 && e.lvl >= G.MASTERY_LVL;
+
+  // détails anatomiques par élément et par rôle : chaque Zob reçoit sa propre suite de transformations
+  const ELEM = { CHAUD: ['embers', 'horns', 'crest'], FROID: ['fins', 'drops', 'tail'], POILU: ['leaves', 'mane', 'veins'], GLUANT: ['crystals', 'plates', 'crest'], COSMIQUE: ['bolts', 'antenna', 'plates'] };
+  const CLS = { TANK: ['plates', 'mane', 'horns'], ASSASSIN: ['tail', 'crest', 'fins'], MAGE: ['eye3', 'antenna', 'drops'], BERSERKER: ['veins', 'horns', 'crest'], SOIGNEUR: ['leaves', 'drops', 'mane'], BARDE: ['antenna', 'fins', 'leaves'] };
+  const _lookFor = G.lookFor;
+  const fullFinal = (sid) => { const sp = G.SPECIES[sid]; return _lookFor(sid, (sp.evo || []).length, false, false); };
+  G.formFeatures = function (sid) {
+    const sp = G.SPECIES[sid], E = ELEM[sp.t] || ELEM.COSMIQUE, C = CLS[sp.c] || CLS.BARDE;
+    const h = G.hash(sid);
+    const pool = [E[h % 3], C[h % 3], E[(h + 1) % 3], C[(h + 1) % 3], E[(h + 2) % 3], C[(h + 2) % 3]];
+    return pool.filter((x, i) => pool.indexOf(x) === i).slice(0, 4);
+  };
+  const lerp = (a, b, t) => a + (b - a) * t;
+  G.formLook = function (sid, stage) {
+    const sp = G.SPECIES[sid], base = sp.lk, fin = fullFinal(sid);
+    const f = clamp(stage || 0, 0, 4), T = [0, 0.35, 0.65, 0.9, 1][f];
+    const feats = G.formFeatures(sid);
+    const lk = {
+      h: fin.h, s: f === 0 ? Math.max(28, Math.round(fin.s * 0.65)) : Math.round(lerp(fin.s * 0.8, fin.s, T)), l: f === 0 ? Math.min(82, fin.l + 8) : fin.l,
+      // forme 1 : la même silhouette pour tous les Zobs
+      len: f === 0 ? 0.86 : lerp(0.9, (fin.len || 1) * 1.08, T), w: f === 0 ? 1 : lerp(1, (fin.w || 1) * 1.05, T), bs: f === 0 ? 1 : lerp(1, fin.bs || 1, T),
+      eyes: f >= 3 ? fin.eyes || base.eyes : base.eyes, mouth: base.mouth, brow: f >= 1 ? base.brow : undefined,
+      pat: f >= 2 ? fin.pat : undefined, spots: f >= 2 ? fin.spots : undefined, curve: f >= 2 ? fin.curve || 0 : 0,
+      ex: [], anat: feats.slice(0, f), scale: [0.84, 0.92, 1, 1.07, 1.14][f], stageMark: f >= 1 ? f + 1 : 0,
+      hat: 'none', wpn: 'none',
+    };
+    if (f >= 3) lk.ex = (fin.ex || []).filter(x => !['aura', 'stars', 'cape', 'bandana', 'briefs', 'chest'].includes(x));
+    if (f >= 4) { lk.ex.push('aura'); const e = G.S && G.S.coll[sid]; if (e && G.isMastered(e)) lk.ex.push('stars'); }
+    return lk;
+  };
+  G.lookFor = function (sid, stage, shiny, boss) {
+    if (!boss && G.SPECIES[sid] && G.SPECIES[sid].sk && !(G.BOSSES && G.BOSSES[sid])) { const lk = G.formLook(sid, stage || 0); if (shiny) lk.shiny = 1; return lk; }
+    return _lookFor(sid, stage, shiny, boss);
+  };
+  G.formNames = function (sid) {
+    const sp = G.SPECIES[sid], n = sp.n, ev = sp.evo || [];
+    const a = ev[0] && ev[0].n, b = ev[1] && ev[1].n;
+    return [/^(Petit|P'tit) /i.test(n) ? 'Bébé ' + n.replace(/^(Petit|P'tit) /i, '') : "P'tit " + n, n, a || n + ' Adulte', b || (a ? a + ' Alpha' : n + ' Alpha'), (b || a || n) + ' Ultime'];
+  };
+  G.formName = (sid, stage) => { const sp = G.SPECIES[sid]; if (!sp || !sp.sk) return sp ? sp.n : sid; return G.formNames(sid)[clamp(stage || 0, 0, 4)]; };
+
+  /* ================== 2. BULBIZ ================== */
+  Object.assign(G.RES.cristal, { n: 'Bulbiz', ico: '<x-i class=ic-bulbiz1></x-i>', d: 'Bulbiz basique : formes 2 et 3. Uniquement dans les coffres.' });
+  G.RES.bulbiz2 = { n: 'Bulbiz Rare', ico: '<x-i class=ic-bulbiz2></x-i>', d: 'Bulbiz rare : forme 4. Uniquement dans les coffres.' };
+  G.RES.bulbiz3 = { n: 'Bulbiz Royal', ico: '<x-i class=ic-bulbiz3></x-i>', d: 'Bulbiz royal, très rare : forme finale. Uniquement dans les coffres.' };
+  G.BULBIZ_KEYS = ['cristal', 'bulbiz2', 'bulbiz3'];
+  // Table de butin configurable : étage minimum, chance par tirage, progression par étage, quantité, plafond par coffre
+  G.BULBIZ_LOOT = {
+    types: [
+      { k: 'cristal', minFloor: 1, chance: 0.8, perFloor: 0.002, max: 0.95, qty: [1, 2] },
+      { k: 'bulbiz2', minFloor: 30, chance: 0.18, perFloor: 0.004, max: 0.5, qty: [1, 1] },
+      { k: 'bulbiz3', minFloor: 55, chance: 0.05, perFloor: 0.0025, max: 0.25, qty: [1, 1] },
+    ],
+    chests: {
+      idle: { rollsPerHours: 3, minRolls: 1, maxRolls: 8, cap: 8 },
+      boss: { rolls: (T) => 2 + Math.floor(T / 4), cap: 8 },
+      event: { rolls: (stage) => 1 + Math.floor(stage / 2), cap: 8 },
+    },
+  };
+  G.bulbizFloor = () => Math.max(1, (G.gouffreState && G.gouffreState().best) || 1);
+  G.bulbizChance = (T, floor) => floor < T.minFloor ? 0 : Math.min(T.max, T.chance + T.perFloor * (floor - T.minFloor));
+  G.rollBulbiz = function (rolls, floor, cap, rnd = Math.random) {
+    const out = {}; let n = 0;
+    const types = G.BULBIZ_LOOT.types.slice().reverse(); // le plus rare d'abord
+    for (let r = 0; r < rolls && n < cap; r++) {
+      for (const T of types) {
+        if (rnd() < G.bulbizChance(T, floor)) { const q = Math.min(cap - n, T.qty[0] + Math.floor(rnd() * (T.qty[1] - T.qty[0] + 1))); out[T.k] = (out[T.k] || 0) + q; n += q; break; }
+      }
+    }
+    return out;
+  };
+  // seules les ouvertures de coffre peuvent donner des Bulbiz
+  G._chestGrant = 0;
+  const isB = (k) => G.BULBIZ_KEYS.includes(k);
+  const strip = (obj) => { if (!obj) return obj; const o = {}; for (const k in obj) if (!(isB(k) && obj[k] > 0)) o[k] = obj[k]; return o; };
+  G.stripBulbiz = strip;
+  const _add = G.addRes;
+  G.addRes = function (obj, mult) { return _add.call(this, G._chestGrant > 0 ? obj : strip(obj), mult); };
+  const chestMark = (o) => { Object.defineProperty(o, '__chest', { value: true, enumerable: false }); return o; };
+  const _chips = G.rewardChips; G.rewardChips = (obj) => _chips(obj && obj.__chest ? obj : strip(obj));
+  const _grid = G.rewardGrid; G.rewardGrid = (rw, items) => _grid(rw && rw.__chest ? rw : strip(rw), items);
+  G.grantChest = function (res) { G._chestGrant++; try { G.addRes(res); } finally { G._chestGrant--; } };
+
+  // coffre du jardin (idle) : plus de génération passive de Bulbiz, ils sont tirés à l'ouverture
+  const _rates = G.chestRates; G.chestRates = () => { const r = _rates(); delete r.cristal; return r; };
+  const _claim = G.claimChest;
+  G.claimChest = function (instant) {
+    const r = _claim(instant); if (!r) return r;
+    const C = G.BULBIZ_LOOT.chests.idle, rolls = clamp(Math.floor(r.ms / (C.rollsPerHours * 3600e3)), C.minRolls, C.maxRolls);
+    const b = G.rollBulbiz(rolls, G.bulbizFloor(), C.cap); G.grantChest(b);
+    const res = Object.assign({}, r.res); for (const k in b) res[k] = (res[k] || 0) + b[k];
+    r.res = chestMark(res); r.bulbiz = b; return r;
+  };
+  // coffre du boss quotidien
+  const _dbc = G.db6Chest;
+  if (_dbc) G.db6Chest = function (T) {
+    const r = _dbc(T); const C = G.BULBIZ_LOOT.chests.boss;
+    const b = G.rollBulbiz(C.rolls(T), G.bulbizFloor(), C.cap); G.grantChest(b);
+    r.res = chestMark(Object.assign({}, r.res, b)); r.bulbiz = b; return r;
+  };
+  // coffre du boss mensuel (le contenu affiché ne montre pas de Bulbiz : ils sont tirés à l'ouverture)
+  const _evc = G.evChestContent; G.evChestContent = (stage) => strip(_evc(stage));
+  G.evChestBulbiz = (stage) => { const C = G.BULBIZ_LOOT.chests.event; const b = G.rollBulbiz(C.rolls(stage), G.bulbizFloor(), C.cap); G.grantChest(b); return b; };
+  // autres sources retirées des définitions (combat, boss, missions, boutique, calendrier, paliers...)
+  if (G.GOUFFRE) { const bR = G.GOUFFRE.bossReward, mR = G.GOUFFRE.majorReward, msR = G.GOUFFRE.milestoneReward; G.GOUFFRE.bossReward = (n) => strip(bR(n)); G.GOUFFRE.majorReward = (n) => strip(mR(n)); G.GOUFFRE.milestoneReward = (m) => strip(msR(m)); }
+  if (G.ECO) { const bd = G.ECO.bossDung; G.ECO.bossDung = (L, k) => strip(bd(L, k)); }
+  if (G.DB6 && G.DB6.tranches) G.DB6.tranches.forEach(t => { const f = t.rw; t.rw = (k) => strip(f(k)); });
+  if (G.SHOP) {
+    G.SHOP = G.SHOP.filter(p => !(p.give && p.give.cristal && Object.keys(p.give).length === 1));
+    G.SHOP.forEach(p => { if (p.give && p.give.cristal) { p.give = Object.assign(strip(p.give), { jus: 2000 }); p.sub = p.sub.replace(/ \+ 5 Pierres d.évolution/, ' + 2 000 Jus'); } });
+  }
+
+  /* ================== 3. ÉVOLUTION ================== */
+  G.EVO9 = [null,
+    { lvl: 20, k: 'cristal', n: 3 },
+    { lvl: 30, k: 'cristal', n: 6 },
+    { lvl: 40, k: 'bulbiz2', n: 3 },
+    { lvl: 50, k: 'bulbiz3', n: 2 },
+  ];
+  G.evoCheck = function (sid) {
+    const e = G.S.coll[sid]; if (!e) return null;
+    const s = e.evo || 1; if (s >= G.EVO_MAX) return { max: true, s };
+    const R = G.EVO9[s], have = G.res(R.k), T = G.BULBIZ_LOOT.types.find(t => t.k === R.k);
+    const checks = [
+      { n: `Niveau ${R.lvl}`, ok: e.lvl >= R.lvl },
+      { n: `${R.n} ${G.RES[R.k].n}`, ok: have >= R.n, have, need: R.n },
+    ];
+    return { s, R: Object.assign({ cristal: R.n }, R), k: R.k, need: R.n, have, missing: Math.max(0, R.n - have), minFloor: T ? T.minFloor : 1, checks, ok: checks.every(c => c.ok) };
+  };
+  G.canEvolve = (sid) => { const c = G.evoCheck(sid); return !!(c && c.ok); };
+  G.doEvolve = function (sid) {
+    const c = G.evoCheck(sid); if (!c || !c.ok) return false;
+    const e = G.S.coll[sid];
+    G.addRes({ [c.k]: -c.need });
+    e.evo = c.s + 1; e.stage = G.stageFromEvo(sid, e.evo);
+    G.S.dex.caught[G.formKey(sid, e.stage)] = 1; G.markSeen(sid, e.stage);
+    G.stat('evos'); G.statMax('maxEvo', e.evo); G.addBP(10); G.save();
+    return true;
+  };
+
+  /* ================== 4. ÉTAGES JUSQU'AU NIVEAU 200 ================== */
+  if (G.GOUFFRE) {
+    G.GOUFFRE.lvlOf = (n) => Math.min(200, Math.round(1 + (n - 1) * 0.85));
+    G.GOUFFRE.overK = (n) => (1 + Math.min(0.25, n * 0.004)) * (n > 235 ? 1 + 0.012 * (n - 235) : 1);
+  }
+
+  /* ================== 5. MIGRATION ================== */
+  const _mig = G.migrate;
+  G.migrate = function () {
+    _mig();
+    const S = G.S;
+    if (!S.v9) {
+      for (const sid in S.coll) {
+        const e = S.coll[sid]; e.evo = clamp(e.evo || 1, 1, 5); e.stage = e.evo - 1;
+        for (let f = 0; f <= e.stage; f++) S.dex.caught[G.formKey(sid, f)] = 1;
+      }
+      S.res.bulbiz2 = S.res.bulbiz2 || 0; S.res.bulbiz3 = S.res.bulbiz3 || 0;
+      S.v9 = 1;
+    }
+  };
+})(window.G);
+
+</script>
+  <script>
+/* =========================================================
+   SLIPLAND V9 — Interface : Bulbiz, écran d'évolution, animation, appui long en combat, décor de combat
+   ========================================================= */
+(function (G) {
+  'use strict';
+  const esc = (s) => G.esc(s);
+  let AID = 0;
+  const SVG = (inner) => `<svg class="art" viewBox="0 0 64 64" aria-hidden="true">${inner}</svg>`;
+
+  /* ================== ILLUSTRATIONS DES BULBIZ ================== */
+  const bulb = (u, c1, c2, c3, line, extra = '') => SVG(`<defs><radialGradient id="${u}b" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="${c1}"/><stop offset=".55" stop-color="${c2}"/><stop offset="1" stop-color="${c3}"/></radialGradient></defs>
+    <ellipse cx="32" cy="59" rx="17" ry="3.5" fill="rgba(0,0,0,.28)"/>
+    <path d="M32 18c12 0 20 9 20 20 0 11-8.6 19-20 19S12 49 12 38c0-11 8-20 20-20z" fill="url(#${u}b)" stroke="${line}" stroke-width="2.4"/>
+    <path d="M32 18c-1-7 2-12 9-14 1 7-3 12-9 14z" fill="#62d35a" stroke="#235c20" stroke-width="2"/><path d="M32 18c-5-4-11-4-14-1 4 4 9 4 14 1z" fill="#4fbf46" stroke="#235c20" stroke-width="2"/>
+    <path d="M20 33c2-6 6-9 11-10" stroke="#fff" stroke-width="3.2" stroke-linecap="round" fill="none" opacity=".75"/>
+    <circle cx="24" cy="44" r="2" fill="#fff" opacity=".5"/>${extra}`);
+  G.ART = G.ART || {};
+  G.ART.cristal = () => { const u = 'b1' + (++AID); return bulb(u, '#ffd6e8', '#ff8fbd', '#d2457f', '#7a2847', `<path d="M26 40c2 3 10 3 12 0" stroke="#7a2847" stroke-width="2" stroke-linecap="round" fill="none"/>`); };
+  G.ART.bulbiz2 = () => { const u = 'b2' + (++AID); return bulb(u, '#d8f6ff', '#5fc8ff', '#1f5fb8', '#123a73', `<path d="M32 22l10 8-3 16-7 6-7-6-3-16z" fill="#fff" opacity=".22"/><path d="M22 30h20M32 22v30M25 46l7-16 7 16" stroke="#123a73" stroke-width="1.3" fill="none" opacity=".5"/><path d="M49 12l1.6 3.4 3.4 1.6-3.4 1.6L49 22l-1.6-3.4L44 17l3.4-1.6z" fill="#fff"/>`); };
+  G.ART.bulbiz3 = () => { const u = 'b3' + (++AID); return bulb(u, '#fff6c2', '#ffc93c', '#c26b06', '#6a3a00', `<path d="M22 22l3-10 7 6 7-6 3 10z" fill="#ffe680" stroke="#6a3a00" stroke-width="2" stroke-linejoin="round"/><circle cx="32" cy="38" r="4" fill="#ff4d7a" stroke="#6a3a00" stroke-width="2"/><circle cx="31" cy="37" r="1.3" fill="#fff"/><path d="M8 20l1.4 3 3 1.4-3 1.4L8 29l-1.4-3-3-1.4 3-1.4zM55 40l1.2 2.6 2.6 1.2-2.6 1.2-1.2 2.6-1.2-2.6-2.6-1.2 2.6-1.2z" fill="#fff"/>`); };
+
+  /* ================== COMPTEUR DE BULBIZ (toujours visible) ================== */
+  G.bulbizBar = (highlight) => `<div class="bzbar">${G.BULBIZ_KEYS.map(k => `<div class="bz ${k === highlight ? 'hl' : ''}" title="${esc(G.RES[k].n)}"><i>${G.ART[k]()}</i><b>${G.fmt(G.res(k))}</b></div>`).join('')}</div>`;
+
+  /* ================== ÉCRAN D'ÉVOLUTION ================== */
+  const statRow = (st) => ({ hp: Math.round(st.hp), atk: Math.round(st.atk), def: Math.round(st.def), spd: Math.round(st.spd) });
+  const statsAt = (sid, evo, stage) => { const e = G.S.coll[sid]; return statRow(G.calcStats(sid, Object.assign({}, e, { evo, stage }), { global: G.globalMods(null) })); };
+  G.evolveModal = function (sid, done) {
+    const e = G.S.coll[sid]; if (!e) return;
+    const back = done || (() => G.creatureScreen(sid));
+    const c = G.evoCheck(sid), f = G.formOf(e), names = G.formNames(sid);
+    const card = (stage, cls, extra = '') => `<div class="ev9-card ${cls}"><div class="ev9-spr">${G.speciesSVG(sid, stage, { shiny: e.shiny })}</div><b>${esc(names[stage])}</b><small>FORME ${stage + 1}/5</small>${extra}</div>`;
+    let body;
+    if (c.max) {
+      const mast = G.isMastered(e);
+      body = `<div class="ev9-final">${card(4, 'cur', `<em class="ev9-tag ${mast ? 'gold' : ''}">${mast ? 'FORME FINALE MAÎTRISÉE' : 'FORME FINALE'}</em>`)}</div>
+        <div class="ev9-req">
+          <div class="rq9 ${mast ? 'ok' : ''}"><span>${G.icon('star')}</span><b>Maîtrise</b><em>Niv ${Math.min(e.lvl, G.MASTERY_LVL)}/${G.MASTERY_LVL}</em></div>
+          <div class="rq9"><span>${G.icon('arrowup')}</span><b>Niveau max</b><em>${e.lvl}/${G.MAX_LVL}</em></div>
+        </div>`;
+    } else {
+      const R = c.R, ok1 = e.lvl >= R.lvl, ok2 = c.have >= c.need;
+      body = `<div class="ev9-pair">${card(f - 1, 'cur', `<em class="ev9-lv">Niv ${e.lvl}/${G.lvlCap(e)}</em>`)}<div class="ev9-arrow">${G.icon('arrowup')}</div>${card(f, 'next', `<em class="ev9-lv">Niv max ${G.EVO_CAPS[f + 1]}</em>`)}</div>
+        <div class="ev9-req">
+          <div class="rq9 ${ok1 ? 'ok' : ''}"><span>${G.icon(ok1 ? 'check' : 'lock')}</span><b>Niveau ${R.lvl}</b><em>${Math.min(e.lvl, R.lvl)}/${R.lvl}</em></div>
+          <div class="rq9 big ${ok2 ? 'ok' : ''}"><span class="art">${G.ART[c.k]()}</span><b>${esc(G.RES[c.k].n)}</b><em><strong>${c.have}</strong>/${c.need}</em>${ok2 ? '' : `<small>Il en manque ${c.missing} · coffres dès l'étage ${c.minFloor}</small>`}</div>
+        </div>`;
+    }
+    const el = G.page('evo9', `<button class="tm-back abs" data-close>‹</button><div class="v3head"><h1>ÉVOLUTION</h1></div>
+      ${G.bulbizBar(c.k)}
+      <div class="v3scroll">${body}<div style="height:120px"></div></div>
+      ${c.max ? '' : `<div class="ev9-btns"><button class="v3btn ${c.ok ? 'teal' : 'dark'} big" id="ev9Go" ${c.ok ? '' : 'disabled'}>${G.icon('arrowup')} ÉVOLUER</button></div>`}`, null);
+    G.$('[data-close]', el).onclick = () => { G.sfx('click'); back(); };
+    const go = G.$('#ev9Go', el);
+    if (go) go.onclick = async () => {
+      const before = statsAt(sid, e.evo, e.stage), from = e.stage;
+      if (!G.doEvolve(sid)) return;
+      const after = statsAt(sid, e.evo, e.stage);
+      await G.evoAnim(sid, from, e.stage, before, after);
+      G.evolveModal(sid, done);
+    };
+  };
+
+  /* ================== ANIMATION D'ÉVOLUTION ================== */
+  const W = (ms) => new Promise(r => setTimeout(r, document.documentElement.classList.contains('reduce-motion') ? Math.min(ms, 120) : ms));
+  G.evoAnim = async function (sid, from, to, before, after) {
+    const e = G.S.coll[sid], names = G.formNames(sid);
+    const m = G.h(`<div class="modal-wrap evo9-anim"><div class="ea-rays"></div><div class="ea-stage"><div class="ea-spr old">${G.speciesSVG(sid, from, { shiny: e.shiny })}</div><div class="ea-spr new">${G.speciesSVG(sid, to, { shiny: e.shiny })}</div><div class="ea-ring"></div><div class="ea-ring r2"></div></div>
+      <div class="ea-name"><small>FORME ${to + 1}/5</small><b>${esc(names[to])}</b></div>
+      <div class="ea-stats">${[['hp', 'heart', 'PV'], ['atk', 'bolt', 'ATQ'], ['def', 'shield', 'DÉF'], ['spd', 'fast', 'VIT']].map(([k, ic, n], i) => `<div style="--i:${i}"><span>${G.icon(ic)}</span><small>${n}</small><b>${G.fmt(before[k])} → <em>${G.fmt(after[k])}</em></b></div>`).join('')}</div>
+      <button class="v3btn teal big ea-ok">SUPER !</button></div>`);
+    G.$('#modals').appendChild(m);
+    let skip = false; m.addEventListener('click', (ev) => { if (!ev.target.closest('.ea-ok')) skip = true; });
+    const step = async (cls, ms) => { m.classList.add(cls); if (!skip) await W(ms); };
+    G.sfx('evolve');
+    await step('s1', 900);   // 1. le Zob se prépare (vibre, s'illumine)
+    await step('s2', 900);   // 2. effets : anneaux, particules
+    if (!skip) G.fx.burst(innerWidth / 2, innerHeight * 0.38, { color: ['#fff', '#ffd23f', '#ff8fd8'], n: 60, shape: 'star', speed: 9 });
+    G.flash('#ffffff');
+    await step('s3', 650);   // 3. transformation (bascule de silhouette)
+    G.sfx('rare'); G.fx.confetti(90);
+    await step('s4', 700);   // 4. révélation de la nouvelle forme
+    m.classList.add('s5');   // 5. nouvelles statistiques
+    await new Promise(res => { m.querySelector('.ea-ok').onclick = res; });
+    m.classList.add('out'); await W(200); m.remove();
+  };
+
+  /* ================== FICHE DU ZOB : forme, Bulbiz, maîtrise ================== */
+  const _cre = G.creatureScreen;
+  G.creatureScreen = function (sid, back) {
+    _cre(sid, back);
+    const el = document.querySelector('.cre3'); if (!el) return;
+    const e = G.S.coll[sid], c = G.evoCheck(sid);
+    const st = G.$('.c3-left b.roman', el); if (st) st.textContent = G.formOf(e) + '/5';
+    const sl = G.$('.c3-left small:nth-of-type(3)', el); if (sl && /STADE/.test(sl.textContent)) sl.textContent = 'FORME';
+    G.$$('.c3-left small', el).forEach(s => { if (s.textContent.trim() === 'STADE') s.textContent = 'FORME'; });
+    const ev = G.$('#cEvo', el);
+    if (ev) {
+      ev.innerHTML = c.max ? (G.isMastered(e) ? `${G.icon('star')} MAÎTRISÉ` : 'FORME FINALE') : `${G.icon('arrowup')} ÉVOLUER<em class="badge ${c.have >= c.need ? '' : 'warn'}"><span class="bzi">${G.ART[c.k]()}</span>${c.have}/${c.need}</em>${c.ok ? '<i class="bang">!</i>' : ''}`;
+      ev.onclick = () => G.evolveModal(sid, () => G.creatureScreen(sid, back));
+    }
+    const head = G.$('.c3-head', el); if (head && !G.$('.bzbar', el)) head.insertAdjacentHTML('afterend', G.bulbizBar(c && c.k));
+    if (G.isMastered(e)) { const sp = G.$('#cSpr', el); if (sp) sp.insertAdjacentHTML('beforeend', '<em class="mast9">MAÎTRISE</em>'); }
+    // badge « niveau max » cohérent avec les nouvelles formes
+    const lv = G.$('#cLvl em.warn', el); if (lv) lv.textContent = (e.evo || 1) < G.EVO_MAX ? 'Évolution requise' : 'Niveau max';
+  };
+
+  /* ================== COFFRE : table des Bulbiz par étage ================== */
+  G.bulbizTable = function () {
+    const fl = G.bulbizFloor();
+    return `<div class="bzt">${G.BULBIZ_LOOT.types.map(T => { const ch = G.bulbizChance(T, fl), lock = fl < T.minFloor; return `<div class="bzt-r ${lock ? 'lock' : ''}"><i>${G.ART[T.k]()}</i><b>${esc(G.RES[T.k].n)}</b><span>${lock ? `${G.icon('lock')} Étage ${T.minFloor}` : `${Math.round(ch * 100)} % par tirage`}</span><em>${G.fmt(G.res(T.k))}</em></div>`; }).join('')}<p class="bzt-n">Ton record : étage ${fl}</p></div>`;
+  };
+  const _cm = G.chestModal;
+  G.chestModal = function () {
+    _cm();
+    const box = document.querySelector('.chestm'); if (box && !box.querySelector('.bzt')) box.insertAdjacentHTML('beforeend', `<div class="cm-bz"><h3>BULBIZ</h3>${G.bulbizTable()}</div>`);
+  };
+
+  /* ================== COMBAT : fiche par appui long ================== */
+  G.unitSheet = function (u) {
+    if (!u) return;
+    document.querySelectorAll('.us9-wrap').forEach(x => x.remove());
+    const T = G.TYPES[u.type], C = G.CLASSES[u.cls];
+    const e = u.side === 'A' && G.S.coll[u.sid];
+    const items = e ? G.SLOT_ORDER.map(p => e.items && e.items[p] && G.S.inv.find(i => i.iid === e.items[p])).filter(Boolean) : [];
+    const sts = Object.entries(u.st || {}).map(([k, v]) => G.STATUS[k] ? `<span class="st9 ${G.STATUS[k].bad ? 'bad' : 'good'}">${G.STATUS[k].ico} ${G.STATUS[k].n}${v.tu < 50 ? ` · ${v.tu}t` : ''}</span>` : '').join('');
+    const m = G.h(`<div class="modal-wrap us9-wrap"><div class="us9 ${u.side === 'B' ? 'foe' : ''}">
+      <div class="us9-top"><div class="us9-spr">${G.speciesSVG(u.sid, u.stage, { shiny: u.shiny, boss: u.isBoss, plain: u.side !== 'A' })}</div>
+        <div><h2>${esc(u.name)}</h2><p><span style="background:${T.col}" class="us9-el">${T.ico}</span> ${T.n} · ${C ? C.n : ''} · Niv ${u.lvl}</p>
+        <div class="us9-hp"><b>${Math.max(0, Math.ceil(u.hp))}</b> / ${u.maxhp} PV${u.shield > 0 ? ` · ${G.icon('shield')} ${Math.round(u.shield)}` : ''}</div></div></div>
+      <div class="us9-stats"><div>${G.icon('bolt')}<b>${G.fmt(u.atk)}</b><small>ATQ</small></div><div>${G.icon('shield')}<b>${G.fmt(u.def)}</b><small>DÉF</small></div><div>${G.icon('fast')}<b>${G.fmt(u.spd)}</b><small>VIT</small></div><div>${G.icon('target')}<b>${Math.round((u.crit || 0) * 100)}%</b><small>CRIT</small></div></div>
+      ${sts ? `<div class="us9-sts">${sts}</div>` : ''}
+      <div class="us9-sk">${u.skills.map(s => `<div class="sk9"><b>${esc(s.n)}</b>${s.cd ? `<em>${s.cdLeft > 0 ? s.cdLeft + ' / ' : ''}${s.cd} t</em>` : '<em>base</em>'}<p>${esc(s.d || '')}</p></div>`).join('')}</div>
+      ${items.length ? `<div class="us9-gear">${items.map(it => `<div class="gslot r-${G.itR(it)}"><span class="gs-ico">${G.ITEMS[it.id].ico}</span></div>`).join('')}</div>` : ''}
+      <p class="odds-close">TOUCHER POUR FERMER</p></div></div>`);
+    G.$('#modals').appendChild(m); G.sfx('click');
+    m.onclick = () => { m.classList.add('out'); setTimeout(() => m.remove(), 180); };
+  };
+  // appui long (téléphone) ou clic droit / appui long souris (ordinateur)
+  G.bindLongPress = function (el, fn) {
+    let t = null, sx = 0, sy = 0;
+    const clear = () => { clearTimeout(t); t = null; };
+    el.addEventListener('pointerdown', (ev) => { sx = ev.clientX; sy = ev.clientY; clear(); t = setTimeout(() => { el._long = Date.now(); fn(); }, 430); });
+    el.addEventListener('pointermove', (ev) => { if (t && Math.hypot(ev.clientX - sx, ev.clientY - sy) > 12) clear(); });
+    ['pointerup', 'pointerleave', 'pointercancel'].forEach(k => el.addEventListener(k, clear));
+    el.addEventListener('contextmenu', (ev) => { ev.preventDefault(); clear(); el._long = Date.now(); fn(); });
+  };
+
+  /* ================== DÉCOR DE COMBAT ================== */
+  const PAL = [['#2a1d4a', '#3c2a66', '#6b4fa8', '#ffb3d9'], ['#14304a', '#1f4a6b', '#3f86b0', '#bff4ff'], ['#3a1f14', '#5a2f1c', '#a8553a', '#ffd2a1'], ['#163a24', '#235c36', '#4f9c5a', '#d8ffb8'], ['#2b2b38', '#3d3d52', '#6c6c8c', '#e6e6ff']];
+  G.battleBG = function (biome) {
+    const [c0, c1, c2, c3] = PAL[(biome || 0) % PAL.length];
+    const tiles = Array.from({ length: 9 }, (_, i) => `<path d="M${-40 + i * 60} 844 L ${120 + i * 19} 560" stroke="${c3}" stroke-opacity=".08" stroke-width="2"/>`).join('') + Array.from({ length: 6 }, (_, i) => { const y = 560 + Math.pow(i + 1, 1.6) * 14; return `<path d="M0 ${y} H390" stroke="${c3}" stroke-opacity=".07" stroke-width="2"/>`; }).join('');
+    const slips = Array.from({ length: 6 }, (_, i) => { const x = 30 + i * 62, y = 74 + Math.sin(i * 1.3) * 8 + i * 3; const col = ['#ff6fae', '#6fd3ff', '#ffd23f', '#9cff7a', '#c48bff', '#ff9f5a'][i]; return `<g transform="translate(${x} ${y}) rotate(${(i % 2 ? 6 : -5)})"><path d="M-14 0 h28 l-3 14 q-11 8 -22 0 z" fill="${col}" stroke="#1a0f22" stroke-width="2" opacity=".85"/><path d="M-12 3 h24" stroke="#fff" stroke-opacity=".5" stroke-width="1.5"/><rect x="-6" y="-3" width="2" height="6" fill="#ddd"/><rect x="4" y="-3" width="2" height="6" fill="#ddd"/></g>`; }).join('');
+    const bubbles = Array.from({ length: 9 }, (_, i) => `<circle class="bb9" style="animation-delay:${i * 1.3}s" cx="${20 + (i * 47) % 370}" cy="${500 + (i * 61) % 300}" r="${4 + (i % 4) * 3}" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="1.5"/>`).join('');
+    const duck = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})" opacity=".55"><path d="M0 0 q 18 -14 34 0 q 6 10 -4 16 h-28 q -10 -6 -2 -16z" fill="#ffd23f" stroke="#1a0f22" stroke-width="2.5"/><circle cx="26" cy="-10" r="9" fill="#ffd23f" stroke="#1a0f22" stroke-width="2.5"/><path d="M33 -10 l9 2 -9 4z" fill="#ff8a3d" stroke="#1a0f22" stroke-width="2"/><circle cx="28" cy="-12" r="1.8" fill="#1a0f22"/></g>`;
+    return `<div class="bt9-bg"><svg viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs><linearGradient id="bt9s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset=".62" stop-color="${c0}"/><stop offset="1" stop-color="#0c0716"/></linearGradient>
+      <radialGradient id="bt9v" cx=".5" cy=".45" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></radialGradient>
+      <pattern id="bt9t" width="34" height="34" patternUnits="userSpaceOnUse"><rect width="34" height="34" fill="none" stroke="${c3}" stroke-opacity=".06" stroke-width="2"/></pattern></defs>
+      <rect width="390" height="844" fill="url(#bt9s)"/>
+      <rect y="0" width="390" height="560" fill="url(#bt9t)"/>
+      <path d="M0 64 Q 195 108 390 60" stroke="#e8e0d0" stroke-opacity=".55" stroke-width="2" fill="none"/>${slips}
+      <ellipse cx="195" cy="250" rx="160" ry="120" fill="${c2}" opacity=".18"/>
+      <path d="M-20 560 H 410 V 844 H -20 Z" fill="${c0}" opacity=".55"/>${tiles}
+      <ellipse cx="195" cy="600" rx="210" ry="26" fill="${c3}" opacity=".06"/>
+      ${duck(22, 790, 0.9)}${duck(330, 770, 0.7)}${bubbles}
+      <rect width="390" height="844" fill="url(#bt9v)"/></svg></div>`;
+  };
+})(window.G);
+
+/* ================== RÉGLAGES : musique et volumes ================== */
+(function (G) {
+  'use strict';
+  const _set = G.settings3;
+  if (_set) G.settings3 = function () {
+    _set();
+    const el = document.querySelector('.set3') || [...document.querySelectorAll('#screen > .screen')].pop(); if (!el) return;
+    const st = G.S.settings, v = (k, d) => Math.round(((st[k] === undefined ? d : st[k])) * 100);
+    const host = el.querySelector('.v3scroll') || el;
+    host.insertAdjacentHTML('afterbegin', `<div class="vol9"><h3>${G.icon('music')} SON</h3>
+      <label class="v9row"><span>Musique</span><button class="tog9 ${st.music === 0 ? '' : 'on'}" id="sMusic9"><i></i></button></label>
+      ${[['volMaster', 'Général', 0.9], ['volMusic', 'Musique', 0.55], ['volSfx', 'Effets', 0.9]].map(([k, n, d]) => `<label class="v9row"><span>${n}</span><input type="range" min="0" max="100" value="${v(k, d)}" data-vol="${k}"><em>${v(k, d)}</em></label>`).join('')}</div>`);
+    host.querySelectorAll('[data-vol]').forEach(r => r.oninput = () => { st[r.dataset.vol] = r.value / 100; r.nextElementSibling.textContent = r.value; G.audioBus && G.audioBus(); G.save(); });
+    host.querySelectorAll('[data-vol]').forEach(r => r.onchange = () => G.sfx('click'));
+    const mb = host.querySelector('#sMusic9'); mb.onclick = () => { st.music = st.music === 0 ? 1 : 0; mb.classList.toggle('on', st.music !== 0); G.save(); if (st.music === 0) G.music.stop(); else G.music.play('lobby'); };
+  };
+})(window.G);
+
+</script>
+  <script>
+/* =========================================================
+   SLIPLAND V9 — Bande-son originale, générée en direct (Web Audio, aucun fichier externe)
+   3 morceaux en boucle : accueil/menus, combat, boss — fondu enchaîné entre eux.
+   Volumes : général, musique, effets (Réglages). La musique peut être coupée.
+   ========================================================= */
+(function (G) {
+  'use strict';
+  const NOTE = (n) => 440 * Math.pow(2, (n - 69) / 12); // numéro MIDI -> Hz
+  // accords (MIDI) et motifs : 16 doubles-croches par mesure, 4 mesures par boucle
+  const TRACKS = {
+    lobby: { bpm: 104, chords: [[60, 64, 67], [57, 60, 64], [53, 57, 60], [55, 59, 62]], lead: [0, -1, 2, -1, 1, -1, 2, 1, 0, -1, 2, -1, 3, 2, 1, -1], leadOct: 12, wave: 'triangle', bass: [0, -1, -1, -1, 0, -1, -1, -1, 0, -1, -1, 0, -1, -1, 0, -1], kick: [0, 8], snare: [4, 12], hat: 2, leadVol: 0.05, swing: 0.04 },
+    battle: { bpm: 140, chords: [[57, 60, 64], [53, 57, 60], [48, 52, 55], [55, 59, 62]], lead: [0, 1, 2, 1, 0, 1, 2, 3, 2, 1, 0, 1, 2, -1, 3, 2], leadOct: 12, wave: 'square', bass: [0, -1, 0, -1, 0, -1, 0, 0, 0, -1, 0, -1, 0, -1, 0, 0], kick: [0, 4, 8, 12], snare: [4, 12], hat: 1, leadVol: 0.035, swing: 0 },
+    boss: { bpm: 152, chords: [[50, 53, 57], [46, 50, 53], [43, 46, 50], [45, 49, 52]], lead: [0, -1, 2, 0, -1, 2, 3, -1, 2, 1, -1, 0, 3, 2, 1, 0], leadOct: 12, wave: 'sawtooth', bass: [0, 0, -1, 0, 0, -1, 0, 0, 0, 0, -1, 0, 0, -1, 0, 0], kick: [0, 3, 6, 8, 11, 14], snare: [4, 12], hat: 1, leadVol: 0.028, swing: 0, tom: [14, 15] },
+  };
+  let cur = null, timer = null, step = 0, next = 0, gain = null, wanted = null;
+  const ctx = () => G.actx && G.actx();
+  function out() { const b = G.audioBus && G.audioBus(); return b ? b.music : null; }
+  function voice(a, freq, t, dur, type, vol, dst) {
+    const o = a.createOscillator(), g = a.createGain();
+    o.type = type; o.frequency.setValueAtTime(freq, t);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(dst); o.start(t); o.stop(t + dur + 0.02);
+  }
+  let noiseBuf = null;
+  function hit(a, t, dur, vol, dst, hp) {
+    if (!noiseBuf) { noiseBuf = a.createBuffer(1, a.sampleRate * 0.5, a.sampleRate); const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
+    const s = a.createBufferSource(), g = a.createGain(), f = a.createBiquadFilter();
+    s.buffer = noiseBuf; f.type = 'highpass'; f.frequency.value = hp;
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    s.connect(f); f.connect(g); g.connect(dst); s.start(t); s.stop(t + dur + 0.02);
+  }
+  function kick(a, t, dst, vol = 0.22) { const o = a.createOscillator(), g = a.createGain(); o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(42, t + 0.14); g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.2); o.connect(g); g.connect(dst); o.start(t); o.stop(t + 0.22); }
+  function schedule() {
+    const a = ctx(); if (!a || !cur || !gain) return;
+    const T = TRACKS[cur], sixteenth = 60 / T.bpm / 4;
+    while (next < a.currentTime + 0.25) {
+      const bar = Math.floor(step / 16) % T.chords.length, s16 = step % 16, ch = T.chords[bar];
+      const t = next + (s16 % 2 ? T.swing : 0);
+      const li = T.lead[s16];
+      if (li >= 0) voice(a, NOTE(ch[li % 3] + T.leadOct + (li === 3 ? 12 : 0)), t, sixteenth * 1.6, T.wave, T.leadVol, gain);
+      if (T.bass[s16] >= 0) voice(a, NOTE(ch[0] - 12), t, sixteenth * 1.8, 'triangle', 0.09, gain);
+      if (s16 === 0) ch.forEach(n => voice(a, NOTE(n), t, sixteenth * 15, 'sine', 0.018, gain)); // nappe douce
+      if (T.kick.includes(s16)) kick(a, t, gain);
+      if (T.snare.includes(s16)) hit(a, t, 0.14, 0.07, gain, 1200);
+      if (s16 % T.hat === 0) hit(a, t, 0.035, 0.025, gain, 6000);
+      if (T.tom && T.tom.includes(s16) && bar === 3) voice(a, 110 - s16 * 3, t, 0.15, 'sine', 0.12, gain);
+      next += sixteenth; step++;
+    }
+  }
+  G.music = {
+    TRACKS: Object.keys(TRACKS),
+    current: () => cur,
+    play(name) {
+      wanted = name;
+      const st = (G.S && G.S.settings) || {};
+      if (st.music === 0) { this.stop(); return; }
+      const a = ctx(), dst = out(); if (!a || !dst) return;
+      if (cur === name && gain) return;
+      // fondu enchaîné : l'ancien morceau s'éteint en 0,6 s, le nouveau monte en 0,8 s
+      if (gain) { const old = gain; old.gain.cancelScheduledValues(a.currentTime); old.gain.setValueAtTime(old.gain.value, a.currentTime); old.gain.linearRampToValueAtTime(0.0001, a.currentTime + 0.6); setTimeout(() => { try { old.disconnect(); } catch (e) { } }, 800); }
+      gain = a.createGain(); gain.gain.setValueAtTime(0.0001, a.currentTime); gain.gain.linearRampToValueAtTime(1, a.currentTime + 0.8); gain.connect(dst);
+      cur = name; step = 0; next = a.currentTime + 0.05;
+      clearInterval(timer); timer = setInterval(schedule, 60); schedule();
+    },
+    stop() { const a = ctx(); clearInterval(timer); timer = null; if (gain && a) { const old = gain; old.gain.linearRampToValueAtTime(0.0001, a.currentTime + 0.4); setTimeout(() => { try { old.disconnect(); } catch (e) { } }, 600); } gain = null; cur = null; },
+    refresh() { G.audioBus && G.audioBus(); const st = (G.S && G.S.settings) || {}; if (st.music === 0) this.stop(); else if (wanted) this.play(wanted); },
+  };
+  // musique d'accueil au premier geste (les navigateurs bloquent le son avant)
+  const first = () => { document.removeEventListener('pointerdown', first, true); if (!G.music.current()) G.music.play(G.BATTLE && !G.BATTLE.over ? 'battle' : 'lobby'); };
+  document.addEventListener('pointerdown', first, true);
+  // combats : musique de combat ou de boss, puis retour à l'accueil
+  const _sb = G.startBattle;
+  G.startBattle = function (opt) {
+    const boss = (opt.enemies || []).some(e => e.isBoss);
+    if (G.music.current()) G.music.play(boss ? 'boss' : 'battle'); else wanted = boss ? 'boss' : 'battle';
+    const p = _sb.call(this, opt);
+    p.then(() => { if (G.music.current()) G.music.play('lobby'); else wanted = 'lobby'; });
+    return p;
   };
 })(window.G);
 
