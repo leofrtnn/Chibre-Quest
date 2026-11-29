@@ -2008,6 +2008,175 @@ html.reduce-motion .fx6-dust { display: none; }
 .h3c-txt span { font-size: clamp(10px, 3.05vw, 15px); letter-spacing: -.02em; }
 
 </style>
+  <style>
+/* =========================================================
+   SLIPLAND V7 — combats lisibles, invocation « Bite à branler »,
+   écrans conformes à la référence (entraînement, équipe, récompenses)
+   ========================================================= */
+
+/* ---------- combat : panneau de compétence façon référence ---------- */
+.b-skills { background: #1d1717; border-top: 0; min-height: 150px; padding-top: 10px; }
+.b-who.v7 { align-items: center; text-align: center; gap: 3px; margin-bottom: 8px; }
+.b-who.v7 .b-actor { font-size: 11px; opacity: .65; letter-spacing: .04em; text-transform: uppercase; }
+.b-who.v7 .b-skn { font-size: 19px; font-family: var(--font-t); letter-spacing: .02em; }
+.b-who.v7 .b-meta { display: flex; gap: 10px; justify-content: center; font-weight: 800; font-size: 14px; }
+.b-who.v7 .b-meta em { font-style: normal; }
+.m-dmg { color: #ef6a5b; } .m-heal { color: #6dff9e; } .m-cd { color: #f2b84b; } .m-fx { color: #a8a2a2; }
+.b-who.v7 .b-desc { font-size: 13px; color: #ddd; max-width: 34em; }
+.sk-row.v7 { display: flex; justify-content: center; gap: 18px; }
+.sk-row.v7 .skill { width: 74px; height: 74px; min-height: 0; border-radius: 50%; padding: 0; background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--c) 70%, #fff), var(--c) 55%, color-mix(in srgb, var(--c) 45%, #000)); box-shadow: 0 4px 0 rgba(0,0,0,.5); border: 0; outline: 4px solid transparent; outline-offset: 5px; transition: outline-color .2s, transform .15s; }
+.sk-row.v7 .skill.sel { outline-color: #59d6c4; transform: scale(1.08); box-shadow: 0 0 18px rgba(89,214,196,.6); }
+.sk-row.v7 .skill .sk-ico x-i { width: 34px; height: 34px; filter: drop-shadow(0 2px 0 rgba(0,0,0,.4)); }
+.sk-row.v7 .skill .sk-n { position: absolute; bottom: -18px; left: 50%; transform: translateX(-50%); font-size: 10px; white-space: nowrap; color: #cfc8c8; max-width: 92px; overflow: hidden; text-overflow: ellipsis; }
+.sk-row.v7 .skill .sk-cd { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(0,0,0,.55); border-radius: 50%; font: 900 26px var(--font-t); }
+.b-tip { text-align: center; font-size: 11px; opacity: .55; margin: 22px 0 0; }
+
+/* ---------- combat : qui joue, quelle cible ---------- */
+.gbar { height: 4px; margin-top: 2px; background: rgba(255,255,255,.18); border-radius: 3px; overflow: hidden; }
+.gbar i { display: block; height: 100%; width: 0; background: #ffd23f; transition: width .6s ease; }
+.unit.aimed .u-sprite::before { content: ''; position: absolute; inset: -6%; border-radius: 50%; border: 3px solid #e8892f; box-shadow: 0 0 0 6px rgba(232,137,47,.18), inset 0 0 0 2px rgba(232,137,47,.4); animation: aim7 2.4s linear infinite; pointer-events: none; z-index: 3; }
+@keyframes aim7 { to { transform: rotate(360deg); } }
+.unit.acting .u-info { box-shadow: 0 0 0 2px #ffd23f, 0 0 16px rgba(255,210,63,.6); }
+.hpfill { transition: width .9s cubic-bezier(.3,.8,.4,1); }
+.hpghost { transition: width 1.4s ease .35s; }
+.ftext { animation-duration: 1.9s !important; }
+.timeline .tl-lbl { font-size: 9px; font-weight: 900; opacity: .6; writing-mode: vertical-rl; transform: rotate(180deg); flex: none; }
+.tl-item { position: relative; }
+.tl-item em { position: absolute; top: -2px; left: 50%; transform: translate(-50%, -100%); font: 900 8px var(--font); font-style: normal; background: #ffd23f; color: #2a1600; padding: 1px 4px; border-radius: 6px; white-space: nowrap; }
+.tl-item.next em { background: #fff; color: #222; }
+.tl-item.next { box-shadow: 0 0 0 1px rgba(255,255,255,.6); }
+.b-log { min-height: 34px; font-size: 13.5px; line-height: 1.35; border-radius: 12px; }
+
+/* ---------- journal ---------- */
+.b-journal { position: absolute; left: 8px; right: 8px; top: 64px; bottom: 170px; background: rgba(14,10,24,.94); border: 1px solid rgba(255,255,255,.15); border-radius: 16px; display: flex; flex-direction: column; z-index: 40; transform: translateY(-8px); opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; }
+.b-journal.open { opacity: 1; transform: none; pointer-events: auto; }
+.bj-h { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,.1); }
+.bj-h button { font-size: 18px; padding: 0 6px; }
+.bj-list { flex: 1; overflow-y: auto; padding: 8px 12px; font-size: 12.5px; line-height: 1.45; }
+.bj-list p { margin: 0 0 3px; }
+.bj-list p.turn { margin-top: 8px; padding-top: 6px; border-top: 1px dashed rgba(255,255,255,.12); opacity: .8; font-size: 11.5px; }
+.bj-list p.act { font-weight: 700; }
+.bj-list .ja { color: #8ff0a8; } .bj-list .jb { color: #ff9a9a; }
+.bj-list .jd { color: #ff8a6b; } .bj-list .jh { color: #6dff9e; }
+.bj-list p.ko { color: #ffcc66; font-weight: 800; }
+.bj-list p.stb { color: #ffb3c0; } .bj-list p.stg { color: #b8ffd2; }
+
+/* ---------- invocation : Bite à branler ---------- */
+.bab { position: relative; width: 120px; height: 150px; margin: 0 auto; filter: drop-shadow(0 10px 12px rgba(0,0,0,.35)); }
+.bab svg { width: 100%; height: 100%; overflow: visible; }
+.bab.big { width: 170px; height: 215px; }
+.bab.jerk svg { animation: jerk7 .22s ease-in-out infinite; transform-origin: 50% 85%; }
+@keyframes jerk7 { 0%,100% { transform: scaleY(1) rotate(-2deg); } 50% { transform: scaleY(.9) rotate(2deg); } }
+.bab .hand { animation: hand7 .22s ease-in-out infinite; transform-box: fill-box; }
+@keyframes hand7 { 0%,100% { transform: translateY(18px); } 50% { transform: translateY(-14px); } }
+.bab-spurt { position: fixed; inset: 0; pointer-events: none; z-index: 120; }
+.bab-spurt i { position: absolute; width: 22px; height: 30px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; background: radial-gradient(circle at 35% 30%, #fff, #f3f0e4 55%, #d9d3bd); box-shadow: 0 0 10px rgba(255,255,255,.7); animation: spurt7 1.1s cubic-bezier(.2,.7,.4,1) forwards; }
+@keyframes spurt7 { 0% { transform: translate(0,0) scale(.3); opacity: 0; } 15% { opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)) scale(1.1); opacity: .95; } }
+.sperm-reveal { position: relative; display: grid; place-items: center; }
+.sperm-reveal .drop { width: 190px; height: 190px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #f5f2e6 55%, #ddd6bf); display: grid; place-items: center; box-shadow: 0 0 40px rgba(255,255,255,.6); animation: drop7 .7s cubic-bezier(.2,1.6,.4,1) both; }
+.sperm-reveal .drop > div { width: 150px; height: 150px; }
+.sperm-reveal .tail { position: absolute; right: -40px; bottom: 10px; width: 90px; height: 26px; border-bottom: 8px solid #f1ede0; border-radius: 0 0 60% 40%; animation: tail7 .5s ease-in-out infinite alternate; }
+@keyframes drop7 { from { transform: scale(.2); opacity: 0; } }
+@keyframes tail7 { to { transform: rotate(-10deg) translateY(-4px); } }
+.egg3.bab-card { background: none !important; border: 0 !important; box-shadow: none !important; width: auto !important; height: auto !important; }
+.egg3.bab-card::before, .egg3.bab-card::after { display: none !important; }
+
+/* ---------- entraînement façon référence ---------- */
+.train7 { background: linear-gradient(180deg, #5468e6, #4249b8) !important; }
+.train7 .t7-h { text-align: center; font: 900 34px var(--font-t); color: #b9c3ff; margin: 70px 0 18px; letter-spacing: .03em; }
+.train7 .t7-hero { display: grid; place-items: center; min-height: 230px; }
+.train7 .t7-hero p { color: #fff; font-weight: 800; margin: 6px 0 0; }
+.t7-keys { text-align: center; color: #fff; margin-top: 26px; }
+.t7-keys small { display: block; color: #a9b4ff; font: 900 15px var(--font-t); letter-spacing: .06em; }
+.t7-keys .row { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 8px 0 4px; font-size: 22px; font-weight: 800; }
+.t7-keys .row .plus { width: 26px; height: 26px; border-radius: 50%; background: #2fb88f; color: #fff; font-weight: 900; }
+.t7-keys .ref { color: #ddd; }
+.t7-keys .ref em { color: #ffc35a; font-style: normal; font-weight: 800; }
+.t7-buy small { display: block; color: #fff; font-weight: 800; margin: 20px 0 6px; }
+.t7-buy button { background: #1d1717; color: #fff; border-radius: 16px; padding: 10px 34px; font: 900 22px var(--font-t); border: 3px solid #3a302f; }
+.t7-go { display: block; margin: 18px auto 0; }
+.t7-tabs { position: absolute; left: 0; right: 0; bottom: max(26px, env(safe-area-inset-bottom)); display: flex; justify-content: center; gap: 22px; }
+.t7-tabs button { min-width: 130px; padding: 18px 10px; border-radius: 16px; background: rgba(255,255,255,.08); color: rgba(255,255,255,.45); font: 900 16px var(--font-t); border: 2px solid rgba(255,255,255,.12); }
+.t7-tabs button.on { background: #5468e6; color: #fff; border-color: #fff; }
+
+/* ---------- récompenses façon référence ---------- */
+.rw7 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px 12px; padding: 8px 4px; }
+.rw7 .t { text-align: center; }
+.rw7 .t i { display: grid; place-items: center; aspect-ratio: 1; border-radius: 20px 20px 34px 20px; background: linear-gradient(180deg, #a8e6d4 60%, #4ed182); font-size: 36px; border: 3px solid rgba(0,0,0,.08); }
+.rw7 .t i x-i { width: 54%; height: 54%; }
+.rw7 .t b { display: block; margin-top: 4px; font-size: 17px; }
+.rw7 .t small { display: block; font-size: 10px; opacity: .75; }
+
+/* ---------- ascension par vœux ---------- */
+.asc7 { text-align: center; }
+.asc7 .big { font: 900 30px var(--font-t); margin: 6px 0 14px; }
+.asc7 .big em { color: #e6a23c; font-style: normal; }
+.asc7 .wish { font-weight: 900; font-size: 18px; }
+
+/* ---------- disposition du combat façon référence : alliés à gauche, ennemis à droite ---------- */
+.b-field { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto minmax(0, 1fr); column-gap: 10px; padding: 2px 8px 6px; }
+.b-field > .b-log { grid-column: 1 / 3; grid-row: 1; margin: 0 0 6px; max-width: none; width: 100%; }
+.b-field > .side { grid-row: 2; flex-direction: column; justify-content: space-around; align-items: stretch; gap: 4px; min-height: 0; }
+.b-field > .side-A { grid-column: 1; }
+.b-field > .side-B { grid-column: 2; }
+.b-field > .side .unit, .b-field > .side-B .unit.boss { width: 100%; max-width: none; flex: 1 1 0; min-height: 0; justify-content: flex-start; }
+.b-field .unit .u-info { order: -1; flex: none; }
+.b-field .unit .u-sprite { flex: 1 1 0; min-height: 0; width: auto; max-width: 100%; height: auto; max-height: none; align-self: center; }
+.b-field .unit.boss .u-sprite { max-height: none; }
+.b-field .side-B .unit.boss { flex: 0 1 62%; margin: auto 0; }
+.b-field .unit.boss .u-info { display: block; }
+.b-field .u-name { font-size: 11px; }
+.b-field .hptext { font-size: 10.5px; }
+.b-who.v7.play .b-actor { opacity: .9; }
+.b-who.v7.play.pa .b-actor { color: #8ff0a8; } .b-who.v7.play.pb .b-actor { color: #ff9a9a; }
+.b-skills:not(.off) .b-who.v7.play { min-height: 96px; justify-content: center; }
+/* frise d'ordre : plus compacte pour laisser la place aux boutons */
+.b-top { gap: 4px; padding-top: max(14px, env(safe-area-inset-top)); }
+.timeline { padding: 13px 4px 4px; overflow: hidden; }
+.tl-item { width: 28px; height: 32px; }
+.tl-item.now { width: 36px; height: 40px; }
+.b-ctrl { display: flex; gap: 4px; }
+.b-ctrl .btn-mini { padding: 7px 7px; font-size: 11px; }
+
+/* ---------- correctifs de disposition (colonnes compactes) ---------- */
+.battle-screen > .b-journal { position: absolute; }
+.b-field > .b-log { min-height: 0; padding: 4px 10px; font-size: 12px; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 4px; }
+.b-field .unit .u-info { padding: 2px 5px 3px; border-radius: 9px; }
+.b-field .hpbar { height: 11px; margin-top: 2px; }
+.b-field .unit .u-sprite { width: 100%; aspect-ratio: auto; display: flex; justify-content: center; }
+.b-field .unit .u-sprite .u-flip { height: 100%; width: auto; aspect-ratio: 240 / 260; max-width: 100%; }
+.b-field .unit .u-sprite .u-flip > svg { width: 100%; height: 100%; display: block; }
+.b-field .unit .u-status { top: 34px; }
+.b-skills { min-height: 0; padding: 8px 8px max(8px, env(safe-area-inset-bottom)); }
+.b-who.v7 { margin-bottom: 6px; gap: 1px; }
+.b-who.v7 .b-skn { font-size: 17px; }
+.b-who.v7 .b-meta { font-size: 13px; }
+.b-who.v7 .b-desc { font-size: 12px; line-height: 1.3; }
+.sk-row.v7 .skill { width: 60px; height: 60px; }
+.sk-row.v7 .skill .sk-ico x-i { width: 28px; height: 28px; }
+.sk-row.v7 .skill .sk-n { bottom: -16px; }
+.b-tip { margin-top: 18px; }
+.b-skills:not(.off) .b-who.v7.play { min-height: 80px; }
+/* invocation : taille de la bite dans la carte */
+.bab3 .ht-glow { height: auto; min-height: 160px; display: grid; place-items: center; }
+.bab.big { width: 118px; height: 150px; }
+
+/* infos d'unité plus légères (référence : niveau + PV au-dessus du Zob, sans cadre) */
+.b-field .unit .u-info { background: none; border: 0; padding: 0 2px; text-shadow: 0 1px 2px rgba(0,0,0,.6); }
+.b-field .unit.active .u-info, .b-field .unit.acting .u-info { box-shadow: none; }
+.b-field .unit.active .u-name { color: #ffd23f; }
+.b-field .unit.targetable .u-info .hpbar { box-shadow: 0 0 0 2px var(--pink); }
+.b-top { padding-top: max(8px, env(safe-area-inset-top)); }
+/* entraînement : tout tient sur un écran de téléphone */
+.train7 .t7-h { margin: 46px 0 6px; font-size: 30px; }
+.train7 .t7-hero { min-height: 0; }
+.train7 .t7-hero .potion3, .train7 .t7-hero .tr-boss { zoom: .55; }
+.t7-keys { margin-top: 10px; }
+.t7-keys .row { font-size: 19px; }
+.t7-buy small { margin: 10px 0 4px; }
+.t7-tabs button { padding: 14px 10px; }
+
+</style>
   <link rel="manifest" href="manifest.json">
 </head>
 <body>
@@ -2904,7 +3073,11 @@ window.G = window.G || {};
     star: P('M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z', '#ffc93c') + hi('M9.2 9.6l1.4-2.8'),
     sparkle: P('M12 2c.7 4.6 2.4 6.3 7 7-4.6.7-6.3 2.4-7 7-.7-4.6-2.4-6.3-7-7 4.6-.7 6.3-2.4 7-7z', '#fff1a8') + P('M19 15c.3 1.8 1 2.5 2.8 2.8-1.8.3-2.5 1-2.8 2.8-.3-1.8-1-2.5-2.8-2.8 1.8-.3 2.5-1 2.8-2.8z', '#ffd36e'),
     acorn: P('M6 9.5h12c0 6-2.6 11.5-6 11.5S6 15.5 6 9.5z', '#c98b4f') + P('M4.5 9.5C4.5 6 8 4 12 4s7.5 2 7.5 5.5z', '#7a4a24') + L('M12 4V2') + hi('M8.6 12.5c.2 2.4 1 4.2 2 5.4'),
-    egg: P('M12 2.5c3.8 0 7 6.3 7 11a7 7 0 01-14 0c0-4.7 3.2-11 7-11z', '#fff3d6') + `<circle cx="9.5" cy="12" r="1.4" fill="#ff8ad8"/><circle cx="14.5" cy="15.5" r="1.8" fill="#7fd4ff"/><circle cx="13" cy="8" r="1" fill="#b6ff6b"/>`,
+    // V7 : l'œuf est remplacé par la « Bite à branler » (objet d'invocation)
+    egg: C(8, 18.5, 3.6, '#ffc2cf') + C(16, 18.5, 3.6, '#ffc2cf') + P('M9 18V8.5a3 3 0 016 0V18z', '#ffd0dc') + P('M7.6 8.2C7.6 4.8 9.6 2.6 12 2.6s4.4 2.2 4.4 5.6c0 .9-.6 1.4-1.4 1.4H9c-.8 0-1.4-.5-1.4-1.4z', '#ff86ad') + L('M12 3.6v2', O, 1.2) + hi('M10.3 10.5v5'),
+    bite: C(8, 18.5, 3.6, '#ffc2cf') + C(16, 18.5, 3.6, '#ffc2cf') + P('M9 18V8.5a3 3 0 016 0V18z', '#ffd0dc') + P('M7.6 8.2C7.6 4.8 9.6 2.6 12 2.6s4.4 2.2 4.4 5.6c0 .9-.6 1.4-1.4 1.4H9c-.8 0-1.4-.5-1.4-1.4z', '#ff86ad') + L('M12 3.6v2', O, 1.2) + hi('M10.3 10.5v5'),
+    sperm: P('M9.5 4.5c3.3 0 5.8 2.6 5.8 5.8s-2.6 5.8-5.8 5.8-5.8-2.6-5.8-5.8 2.6-5.8 5.8-5.8z', '#fbf8ee') + L('M14.6 13.6c2 1.4 2.2 3.3 4 4.2 1.4.7 2 1.8 1.6 3') + hi('M7.3 8.3a3 3 0 012.4-1.4'),
+    wish: P('M12 2.8l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.1l6-.7z', '#ffcf4a') + L('M2.5 17.5l3-1.5M3.5 21l3.4-2.6M7 22l2-2.8', '#e39b2c', 1.5),
     key: C(7.5, 12, 4.2, '#ffc93c') + P('M11.5 11h9.5v2.4h-2v2.6h-2.4v-2.6h-5.1z', '#ffc93c') + `<circle cx="7.5" cy="12" r="1.5" fill="${O}"/>`,
     ticket: P('M3 7h18v3a2 2 0 000 4v3H3v-3a2 2 0 000-4z', '#ff6fa8') + L('M14.5 7.5v9', '#fff', 1.3) + L('M6.5 11h5M6.5 13.5h3.5', '#fff', 1.4),
     zob: P('M9.4 3.5c1.6-1.3 3.6-1.3 5.2 0 1.2 1 1.8 2.4 1.8 4V15h-8.8V7.5c0-1.6.6-3 1.8-4z', '#ff9ec7') + C(8.4, 17.4, 3.4, '#ff9ec7') + C(15.6, 17.4, 3.4, '#ff9ec7') + L('M10.5 6.6c.6-.6 2.4-.6 3 0', O, 1.3) + `<circle cx="10.8" cy="9.4" r=".9" fill="${O}"/><circle cx="13.2" cy="9.4" r=".9" fill="${O}"/>`,
@@ -3825,7 +3998,7 @@ window.G = window.G || {};
   G.floatText = function (x, y, text, cls = '') {
     const el = G.h(`<div class="ftext ${cls}" style="left:${x}px;top:${y}px">${text}</div>`);
     G.$('#ftexts').appendChild(el);
-    setTimeout(() => el.remove(), 1300);
+    setTimeout(() => el.remove(), G.BATTLE && !G.BATTLE.over ? 2100 : 1300);
   };
   G.centerOf = function (el) { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height * 0.45]; };
   G.shake = function (strong) { const a = G.$('#app'); a.classList.remove('shake', 'shake2'); void a.offsetWidth; a.classList.add(strong ? 'shake2' : 'shake'); };
@@ -4054,7 +4227,7 @@ window.G = window.G || {};
       <div class="rv-spr">${G.speciesSVG(sid, e.stage, { shiny: e.shiny })}</div>
       <div class="rv-name" style="color:${R.col}">${e.shiny ? '<x-i class=ic-sparkle></x-i> ' : ''}${G.esc(G.formName(sid, e.stage))}</div>
       <div class="rv-tags"><span class="rtag" style="background:${R.col}">${R.n}</span> ${G.CLASSES[sp.c].ico} ${G.CLASSES[sp.c].n} · ${G.TYPES[sp.t].ico} ${G.TYPES[sp.t].n}</div>
-      <div class="rv-info">${res.isNew ? '<span class="newtag">NOUVEAU !</span>' : res.star ? `<x-i class=ic-star></x-i> Étoile +1 (${e.stars}/5)` : '<x-i class=ic-poil></x-i> +15 Poils d\'Or (déjà 5 étoiles)'}</div>
+      <div class="rv-info">${res.isNew ? '<span class="newtag">NOUVEAU !</span>' : res.wish ? '<x-i class=ic-wish></x-i> Doublon : +1 Vœu (sert à l\'ascension)' : res.star ? `<x-i class=ic-star></x-i> Étoile +1 (${e.stars}/5)` : '<x-i class=ic-poil></x-i> +15 Poils d\'Or (déjà 5 étoiles)'}</div>
       <div class="rv-desc">${G.esc(sp.d)}</div>
     </div>`, ['Génial !'], null, { cls: 'reveal-wrap' });
   };
@@ -4128,18 +4301,19 @@ window.G = window.G || {};
         <div class="b-title">${opt.title || ''}</div>
         <div class="timeline" id="timeline"></div>
         <div class="b-ctrl">
-          <button class="btn-mini" id="bSpeed">x${G.speedMul}</button>
+          <button class="btn-mini" id="bSpeed">${G.SPEEDS ? G.SPEEDS[G.speedMul] : 'x' + G.speedMul}</button>
+          <button class="btn-mini" id="bJour">JOURNAL</button>
           <button class="btn-mini ${G.S.settings.auto ? 'on' : ''}" id="bAuto">AUTO</button>
         </div>
       </div>
       ${opt.enemies.some(e => e.isBoss) ? '<div class="boss-bar" id="bossBar"></div>' : ''}
-      ${G.RUN && G.RUN.weather && G.WEATHER[G.RUN.weather] && G.RUN.weather !== 'calme' ? `<div class="b-weather">${G.WEATHER[G.RUN.weather].ico} ${G.WEATHER[G.RUN.weather].n}</div>` : ''}
       <div class="b-field">
         <div class="side side-B" id="sideB"></div>
         <div class="b-log" id="blog">${opt.kind === 'boss' ? '<x-i class=ic-warning></x-i> COMBAT DE BOSS' : opt.kind === 'elite' ? '<x-i class=ic-skull></x-i> Combat d\'élite' : 'Le combat commence !'}</div>
         <div class="side side-A" id="sideA"></div>
       </div>
       <div class="b-skills" id="bskills"><div class="b-hint">...</div></div>
+      <div class="b-journal" id="bjwrap"><div class="bj-h"><b>JOURNAL DU COMBAT</b><button id="bjClose">✕</button></div><div class="bj-list" id="bjournal"></div></div>
     </div>`);
     G.setScreen(scr, 'zoom');
     B.units.forEach(u => addCard(u));
@@ -4147,8 +4321,11 @@ window.G = window.G || {};
       const sp = [1, 2, 3]; const i = (sp.indexOf(G.speedMul) + 1) % sp.length;
       G.speedMul = sp[i]; G.S.settings.speed = G.speedMul; G.save();
       document.documentElement.style.setProperty('--spd', G.speedMul);
-      G.$('#bSpeed').textContent = 'x' + G.speedMul; G.sfx('click');
+      G.$('#bSpeed').textContent = G.SPEEDS ? G.SPEEDS[G.speedMul] : 'x' + G.speedMul; G.sfx('click');
     };
+    const jw = G.$('#bjwrap');
+    G.$('#bJour').onclick = () => { jw.classList.toggle('open'); G.sfx('click'); const l = G.$('#bjournal'); l.scrollTop = l.scrollHeight; };
+    G.$('#bjClose').onclick = () => jw.classList.remove('open');
     G.$('#bAuto').onclick = () => {
       G.S.settings.auto = G.S.settings.auto ? 0 : 1; G.save();
       G.$('#bAuto').classList.toggle('on', !!G.S.settings.auto); G.sfx('click');
@@ -4167,7 +4344,7 @@ window.G = window.G || {};
       <div class="u-sprite"><div class="u-flip">${G.speciesSVG(u.sid, u.stage, { shiny: u.shiny, boss: u.isBoss, cos: u.side === 'A' ? u.cos : false, plain: u.side !== 'A' })}</div></div>
       <div class="u-info">
         <div class="u-name"><span class="u-type" style="background:${T.col}">${T.ico}</span><span class="u-lvl">${u.lvl}</span>${G.esc(u.name)}</div>
-        <div class="hpbar"><div class="hpghost"></div><div class="hpfill"></div><div class="hpshield"></div><div class="hptext"></div></div>
+        <div class="hpbar"><div class="hpghost"></div><div class="hpfill"></div><div class="hpshield"></div><div class="hptext"></div></div><div class="gbar"><i></i></div>
       </div>
     </div>`);
     el.addEventListener('click', () => onUnitTap(u));
@@ -4220,7 +4397,7 @@ window.G = window.G || {};
       await bossIntro(boss);
       await G.dialog(boss.sid, G.BOSSES[boss.bossId].n, G.BOSSES[boss.bossId].intro, true);
     }
-    if (!G.S.tuto.ult && B.units.some(u => u.side === 'A')) {
+    if (!G.NO_ULT && !G.S.tuto.ult && B.units.some(u => u.side === 'A')) {
       G.S.tuto.ult = 1; G.save();
       await G.dialog('biroute', 'Biroute (astuce)', "NOUVEAU ! Chaque action remplit la JAUGE DE RAIDEUR <x-i class=ic-atkup></x-i>. Quand elle est pleine, lance l'ULTIME d'une de tes créatures ! Et essaie les COMBOS : frappe une cible Rétrécie avec du Brûlant pour un CHOC THERMIQUE ! <x-i class=ic-fire></x-i>");
     }
@@ -4274,7 +4451,8 @@ window.G = window.G || {};
   function renderTimeline(cur) {
     const tl = G.$('#timeline'); if (!tl) return;
     const order = [cur].concat(predictOrder(6));
-    tl.innerHTML = order.map((u, i) => `<div class="tl-item ${u.side === 'A' ? 'a' : 'b'} ${i === 0 ? 'now' : ''}">${G.speciesSVG(u.sid, u.stage, { shiny: u.shiny, boss: u.isBoss, cos: u.side === 'A' ? undefined : false, plain: u.side !== 'A' })}</div>`).join('');
+    B.units.forEach(x => { const g = x.el && x.el.querySelector('.gbar i'); if (g) g.style.width = (x === cur ? 0 : Math.max(0, Math.min(100, x.gauge / 10))) + '%'; });
+    tl.innerHTML = '<span class="tl-lbl">ORDRE</span>' + order.map((u, i) => `<div class="tl-item ${u.side === 'A' ? 'a' : 'b'} ${i === 0 ? 'now' : i === 1 ? 'next' : ''}">${i === 0 ? '<em>JOUE</em>' : i === 1 ? '<em>SUIVANT</em>' : ''}${G.speciesSVG(u.sid, u.stage, { shiny: u.shiny, boss: u.isBoss, cos: u.side === 'A' ? undefined : false, plain: u.side !== 'A' })}</div>`).join('');
   }
 
   async function takeTurn(u) {
@@ -4283,6 +4461,7 @@ window.G = window.G || {};
     G.$$('.unit.active').forEach(e => e.classList.remove('active'));
     u.el.classList.add('active');
     renderTimeline(u);
+    if (G.jr) G.jr(`<b class="${u.side === 'A' ? 'ja' : 'jb'}">${G.esc(u.name)}</b> joue (tour ${B.turn}).`, 'turn');
     // recharges
     u.skills.forEach(s => { if (s.cdLeft > 0) s.cdLeft--; });
     // effets de début de tour
@@ -4311,7 +4490,7 @@ window.G = window.G || {};
     if (checkEnd()) return;
     if (u.st.mou) {
       delete u.st.mou; refresh(u);
-      log(`<x-i class=ic-stun></x-i> <b>${G.esc(u.name)}</b> est trop mou pour agir...`);
+      log(`<x-i class=ic-stun></x-i> <b>${G.esc(u.name)}</b> est trop mou pour agir...`); if (G.jr) G.jr(`${G.esc(u.name)} est étourdi et passe son tour.`, 'st');
       G.floatText(...G.centerOf(u.el), 'TROP MOU', 'status');
       u.el.querySelector('.u-sprite').classList.add('droop');
       G.sfx('boing'); await G.sleep(800);
@@ -4373,20 +4552,21 @@ window.G = window.G || {};
       const box = G.$('#bskills'); box.classList.remove('off');
       const draw = () => {
         const ultSk = u.skills.find(s => s.ult), full = B.energy >= 100;
-        box.innerHTML = `<div class="b-who"><b>${G.esc(u.name)}</b><span class="b-cls">${G.CLASSES[u.cls].ico} ${G.CLASSES[u.cls].n} · ${G.ROLES[G.roleOf(u.cls)].n}${sel.pt ? ' · contourne les tanks' : ''}</span><span class="b-desc">${G.esc(sel.d)}</span></div>
-          ${ultSk ? `<button class="ult-btn ${full ? 'ready' : ''} ${sel === ultSk ? 'sel' : ''}" data-i="${u.skills.indexOf(ultSk)}" ${full ? '' : 'disabled'}><i style="width:${Math.min(100, B.energy)}%"></i><span>${full ? '<x-i class=ic-fire></x-i> ULTIME : ' + G.esc(ultSk.n) : '<x-i class=ic-atkup></x-i> Jauge de Raideur ' + Math.floor(B.energy) + '%'}</span></button>` : ''}
-          <div class="sk-row">${u.skills.filter(s => !s.ult).map((s, i) => {
-          const tgtIco = { e: '<x-i class=ic-target></x-i>', ae: '<x-i class=ic-burst></x-i>', r: '<x-i class=ic-dice></x-i>', s: '<x-i class=ic-person></x-i>', a: '<x-i class=ic-people></x-i>', aa: '<x-i class=ic-people></x-i>', dead: '<x-i class=ic-heal></x-i>' }[s.t];
-          return `<button class="skill ${s === sel ? 'sel' : ''} ${s.cdLeft > 0 ? 'cd' : ''} ${i === 0 ? 'basic' : ''}" data-i="${i}" ${s.cdLeft > 0 ? 'disabled' : ''}>
-            <span class="sk-n">${G.esc(s.n)}</span><span class="sk-t">${tgtIco}${s.cd ? ' · <x-i class=ic-hourglass></x-i>' + s.cd : ''}</span>${s.cdLeft > 0 ? `<span class="sk-cd">${s.cdLeft}</span>` : ''}</button>`;
-        }).join('')}</div>`;
+        const nfx = (k) => (k.st ? k.st.length : 0) + (k.sst ? k.sst.length : 0) + (k.allySt ? k.allySt.length : 0);
+        const ico = (k, i) => k.heal ? 'regen' : k.sh ? 'shield' : k.t === 'ae' ? 'burst' : k.st && !k.p ? 'sparkle' : i === 0 ? 'atkup' : 'bolt';
+        const fxn = nfx(sel);
+        box.innerHTML = `<div class="b-who v7"><span class="b-actor">${G.esc(u.name)} · ${G.CLASSES[u.cls].n}</span><b class="b-skn">${G.esc(sel.n)}</b>
+            <span class="b-meta">${sel.p ? `<em class="m-dmg">Dégâts : ${Math.round(sel.p * (sel.pw || 1) * 100)}</em>` : sel.heal ? `<em class="m-heal">Soin : ${Math.round(sel.heal * (sel.pw || 1) * 100)}</em>` : ''}${sel.cd ? `<em class="m-cd">Recharge : ${sel.cd}</em>` : ''}${fxn ? `<em class="m-fx">Effets : ${fxn}</em>` : ''}</span>
+            <span class="b-desc">${G.esc(sel.d)}${sel.pt ? ' Peut contourner le tank.' : ''}</span></div>
+          <div class="sk-row v7">${u.skills.filter(k => !k.ult).map((k, i) => `<button class="skill ${k === sel ? 'sel' : ''} ${k.cdLeft > 0 ? 'cd' : ''} ${i === 0 ? 'basic' : ''}" data-i="${i}" ${k.cdLeft > 0 ? 'disabled' : ''} style="--c:${G.TYPES[k.el || u.type].col}"><span class="sk-ico"><x-i class=ic-${ico(k, i)}></x-i></span><span class="sk-n">${G.esc(k.n)}</span>${k.cdLeft > 0 ? `<span class="sk-cd">${k.cdLeft}</span>` : ''}</button>`).join('')}</div>
+          <p class="b-tip">${validTargets(u, sel) ? 'Touche une compétence, puis la cible.' : 'Touche à nouveau la compétence pour la lancer.'}</p>`;
         G.$$('.skill, .ult-btn', box).forEach(b => b.onclick = (ev) => {
           ev.stopPropagation();
           const s = u.skills[+b.dataset.i]; if (s.cdLeft > 0) return;
           if (s.ult && B.energy < 100) return;
           G.sfx('click');
           const vt = validTargets(u, s);
-          if (!vt) { done(s, null); return; }
+          if (!vt) { if (s === sel) { done(s, null); return; } sel = s; draw(); return; }
           if (s === sel && vt.length === 1) { done(s, vt[0]); return; }
           sel = s; draw(); highlight();
           if (vt.length === 1 && s.t !== 'dead') done(s, vt[0]);
@@ -4475,7 +4655,26 @@ window.G = window.G || {};
     if (sk.ult) { B.energy = 0; G.stat('ults'); await ultCutscene(u, sk); }
     if (sk.cd) { sk.cdLeft = Math.max(1, sk.cd - (u.f.cdr || 0)); if (u.side === 'A') G.stat('skills'); }
     if (u.side === 'A' && !sk.ult) gainEnergy(sk.cd ? 13 : 8);
-    log(`${u.side === 'A' ? '<x-i class=ic-dotg></x-i>' : '<x-i class=ic-dotr></x-i>'} <b>${G.esc(u.name)}</b> utilise <b class="skname">${G.esc(sk.n)}</b> !`);
+    {
+      const tg = sk.t === 'e' ? (target && target.alive ? target : (validTargets(u, sk) || [])[0]) : (sk.t === 'a' || sk.t === 'dead') ? target : null;
+      const who = sk.t === 'ae' ? 'tous les ennemis' : sk.t === 'aa' ? 'toute son équipe' : sk.t === 's' ? 'lui-même' : sk.t === 'r' ? 'des ennemis au hasard' : tg ? G.esc(tg.name) : '';
+      log(`${u.side === 'A' ? '<x-i class=ic-dotg></x-i>' : '<x-i class=ic-dotr></x-i>'} <b>${G.esc(u.name)}</b> utilise <b class="skname">${G.esc(sk.n)}</b>${who ? ' sur <b>' + who + '</b>' : ''}`);
+      if (G.jr) G.jr(`<b class="${u.side === 'A' ? 'ja' : 'jb'}">${G.esc(u.name)}</b> utilise <b class="skname">${G.esc(sk.n)}</b>${who ? ' → ' + who : ''}`, 'act');
+      const aimed = sk.t === 'ae' ? foes(u) : sk.t === 'aa' ? friends(u) : tg ? [tg] : [];
+      aimed.forEach(x => x.el && x.el.classList.add('aimed'));
+      // panneau du bas : la compétence jouée reste affichée (aussi en automatique et pour l'ennemi)
+      const bsk = G.$('#bskills');
+      if (bsk) {
+        const nfx = (sk.st ? sk.st.length : 0) + (sk.sst ? sk.sst.length : 0) + (sk.allySt ? sk.allySt.length : 0);
+        bsk.classList.remove('off');
+        bsk.innerHTML = `<div class="b-who v7 play ${u.side === 'A' ? 'pa' : 'pb'}"><span class="b-actor">${u.side === 'A' ? 'Ton équipe' : 'Adversaire'} · ${G.esc(u.name)}${who ? ' → ' + who : ''}</span><b class="b-skn">${G.esc(sk.n)}</b>
+          <span class="b-meta">${sk.p ? `<em class="m-dmg">Dégâts : ${Math.round(sk.p * (sk.pw || 1) * 100)}</em>` : sk.heal ? `<em class="m-heal">Soin : ${Math.round(sk.heal * (sk.pw || 1) * 100)}</em>` : ''}${sk.cd ? `<em class="m-cd">Recharge : ${sk.cd}</em>` : ''}${nfx ? `<em class="m-fx">Effets : ${nfx}</em>` : ''}</span>
+          <span class="b-desc">${G.esc(sk.d || '')}</span></div>`;
+      }
+      u.el.classList.add('acting');
+      await G.sleep(420);
+      setTimeout(() => { aimed.forEach(x => x.el && x.el.classList.remove('aimed')); if (u.el) u.el.classList.remove('acting'); }, 1400 / G.speedMul);
+    }
     B.skMul = 1; B.skCrit = 0; B.skLs = 0;
     if (u.side === 'A' && sk.p && G.skillCombo) {
       const sc = G.skillCombo(B.lastAllySk, sk, u);
@@ -4513,7 +4712,7 @@ window.G = window.G || {};
       else if (sk.fx === 'bolt') await Promise.all(targets.map(t => vfxBolt(t)));
       else if (sk.fx === 'bigbang') { await Promise.all(targets.map(t => projectile(u, t, col))); G.flash(col); G.shake(true); }
       else if (anim === 'magic') await Promise.all(targets.map(t => projectile(u, t, col)));
-      for (let h = 0; h < hits; h++) for (const t of targets) { if (t.alive) strike(u, t, sk, col); }
+      for (let h = 0; h < hits; h++) { for (const t of targets) { if (t.alive) strike(u, t, sk, col); } if (h < hits - 1) await G.sleep(260); }
       if (sk.t === 'ae' && anim === 'slam') G.shake(false);
       await animEnd(u, anim);
     } else {
@@ -4525,11 +4724,11 @@ window.G = window.G || {};
         t.alive = true; t.hp = Math.round(t.maxhp * sk.revive); t.st = {}; t.gauge = 0;
         t.el.classList.remove('dead'); expr(t, 'happy', 1200);
         G.floatText(...G.centerOf(t.el), 'RÉSURRECTION !', 'heal big'); G.fx.burst(...G.centerOf(t.el), { color: ['#fff', '#7dffb2', '#ffe066'], n: 30, shape: 'star', up: 3 });
-        G.sfx('heal'); continue;
+        if (G.jr) G.jr(`${G.esc(t.name)} revient au combat.`, 'heal'); G.sfx('heal'); continue;
       }
       if (!t.alive) continue;
       if (sk.heal && t.side === u.side) heal(t, sk.heal * u.atk * 1.3 * u.healM * sk.pw, u);
-      if (sk.sh && t.side === u.side) { const v = sk.sh * u.maxhp * sk.pw; t.shield += v; G.floatText(...G.centerOf(t.el), '<x-i class=ic-bubble></x-i> +' + Math.round(v), 'shield'); G.fx.ring(...G.centerOf(t.el), '#8ee3ff'); G.sfx('shield'); }
+      if (sk.sh && t.side === u.side) { const v = sk.sh * u.maxhp * sk.pw; t.shield += v; if (G.jr) G.jr(`${G.esc(t.name)} reçoit un bouclier de <b class="jh">${Math.round(v)}</b>.`, 'heal'); G.floatText(...G.centerOf(t.el), '<x-i class=ic-bubble></x-i> +' + Math.round(v), 'shield'); G.fx.ring(...G.centerOf(t.el), '#8ee3ff'); G.sfx('shield'); }
       if (sk.cleanse) { for (const k in t.st) if (G.STATUS[k].bad) delete t.st[k]; }
       if (sk.gauge && t !== u) { t.gauge = 1000; G.floatText(...G.centerOf(t.el), '<x-i class=ic-bolt></x-i> REJOUE !', 'status'); }
       if (sk.st && t.side === u.side) sk.st.forEach(([id, tu, ch, stk]) => applyStatus(t, id, tu, ch, stk));
@@ -4549,7 +4748,7 @@ window.G = window.G || {};
     if (sk.summon) await summon(u, sk.summon);
     if (!isDmg && sk.t !== 'r') await animEnd(u, anim === 'heal' ? 'heal' : 'buff');
     refreshAll();
-    await G.sleep(260);
+    await G.sleep(520);
   }
 
   async function animStart(u, t, anim) {
@@ -4610,7 +4809,6 @@ window.G = window.G || {};
     if (sk.ex && pct(t) < 0.4) dmg *= sk.ex;
     if (sk.lowHp) dmg *= 1 + (1 - pct(u));
     if (u.side === 'A' && (t.isBoss || t.isElite)) dmg *= 1 + G.runBonus(G.RUN, 'bossDmg');
-    if (G.RUN && G.RUN.weather) dmg *= G.weatherMul(G.RUN.weather, el);
     if (u.f.dmgUp) dmg *= 1 + u.f.dmgUp;
     if (u.rage) dmg *= 1 + (sk.rageX ? G.DB6.rageKB : G.DB6.rageK) * u.rage;
     if (u.side === 'A' && B.skMul) dmg *= B.skMul;
@@ -4667,6 +4865,7 @@ window.G = window.G || {};
     if (t.hp <= 0 && (t.f.tenace || 0) > t.tenaceUsed) { t.hp = 1; t.tenaceUsed++; G.floatText(...G.centerOf(t.el), 'INCREVABLE !', 'status'); }
     const [x, y] = G.centerOf(t.el);
     const cls = o.dot ? 'dot ' + o.dot : o.reflect ? 'dmg small' : (o.crit ? 'crit' : 'dmg') + (o.tag ? ' ' + o.tag : '');
+    if (G.jr) G.jr(o.dot ? `${G.esc(t.name)} subit <b class="jd">${dmg}</b> dégâts (${(G.STATUS[o.dot] || { n: 'effet' }).n}).` : o.reflect ? `${G.esc(t.name)} subit <b class="jd">${dmg}</b> dégâts renvoyés.` : `${G.esc(t.name)} perd <b class="jd">${dmg}</b> PV${o.crit ? ' (coup critique)' : ''}${o.tag === 'super' ? ' — super efficace' : o.tag === 'weak' ? ' — peu efficace' : ''}. Reste ${Math.max(0, Math.ceil(t.hp))}/${t.maxhp}.`, 'dmg');
     G.floatText(x + (Math.random() - 0.5) * 30, y - 10, (o.crit ? '<x-i class=ic-burst></x-i>' : '') + dmg + (o.tag === 'super' ? '<small>SUPER EFFICACE</small>' : o.tag === 'weak' ? '<small>pas très efficace</small>' : ''), cls);
     if (!o.dot) {
       G.fx.burst(x, y, { color: [o.col || '#fff', '#fff'], n: o.crit ? 26 : 12, speed: o.crit ? 8 : 5, shape: o.crit ? 'star' : 'dot' });
@@ -4714,7 +4913,7 @@ window.G = window.G || {};
       return;
     }
     t.hp = 0; t.alive = false; t.st = {}; t.shield = 0;
-    t.el.classList.add('dead'); expr(t, 'hurt');
+    t.el.classList.add('dead'); expr(t, 'hurt'); if (G.jr) G.jr(`<b>${G.esc(t.name)}</b> est K.O. !`, 'ko');
     G.sfx('death');
     G.fx.burst(...G.centerOf(t.el), { color: ['#fff', '#ccc', G.TYPES[t.type].col], n: 24, speed: 4, gravity: 0.25 });
     if (t.side === 'B') { B.kills++; if (G.RUN) G.RUN.stats.kills++; gainEnergy(12); }
@@ -4731,7 +4930,7 @@ window.G = window.G || {};
     t.hp = Math.min(t.maxhp, t.hp + v);
     if (t.side === 'A') G.stat('heals', v);
     const [x, y] = G.centerOf(t.el);
-    G.floatText(x, y - 10, '+' + v, 'heal');
+    G.floatText(x, y - 10, '+' + v, 'heal'); if (G.jr) G.jr(`${G.esc(t.name)} récupère <b class="jh">${v}</b> PV.`, 'heal');
     if (!silent) { G.fx.burst(x, y, { color: ['#7dffb2', '#fff'], n: 12, speed: 3, shape: 'plus', gravity: -0.1 }); }
     refresh(t);
     return v;
@@ -4752,7 +4951,7 @@ window.G = window.G || {};
     if (cur) { cur.tu = Math.max(cur.tu, tu); if (S.stack) cur.stacks = Math.min(S.max || 6, cur.stacks + stacks); }
     else t.st[id] = { tu, stacks: S.stack ? stacks : 1 };
     const [x, y] = G.centerOf(t.el);
-    G.floatText(x, y + 22, `${S.ico} ${S.n}`, 'status ' + (S.bad ? 'bad' : 'good'));
+    G.floatText(x, y + 22, `${S.ico} ${S.n}`, 'status ' + (S.bad ? 'bad' : 'good')); if (G.jr) G.jr(`${G.esc(t.name)} : ${S.ico} ${S.n}${S.perm || tu > 20 ? '' : ` (${tu} tour${tu > 1 ? 's' : ''})`}.`, S.bad ? 'stb' : 'stg');
     refresh(t);
   }
 
@@ -4767,13 +4966,14 @@ window.G = window.G || {};
 
   /* ================== JAUGE, COMBOS, CHARGES ================== */
   function gainEnergy(v) {
-    if (!B || B.over) return;
+    if (!B || B.over || G.NO_ULT) return;
     const before = B.energy;
     B.energy = Math.min(100, B.energy + v);
     if (before < 100 && B.energy >= 100) { G.sfx('level'); log('<x-i class=ic-fire></x-i> <b>JAUGE DE RAIDEUR PLEINE !</b> Un ULTIME est disponible !'); }
     const ub = G.$('.ult-btn i'); if (ub) ub.style.width = B.energy + '%';
   }
   function comboFor(el, t, crit) {
+    if (G.NO_COMBOS) return null;
     if (el === 'CHAUD' && t.st.gele) return Object.assign({ mul: 1.5 }, G.COMBOS[0]);
     if (el === 'FROID' && t.st.brule) return Object.assign({ mul: 1.3 }, G.COMBOS[1]);
     if (el === 'GLUANT' && t.st.irrite) return Object.assign({ mul: 1 }, G.COMBOS[3]);
@@ -5871,7 +6071,7 @@ window.G = window.G || {};
         <div class="logo" id="logo"><span class="l1">CHIBRE</span><span class="l2">QUEST</span><span class="l3">Les Donjons du Zob Éternel</span></div>
         <div class="ts-heroes">${show.map((s, i) => `<div class="tsh" style="--i:${i}">${G.speciesSVG(s, i === 0 ? 1 : 0)}</div>`).join('')}</div>
         <button class="btn big primary pulse" id="tsPlay">► JOUER</button>
-        <div class="ts-foot">Un RPG 100% absurde · v6.0</div>
+        <div class="ts-foot">Un RPG 100% absurde · v7.0</div>
       </div></div>`);
     G.setScreen(scr, 'fade');
     let taps = 0;
@@ -5895,7 +6095,7 @@ window.G = window.G || {};
     G.S.team = ['zboub', 'popaul', 'kiki', pick];
     G.S.starter = true; G.save(true);
     await G.revealCreature(pick, r, 'Bienvenue dans l\'équipe !');
-    await G.dialog('kiki', 'Kiki', "Le Seigneur Débandade nous attend au bout de 5 donjons. On commence par Les Caleçons Humides. Lance une EXPÉDITION depuis le QG ! Et récupère ta récompense quotidienne, il y a des gemmes pour le Distributeur ! <x-i class=ic-gem></x-i>");
+    await G.dialog('kiki', 'Kiki', "Descends dans le Gouffre étage par étage avec le bouton COMBATTRE. Les étages ne donnent pas d'XP : fais monter tes Zobs en leur donnant du Jus de Zob depuis leur fiche. Le Jus se gagne à l'ENTRAÎNEMENT, sur les boss et dans le coffre. Et avec tes gemmes, va branler la Bite à branler pour invoquer de nouveaux Zobs ! <x-i class=ic-gem></x-i>");
     G.hub();
   };
 
@@ -6016,7 +6216,6 @@ window.G = window.G || {};
         <div class="card-p"><h3><x-i class=ic-burst></x-i> Les Combos</h3>${G.COMBOS.map(c => `<p>${c.ico} <b>${c.n}</b> : ${c.d}</p>`).join('')}</div>
         <div class="card-p"><h3><x-i class=ic-fire></x-i> Jauge de Raideur & Ultimes</h3><p>Chaque action, coup reçu, critique, combo et ennemi vaincu remplit la jauge. Pleine, elle permet de lancer l'ULTIME d'un de tes compagnons.</p>${Object.entries(G.ULTS).map(([k, u]) => `<p>${G.CLASSES[k].ico} <b>${u.n}</b> : ${u.d}</p>`).join('')}</div>
         <div class="card-p"><h3><x-i class=ic-crown></x-i> Les Boss</h3><p>Chaque boss a 3 phases (à 66% et 33% de PV) et prépare une attaque dévastatrice annoncée un tour à l'avance. Interromps-la avec une <b>Mollesse</b> ou en lui infligeant <b>20% de ses PV</b> !</p></div>
-        <div class="card-p"><h3><x-i class=ic-cloud></x-i> La Météo des Étages</h3>${Object.values(G.WEATHER).map(w => `<p>${w.ico} <b>${w.n}</b> : ${w.d}</p>`).join('')}</div>
         <div class="card-p"><h3>Les Statuts</h3>${Object.values(G.STATUS).map(s => `<p>${s.ico} <b>${s.n}</b> : ${s.d}</p>`).join('')}</div>
         <div class="card-p"><h3>Les Donjons</h3>${G.BIOMES.map((b, i) => `<p><b>${i + 1}. ${b.n}</b> — ${b.sub}<br><small class="muted">Gardien : ${G.BOSSES[b.boss].n}</small></p>`).join('')}</div>
       </div></div>`);
@@ -6065,7 +6264,7 @@ window.G = window.G || {};
         const seen = Object.keys(G.S.dex.seen).some(k => k.startsWith(sid + '_'));
         d.innerHTML = `<button class="btn-icon dt-close">✕</button><div class="dt-spr">${G.speciesSVG(sid, 0, { silhouette: !seen })}</div>
           <h2 style="color:${R.col}">${seen ? G.esc(sp.n) : '???'}</h2><div class="dt-tags"><span class="rtag" style="background:${R.col}">${R.n}</span></div>
-          <p class="center muted">${sp.secret ? '<x-i class=ic-lock></x-i> ' + sp.secret : seen ? 'Rencontré dans les donjons. Recrute-le après un combat ou trouve-le au Distributeur !' : 'Jamais rencontré. Explore les donjons !'}</p>
+          <p class="center muted">${sp.secret ? '<x-i class=ic-lock></x-i> ' + sp.secret : seen ? 'Rencontré dans les donjons. Invoque-le avec la Bite à branler !' : 'Jamais rencontré. Explore les donjons !'}</p>
           ${seen ? `<p class="center">${G.CLASSES[sp.c].ico} ${G.CLASSES[sp.c].n} · ${G.TYPES[sp.t].ico} ${G.TYPES[sp.t].n}</p><p class="dt-desc">${G.esc(sp.d)}</p>` : ''}`;
         G.$('.dt-close', d).onclick = close; return;
       }
@@ -6094,11 +6293,10 @@ window.G = window.G || {};
           <div><span><x-i class=ic-heart></x-i> PV</span><b>${s.hp}</b></div><div><span><x-i class=ic-sword></x-i> ATK</span><b>${s.atk}</b></div><div><span><x-i class=ic-shield></x-i> DÉF</span><b>${s.def}</b></div>
           <div><span><x-i class=ic-cloud></x-i> VIT</span><b>${s.spd}</b></div><div><span><x-i class=ic-target></x-i> CRIT</span><b>${Math.round(s.crit * 100)}%</b></div><div><span><x-i class=ic-atkup></x-i> Puissance</span><b>${G.power(s)}</b></div>
         </div>
-        <div class="dt-sec"><div class="dt-h">Personnalité</div><p><b>${G.esc(sp.pers)}</b> · Nature <b>${nat.n}</b> <small class="muted">(${nat.d})</small></p></div>
+        <div class="dt-sec"><div class="dt-h">Personnalité</div><p><b>${G.esc(sp.pers)}</b></p></div>
         <div class="dt-sec"><div class="dt-h">Passif</div><p><b>${P.n}</b> — ${P.d}</p></div>
         <div class="dt-sec"><div class="dt-h">Compétences</div>${sp.sk.map((k, i) => { const S = G.SKILLS[k]; return `<div class="dt-sk"><b>${i === 0 ? '<x-i class=ic-crystal></x-i>' : '<x-i class=ic-crystal></x-i>'} ${S.n}</b>${S.cd ? `<span class="muted"> · recharge ${S.cd}</span>` : '<span class="muted"> · base</span>'}<br><small>${S.d}</small></div>`; }).join('')}</div>
         <div class="dt-sec"><div class="dt-h">Talents ${e.perks.filter(Boolean).length ? `<button class="btn-mini" id="dtReroll"><x-i class=ic-recycle></x-i> Réinitialiser (<x-i class=ic-poil></x-i> 30)</button>` : ''}</div><div class="dt-perks">${G.PERK_LEVELS.map((lv, i) => { const pk = e.perks[i]; return pk ? `<div class="pk on"><small>Niv.${lv}</small><b>${G.PERKS[pk].n}</b><span>${G.PERKS[pk].d}</span></div>` : `<div class="pk ${e.lvl >= lv ? 'ready' : ''}" ${e.lvl >= lv ? 'data-perk="1"' : ''}><small>Niv.${lv}</small><b>${e.lvl >= lv ? '<x-i class=ic-star></x-i> Choisir !' : '<x-i class=ic-lock></x-i>'}</b></div>`; }).join('')}</div></div>
-        <div class="dt-sec"><div class="dt-h">Ultime</div><p><b><x-i class=ic-fire></x-i> ${G.esc(G.ULT_NAMES[sid] || G.ULTS[sp.c].n)}</b><br><small>${G.ULTS[sp.c].d}</small></p></div>
         <div class="dt-sec"><div class="dt-h">Style <button class="btn-mini" id="dtCos"><x-i class=ic-hat></x-i> Garde-robe</button></div><p class="muted small">${e.cos && (e.cos.hat || e.cos.dye !== undefined) ? 'Look personnalisé <x-i class=ic-sparkle></x-i>' : 'Look d\'origine'}</p></div>
         <div class="dt-sec"><div class="dt-h">Équipement</div>${I ? `<div class="dt-item">${G.itemRow(it.id, it.lv)}<button class="btn-mini" id="dtUneq">Retirer</button></div>` : '<p class="muted">Aucun objet équipé.</p>'}<button class="btn" id="dtEq"><x-i class=ic-bag></x-i> ${I ? 'Changer' : 'Équiper'} un objet</button></div>
         <div class="dt-sec"><div class="dt-h">Évolution</div>${evoBlock}</div>
@@ -6427,7 +6625,6 @@ window.G = window.G || {};
           <label class="toggle"><input type="checkbox" id="sVibe" ${st.vibe ? 'checked' : ''}><span><x-i class=ic-screen></x-i> Vibrations</span></label>
           <label class="toggle"><input type="checkbox" id="sAuto" ${st.auto ? 'checked' : ''}><span><x-i class=ic-gear></x-i> Combat automatique par défaut</span></label>
           <div class="asc-row">Vitesse : ${[1, 2, 3].map(v => `<button class="chip ${G.speedMul === v ? 'on' : ''}" data-sp="${v}">x${v}</button>`).join('')}</div></div>
-        <div class="card-p"><h3><x-i class=ic-key></x-i> Code secret</h3><div class="code-row"><input id="sCode" placeholder="Entre un code..." autocomplete="off"><button class="btn" id="sCodeOk">OK</button></div><p class="muted">Indice : un groupe de rock barbu des Caleçons... <x-i class=ic-music></x-i></p></div>
         <div class="card-p"><h3>Sauvegarde</h3><p class="muted">La progression est sauvegardée automatiquement sur cet appareil.</p>
           <button class="btn" id="sExport"><x-i class=ic-arrowup></x-i> Exporter</button> <button class="btn" id="sImport"><x-i class=ic-arrowdown></x-i> Importer</button> <button class="btn danger" id="sReset"><x-i class=ic-trash></x-i> Tout effacer</button></div>
         <div class="card-p"><h3>À propos</h3><p>CHIBRE QUEST — un roguelite absurde où tout le monde est une bite. Aucun zob n'a été maltraité pendant le développement.</p></div>
@@ -6438,7 +6635,7 @@ window.G = window.G || {};
     G.$('#sVibe').onchange = (e) => { st.vibe = e.target.checked ? 1 : 0; G.save(); };
     G.$('#sAuto').onchange = (e) => { st.auto = e.target.checked ? 1 : 0; G.save(); };
     G.$$('[data-sp]', scr).forEach(b => b.onclick = () => { G.speedMul = +b.dataset.sp; st.speed = G.speedMul; G.save(); G.settingsScreen(); });
-    G.$('#sCodeOk').onclick = async () => {
+    if (G.$('#sCodeOk')) G.$('#sCodeOk').onclick = async () => {
       const c = G.$('#sCode').value.trim().toUpperCase().replace(/\s+/g, '');
       const C = CODES[c];
       if (!C) { G.toast('Code invalide. Essaie encore, petit zob.'); G.sfx('miss'); return; }
@@ -6488,9 +6685,9 @@ window.G = window.G || {};
     jus:    { n: 'Jus de Zob', ico: '<x-i class=ic-flask></x-i>', d: 'Potion d\'XP. Sert à monter le niveau des créatures.' },
     ore:    { n: 'Minerai de Burne', ico: '<x-i class=ic-ore></x-i>', d: 'Sert à monter le niveau des objets, à l\'entraînement et à l\'ascension.' },
     cristal:{ n: 'Cristal d\'Évolution', ico: '<x-i class=ic-crystal></x-i>', d: 'Indispensable pour faire évoluer une créature.' },
-    eclat:  { n: 'Éclat d\'Ascension', ico: '<x-i class=ic-star></x-i>', d: 'Permet de dépasser les limites d\'une créature.' },
+    eclat:  { n: 'Vœu', ico: '<x-i class=ic-wish></x-i>', d: 'Sert à l\'ascension des Zobs (1 vœu pour ★1, 2 pour ★2... jusqu\'à ★5).' },
     gland:  { n: 'Gland Mystique', ico: '<x-i class=ic-acorn></x-i>', d: 'Ultra rare. Débloque les évolutions secrètes.' },
-    frag:   { n: 'Fragment d\'Œuf', ico: '<x-i class=ic-egg></x-i>', d: '5 fragments = 1 Œuf Mystère.' },
+    frag:   { n: 'Fragment de Bite', ico: '<x-i class=ic-egg></x-i>', d: '5 fragments = 1 Bite à branler.' },
     keys:   { n: 'Clé de Donjon', ico: '<x-i class=ic-key></x-i>', d: 'Permet d\'entrer dans les donjons d\'entraînement.' },
   };
   G.res = (k) => (G.S.res && G.S.res[k]) || 0;
@@ -6504,7 +6701,7 @@ window.G = window.G || {};
       else G.S.res[k] = (G.S.res[k] || 0) + v;
       if (k === 'jus' || k === 'ore') G.stat(k + 'Got', Math.max(0, v));
     }
-    while ((G.S.res.frag || 0) >= 5) { G.S.res.frag -= 5; G.S.eggs.mystere = (G.S.eggs.mystere || 0) + 1; G.toast('<x-i class=ic-egg></x-i> 5 fragments → 1 Œuf Mystère !'); }
+    while ((G.S.res.frag || 0) >= 5) { G.S.res.frag -= 5; G.S.eggs.mystere = (G.S.eggs.mystere || 0) + 1; G.toast('<x-i class=ic-egg></x-i> 5 fragments → 1 Bite à branler !'); }
     G.save();
   };
   G.canPay = (cost) => Object.entries(cost).every(([k, v]) => (k === 'gems' ? G.S.gems : k === 'poils' ? G.S.poils : G.res(k)) >= v);
@@ -6757,7 +6954,7 @@ window.G = window.G || {};
   G.chestLv = () => Math.min(60, 1 + Math.floor(2 * Math.sqrt((G.S.stats.floorsCleared || 0) + 0.5 * (G.S.stats.bosses || 0) + (G.S.stats.dbossWins || 0))));
   G.chestRates = function () {
     const lv = G.chestLv(), k = 1 + 0.05 * (lv - 1);
-    return { ore: 700 * k, jus: 5000 * k, cristal: 1 + 0.03 * (lv - 1), eclat: 0.6 + 0.02 * (lv - 1), frag: 2, gems: 24, gland: 0.08 };
+    return { ore: 700 * k, jus: 5000 * k, cristal: 1 + 0.03 * (lv - 1), eclat: 0.15 + 0.005 * (lv - 1), frag: 2, gems: 24 };
   };
   G.chestElapsed = () => Math.min(G.CHEST_MAX, Math.max(0, Date.now() - G.S.chest.start));
   G.chestLoot = function (ms) {
@@ -6884,7 +7081,7 @@ window.G = window.G || {};
     return ev;
   };
   G.evLoot = () => G.EVENT_LOOT[new Date().getMonth() % G.EVENT_LOOT.length];
-  G.evChestContent = (stage) => ({ eclat: stage * 3, cristal: Math.floor(stage * 1.5), ore: stage * 400, gems: stage * 15, egg_astral: stage >= 6 ? 1 : 0 });
+  G.evChestContent = (stage) => ({ eclat: Math.ceil(stage / 2), cristal: Math.floor(stage * 1.5), ore: stage * 400, gems: stage * 15, egg_astral: stage >= 6 ? 1 : 0 });
 
   /* ================== BATTLE PASS ================== */
   G.BP_LEVELS = 50; G.BP_PTS = 250; G.BP_ELITE_COST = 1200;
@@ -6894,7 +7091,7 @@ window.G = window.G || {};
   G.bpLevel = () => Math.min(G.BP_LEVELS, Math.floor(G.bpState().pts / G.BP_PTS) + 1);
   G.addBP = function (v) { if (!G.S.bp) return; const b = G.bpState(); const before = G.bpLevel(); b.pts += v; if (G.bpLevel() > before) G.toast(`<x-i class=ic-ticket></x-i> Battle Pass niveau ${G.bpLevel()} !`); };
   G.bpReward = function (lv, elite) {
-    const cyc = [{ jus: 3000 }, { cristal: 1 }, { ore: 400 }, { eclat: 2 }, { gems: 20 }, { frag: 2 }, { jus: 5000 }, { keys: 2 }, { ore: 700 }, { cristal: 2 }];
+    const cyc = [{ jus: 3000 }, { cristal: 1 }, { ore: 400 }, { eclat: 1 }, { gems: 20 }, { frag: 2 }, { jus: 5000 }, { keys: 2 }, { ore: 700 }, { cristal: 2 }];
     let r = Object.assign({}, cyc[(lv - 1) % cyc.length]);
     if (lv === 25 || lv === 50) r = { gland: elite ? 2 : 1 };
     else if (lv % 10 === 0) r = { egg_astral: 1 };
@@ -6906,9 +7103,9 @@ window.G = window.G || {};
 
   /* ================== ŒUFS ================== */
   G.EGGS = {
-    mystere:  { n: 'Œuf Mystère', ico: '<x-i class=ic-egg></x-i>', col: ['#9fb6d9', '#3c5a8a'], cost: 200, rates: { C: 60, R: 31.5, E: 8, L: 0.5 }, pity: 120, pityR: 'L' },
-    astral:   { n: 'Œuf Astral', ico: '<x-i class=ic-orb></x-i>', col: ['#c56cff', '#3a1470'], cost: 650, rates: { E: 91, L: 9 }, pity: 30, pityR: 'L' },
-    cosmique: { n: 'Œuf Cosmique', ico: '<x-i class=ic-planet></x-i>', col: ['#5cc8ff', '#1640a8'], cost: 1500, rates: { L: 88, M: 12 }, pity: 15, pityR: 'M' },
+    mystere:  { n: 'Bite à branler', ico: '<x-i class=ic-egg></x-i>', col: ['#9fb6d9', '#3c5a8a'], cost: 200, rates: { C: 60, R: 31.5, E: 8, L: 0.5 }, pity: 120, pityR: 'L' },
+    astral:   { n: 'Bite Astrale', ico: '<x-i class=ic-orb></x-i>', col: ['#c56cff', '#3a1470'], cost: 650, rates: { E: 91, L: 9 }, pity: 30, pityR: 'L' },
+    cosmique: { n: 'Bite Cosmique', ico: '<x-i class=ic-planet></x-i>', col: ['#5cc8ff', '#1640a8'], cost: 1500, rates: { L: 88, M: 12 }, pity: 15, pityR: 'M' },
   };
   G.hatch = function (type, useStock) {
     const E = G.EGGS[type];
@@ -6930,7 +7127,7 @@ window.G = window.G || {};
     const d = i + 1;
     if (d === 30) return { egg_astral: 1 };
     if (d % 10 === 0) return { egg_mystere: 1 };
-    return [{ gems: 50 }, { cristal: 2 }, { ore: 600 }, { jus: 5000 }, { gems: 60 }, { eclat: 3 }, { jus: 6000 }, { frag: 2 }, { ore: 800 }][i % 9];
+    return [{ gems: 50 }, { cristal: 2 }, { ore: 600 }, { jus: 5000 }, { gems: 60 }, { eclat: 1 }, { jus: 6000 }, { frag: 2 }, { ore: 800 }][i % 9];
   });
   G.claimDaily = function () {
     if (!G.dailyAvailable()) return null;
@@ -6953,14 +7150,14 @@ window.G = window.G || {};
     { n: 'Atteindre l\'étage 2', st: 'maxFloor', v: 2, r: { egg_mystere: 1 }, go: 'battle' },
     { n: 'Faire évoluer une créature au stade III', st: 'maxEvo', v: 3, r: { cristal: 3 }, go: 'pets' },
     { n: 'Récupérer le coffre', st: 'chests', v: 1, r: { gems: 50 }, go: 'home' },
-    { n: 'Affronter le boss du jour', st: 'dbossTries', v: 1, r: { eclat: 5 }, go: 'dboss' },
+    { n: 'Affronter le boss du jour', st: 'dbossTries', v: 1, r: { eclat: 1 }, go: 'dboss' },
     { n: 'Entraîner une créature 5 fois', st: 'trains', v: 5, r: { ore: 800 }, go: 'train' },
-    { n: 'Faire éclore 3 œufs', st: 'hatches', v: 3, r: { frag: 5 }, go: 'hatch' },
+    { n: 'Faire 3 invocations', st: 'hatches', v: 3, r: { frag: 5 }, go: 'hatch' },
     { n: 'Atteindre l\'étage 3', st: 'maxFloor', v: 3, r: { egg_mystere: 1 }, go: 'battle' },
-    { n: 'Ascensionner une créature', st: 'ascends', v: 1, r: { eclat: 10 }, go: 'pets' },
+    { n: 'Ascensionner une créature', st: 'ascends', v: 1, r: { eclat: 2 }, go: 'pets' },
     { n: 'Utiliser 10 clés de donjon', st: 'keysUsed', v: 10, r: { keys: 5 }, go: 'train' },
     { n: 'Vaincre le Seigneur Débandade', st: 'finalWins', v: 1, r: { egg_astral: 1 }, go: 'battle' },
-    { n: 'Atteindre le stade V', st: 'maxEvo', v: 5, r: { gland: 1 }, go: 'pets' },
+    { n: 'Atteindre le stade V', st: 'maxEvo', v: 5, r: { eclat: 2 }, go: 'pets' },
     { n: 'Battre 5 boss du jour à 100%', st: 'dbossWins', v: 5, r: { egg_astral: 1 }, go: 'dboss' },
     { n: 'Atteindre la Raideur 3', st: 'maxAsc', v: 3, r: { egg_cosmique: 1 }, go: 'battle' },
   ];
@@ -6972,23 +7169,23 @@ window.G = window.G || {};
   G.TRACKS = {
     pets: { n: 'Créatures', parts: [
       [T('Monter 1 créature au niveau 10', () => countColl(e => e.lvl >= 10), 1, { jus: 3000 }), T('Monter 3 créatures au niveau 10', () => countColl(e => e.lvl >= 10), 3, { jus: 5000 }), T('Posséder 10 espèces', () => Object.keys(G.S.coll).length, 10, { cristal: 2 }), T('Monter 1 Gardien au niveau 20', () => countColl((e, s) => e.lvl >= 20 && G.SPECIES[s].c === 'TANK'), 1, { ore: 1000 })],
-      [T('Monter 1 créature au niveau 30', () => countColl(e => e.lvl >= 30), 1, { eclat: 5 }), T('Monter 4 créatures au niveau 25', () => countColl(e => e.lvl >= 25), 4, { jus: 15000 }), T('Posséder 20 espèces', () => Object.keys(G.S.coll).length, 20, { cristal: 4 }), T('Monter 1 Soigneur au niveau 30', () => countColl((e, s) => e.lvl >= 30 && G.SPECIES[s].c === 'SOIGNEUR'), 1, { ore: 3000 })],
-      [T('Monter 1 créature au niveau 50', () => countColl(e => e.lvl >= 50), 1, { eclat: 15 }), T('Monter 4 créatures au niveau 40', () => countColl(e => e.lvl >= 40), 4, { jus: 50000 }), T('Posséder 30 espèces', () => Object.keys(G.S.coll).length, 30, { gland: 1 }), T('Monter 1 créature au niveau 80', () => countColl(e => e.lvl >= 80), 1, { gland: 2 })],
+      [T('Monter 1 créature au niveau 30', () => countColl(e => e.lvl >= 30), 1, { eclat: 1 }), T('Monter 4 créatures au niveau 25', () => countColl(e => e.lvl >= 25), 4, { jus: 15000 }), T('Posséder 20 espèces', () => Object.keys(G.S.coll).length, 20, { cristal: 4 }), T('Monter 1 Soigneur au niveau 30', () => countColl((e, s) => e.lvl >= 30 && G.SPECIES[s].c === 'SOIGNEUR'), 1, { ore: 3000 })],
+      [T('Monter 1 créature au niveau 50', () => countColl(e => e.lvl >= 50), 1, { eclat: 2 }), T('Monter 4 créatures au niveau 40', () => countColl(e => e.lvl >= 40), 4, { jus: 50000 }), T('Posséder 30 espèces', () => Object.keys(G.S.coll).length, 30, { eclat: 1 }), T('Monter 1 créature au niveau 80', () => countColl(e => e.lvl >= 80), 1, { eclat: 2 })],
     ] },
     items: { n: 'Objets', parts: [
       [T('Équiper 4 objets', () => G.S.inv.filter(i => G.itemOwner(i.iid)).length, 4, { ore: 500 }), T('Monter un objet niveau 5', () => G.S.inv.filter(i => (i.lv || 0) >= 5).length, 1, { ore: 800 }), T('Posséder un objet épique', () => G.S.inv.filter(i => G.RARITY[G.ITEMS[i.id].r].ord >= 2).length, 1, { gems: 40 })],
-      [T('Monter 3 objets niveau 10', () => G.S.inv.filter(i => (i.lv || 0) >= 10).length, 3, { ore: 3000 }), T('Ascensionner un objet', () => G.S.inv.filter(i => (i.asc || 0) >= 1).length, 1, { eclat: 6 }), T('Posséder un objet exclusif de boss', () => G.S.inv.filter(i => G.ITEMS[i.id].ex).length, 1, { gems: 100 })],
+      [T('Monter 3 objets niveau 10', () => G.S.inv.filter(i => (i.lv || 0) >= 10).length, 3, { ore: 3000 }), T('Ascensionner un objet', () => G.S.inv.filter(i => (i.asc || 0) >= 1).length, 1, { eclat: 1 }), T('Posséder un objet exclusif de boss', () => G.S.inv.filter(i => G.ITEMS[i.id].ex).length, 1, { gems: 100 })],
       [T('Équiper 16 objets', () => G.S.inv.filter(i => G.itemOwner(i.iid)).length, 16, { ore: 8000 }), T('Monter un objet niveau 20', () => G.S.inv.filter(i => (i.lv || 0) >= 20).length, 1, { gland: 1 }), T('Posséder 4 objets exclusifs', () => new Set(G.S.inv.filter(i => G.ITEMS[i.id].ex).map(i => i.id)).size, 4, { egg_astral: 1 })],
     ] },
-    hatch: { n: 'Éclosion', parts: [
-      [T('Faire éclore 1 œuf', () => G.S.stats.hatches || 0, 1, { frag: 2 }), T('Faire éclore 5 œufs', () => G.S.stats.hatches || 0, 5, { gems: 60 }), T('Obtenir une créature épique', () => countColl((e, s) => G.RARITY[G.SPECIES[s].r].ord >= 2), 1, { frag: 3 })],
-      [T('Faire éclore 20 œufs', () => G.S.stats.hatches || 0, 20, { gems: 150 }), T('Obtenir 3 légendaires', () => countColl((e, s) => G.RARITY[G.SPECIES[s].r].ord >= 3), 3, { egg_astral: 1 }), T('Obtenir une créature dorée', () => Object.keys(G.S.dex.shiny).length, 1, { gems: 200 })],
-      [T('Faire éclore 60 œufs', () => G.S.stats.hatches || 0, 60, { egg_astral: 1 }), T('Obtenir une mythique', () => countColl((e, s) => G.SPECIES[s].r === 'M'), 1, { egg_cosmique: 1 })],
+    hatch: { n: 'Invocation', parts: [
+      [T('Faire 1 invocation', () => G.S.stats.hatches || 0, 1, { frag: 2 }), T('Faire 5 invocations', () => G.S.stats.hatches || 0, 5, { gems: 60 }), T('Obtenir une créature épique', () => countColl((e, s) => G.RARITY[G.SPECIES[s].r].ord >= 2), 1, { frag: 3 })],
+      [T('Faire 20 invocations', () => G.S.stats.hatches || 0, 20, { gems: 150 }), T('Obtenir 3 légendaires', () => countColl((e, s) => G.RARITY[G.SPECIES[s].r].ord >= 3), 3, { egg_astral: 1 }), T('Obtenir une créature dorée', () => Object.keys(G.S.dex.shiny).length, 1, { gems: 200 })],
+      [T('Faire 60 invocations', () => G.S.stats.hatches || 0, 60, { egg_astral: 1 }), T('Obtenir une mythique', () => countColl((e, s) => G.SPECIES[s].r === 'M'), 1, { egg_cosmique: 1 })],
     ] },
     growth: { n: 'Croissance', parts: [
       [T('Évoluer au stade III', () => G.S.stats.maxEvo || 1, 3, { cristal: 2 }), T('Entraîner 10 fois', () => G.S.stats.trains || 0, 10, { ore: 1000 }), T('Atteindre une maîtrise Bronze', () => countColl(e => Object.values(e.train || {}).some(v => v >= 5)), 1, { ore: 1500 })],
-      [T('Évoluer au stade IV', () => G.S.stats.maxEvo || 1, 4, { cristal: 5 }), T('Ascension ★1', () => G.S.stats.maxAscCre || 0, 1, { eclat: 8 }), T('Entraîner 50 fois', () => G.S.stats.trains || 0, 50, { ore: 5000 })],
-      [T('Évoluer au stade V', () => G.S.stats.maxEvo || 1, 5, { gland: 2 }), T('Ascension ★3', () => G.S.stats.maxAscCre || 0, 3, { eclat: 30 }), T('Débloquer une évolution secrète', () => G.S.stats.secretEvos || 0, 1, { egg_cosmique: 1 })],
+      [T('Évoluer au stade IV', () => G.S.stats.maxEvo || 1, 4, { cristal: 5 }), T('Ascension ★1', () => G.S.stats.maxAscCre || 0, 1, { eclat: 1 }), T('Utiliser 50 clés de donjon', () => G.S.stats.keysUsed || 0, 50, { ore: 5000 })],
+      [T('Évoluer au stade V', () => G.S.stats.maxEvo || 1, 5, { eclat: 2 }), T('Ascension ★3', () => G.S.stats.maxAscCre || 0, 3, { eclat: 3 }), T('Ascension ★5', () => G.S.stats.maxAscCre || 0, 5, { egg_cosmique: 1 })],
     ] },
   };
   G.TRACK_PART_REWARD = { egg_mystere: 1, gems: 50 };
@@ -6998,10 +7195,10 @@ window.G = window.G || {};
 
   /* ================== BOUTIQUE ================== */
   G.SHOP = [
-    { id: 'deal', n: 'OFFRE DU JOUR', sub: '1 Œuf Astral + 300 Jus', cost: { gems: 300 }, was: 900, give: { egg_astral: 1, jus: 300 }, lim: 1, eggs: ['astral'], hot: 1 },
-    { id: 'small', n: 'PETIT PACK', sub: '1 Œuf Mystère + 5 Cristaux', cost: { gems: 250 }, was: 400, give: { egg_mystere: 1, cristal: 5 }, lim: 2, eggs: ['mystere'] },
-    { id: 'medium', n: 'PACK MOYEN', sub: '3 Œufs Mystère + 10 Éclats', cost: { gems: 700 }, was: 1100, give: { egg_mystere: 3, eclat: 10 }, lim: 1, eggs: ['mystere', 'mystere'] },
-    { id: 'big', n: 'PACK DU SEIGNEUR', sub: '1 Œuf Cosmique + 2 Glands', cost: { gems: 2000 }, was: 3500, give: { egg_cosmique: 1, gland: 2 }, lim: 1, eggs: ['cosmique'] },
+    { id: 'deal', n: 'OFFRE DU JOUR', sub: '1 Bite Astrale + 300 Jus', cost: { gems: 300 }, was: 900, give: { egg_astral: 1, jus: 300 }, lim: 1, eggs: ['astral'], hot: 1 },
+    { id: 'small', n: 'PETIT PACK', sub: '1 Bite à branler + 5 Pierres d\'évolution', cost: { gems: 250 }, was: 400, give: { egg_mystere: 1, cristal: 5 }, lim: 2, eggs: ['mystere'] },
+    { id: 'medium', n: 'PACK MOYEN', sub: '3 Bites à branler + 2 Vœux', cost: { gems: 700 }, was: 1100, give: { egg_mystere: 3, eclat: 2 }, lim: 1, eggs: ['mystere', 'mystere'] },
+    { id: 'big', n: 'PACK DU SEIGNEUR', sub: '1 Bite Cosmique + 2 Vœux', cost: { gems: 2000 }, was: 3500, give: { egg_cosmique: 1, eclat: 2 }, lim: 1, eggs: ['cosmique'] },
     { id: 'keys', n: 'TROUSSEAU', sub: '5 Clés de Donjon', cost: { gems: 100 }, give: { keys: 5 }, lim: 3 },
     { id: 'ore', n: 'SAC DE MINERAI', sub: '3 000 Minerai de Burne', cost: { poils: 60 }, give: { ore: 3000 }, lim: 5 },
     { id: 'jus', n: 'TONNEAU DE JUS', sub: '20 000 Jus de Zob', cost: { poils: 60 }, give: { jus: 20000 }, lim: 5 },
@@ -7095,7 +7292,7 @@ window.G = window.G || {};
 
   /* ---------- barre de navigation ---------- */
   const NAV = [
-    { id: 'hatch', n: 'ÉCLORE', ico: '<x-i class=ic-egg></x-i>', go: () => G.hatchScreen() },
+    { id: 'hatch', n: 'BITES', ico: '<x-i class=ic-egg></x-i>', go: () => G.hatchScreen() },
     { id: 'pets', n: 'ZOBS', ico: null, go: () => G.petsScreen() },
     { id: 'home', n: 'ACCUEIL', ico: '<x-i class=ic-sword></x-i>', go: () => G.home() },
     { id: 'shop', n: 'BOUTIQUE', ico: '<x-i class=ic-home></x-i>', go: () => G.shopScreen() },
@@ -7463,7 +7660,7 @@ window.G = window.G || {};
         <div class="p3-sec"><x-i class=ic-ticket></x-i> COMPÉTENCES</div>
         <div class="p3-card">${skills.map((s, i) => `<div class="p3k ${!s.ult && !G.skillUnlocked(e, i) ? 'locked' : ''}"><div class="p3k-ico" style="--c:${G.TYPES[s.el || sp.t].col}">${s.ult ? '<x-i class=ic-fire></x-i>' : s.heal ? '<x-i class=ic-regen></x-i>' : s.sh ? '<x-i class=ic-shield></x-i>' : s.st && !s.p ? '<x-i class=ic-sparkle></x-i>' : i === 0 ? '<x-i class=ic-atkup></x-i>' : '<x-i class=ic-burst></x-i>'}</div><div class="p3k-t"><b>${esc(s.n)}</b><span>${esc(s.d)}${s.pt ? '' : ''}</span>${!s.ult && !G.skillUnlocked(e, i) ? `<small class="p3k-lock"><x-i class=ic-lock></x-i> ${G.SKILL_UNLOCK[i].n}</small>` : ''}</div>${s.ult ? '<em class="kb ult">ULT</em>' : s.heal ? `<em class="kb heal"><x-i class=ic-regen></x-i> ${Math.round(s.heal * st.atk * 1.3 * st.heal * s.pw)}</em>` : s.cd ? `<em class="kb"><x-i class=ic-hourglass></x-i> ${s.cd}</em>` : `<em class="kb dmg"><x-i class=ic-bolt></x-i> ${Math.round((s.p || 0) * s.pw * 100)}%</em>`}</div>`).join('')}</div>
         <div class="p3-sec"><x-i class=ic-scroll></x-i> HISTOIRE</div>
-        <div class="p3-card"><p><b>${esc(sp.pers)}</b> · Nature ${G.NATURES[e.nature].n} (${G.NATURES[e.nature].d})</p><p class="dt-desc">${esc(sp.d)}</p><p class="dt-quote">« ${esc(sp.q[0])} »</p>
+        <div class="p3-card"><p><b>${esc(sp.pers)}</b></p><p class="dt-desc">${esc(sp.d)}</p><p class="dt-quote">« ${esc(sp.q[0])} »</p>
           <button class="v3btn blue" id="pOld">Talents, équipement & détails complets</button></div>
         <div style="height:120px"></div>
       </div><div class="c3-waves"></div>${G.closeBtn()}`, null);
@@ -7568,13 +7765,13 @@ window.G = window.G || {};
           <div class="sh-icons">${(o.eggs || []).slice(0, 2).map(egg).join('')}<span class="sh-gem">${G.resIco(Object.keys(o.give)[o.eggs ? 1 : 0] || Object.keys(o.give)[0])}</span></div>
           <div class="sh-in"><div class="sh-ribbon">${left > 0 ? left + ' disponible' + (left > 1 ? 's' : '') : 'ÉPUISÉ'}</div><h3><x-i class=ic-sparkle></x-i> ${o.n} <x-i class=ic-sparkle></x-i></h3><p>${esc(o.sub)}</p></div>
           <button class="sh-price" data-o="${o.id}" ${left <= 0 ? 'disabled' : ''}>${o.was ? `<s>${G.resIco(curK)} ${o.was}</s>` : ''}<b>${G.resIco(curK)} ${G.fmt(o.cost[curK])}</b></button></div>`; }).join('')}
-        <div class="sh-more"><button class="v3btn blue" id="shGacha"><x-i class=ic-egg></x-i> Éclosion d'œufs</button><button class="v3btn dark" id="shWard"><x-i class=ic-hat></x-i> Garde-robe</button></div>
+        <div class="sh-more"><button class="v3btn blue" id="shGacha"><x-i class=ic-egg></x-i> Bite à branler</button></div>
         <div style="height:30px"></div>
       </div>`, 'shop');
     corners(el);
     G.tick(() => { const t = G.$('#shT'); if (t) t.textContent = G.hms(G.nextMidnight() - Date.now()); });
     G.$('#shGacha', el).onclick = () => G.hatchScreen();
-    G.$('#shWard', el).onclick = () => G.wardrobeScreen();
+    const sw = G.$('#shWard', el); if (sw) sw.onclick = () => G.wardrobeScreen();
     G.$$('[data-o]', el).forEach(b => b.onclick = async () => {
       const o = G.SHOP.find(x => x.id === b.dataset.o);
       if ((bought[o.id] || 0) >= o.lim) return;
@@ -7866,7 +8063,7 @@ window.G = window.G || {};
       G.teamPick({ mode: 'event', back: G.eventBossScreen, foes: [G.foeInfo(mk())], onBattle: async (sids) => {
         const res = await sideBattle(sids, [mk()], { kind: 'boss', biome: 3, title: 'Boss mensuel' });
         if (res.win) {
-          const rw = { gems: 20 + 5 * ev.stage, ore: 200 * ev.stage, eclat: 2 + Math.floor(ev.stage / 3) };
+          const rw = { gems: 20 + 5 * ev.stage, ore: 200 * ev.stage, eclat: 1 };
           G.addRes(rw); ev.stage++; G.stat('evWins'); G.statMax('evStage', ev.stage); G.stat('bosses');
           let it = null; if (Math.random() < 0.2) { it = G.pick(loot); G.giveItem(it); G.ITEM_SRC[it] = G.ITEM_SRC[it] || 'Boss mensuel'; }
           G.save(); G.sfx('rare');
@@ -8843,7 +9040,7 @@ window.G.dailyPopup = function () { return Promise.resolve(window.G.daily30Scree
     count: (n) => n < 3 ? 2 : n < 12 ? 3 : 4,
     reward: (n) => ({ jus: Math.round(120 + 30 * Math.pow(n, 1.12)), ore: Math.round(20 + 7 * Math.pow(n, 1.05)) }),
     bossReward: (n) => ({ cristal: 1 + Math.floor(n / 60), gems: 25, ore: Math.round(150 + 12 * n), frag: 1 }),
-    majorReward: (n) => ({ gems: 120, eclat: 3 + Math.floor(n / 100), egg_mystere: 1, gland: n % 200 === 0 ? 1 : 0 }),
+    majorReward: (n) => ({ gems: 120, eclat: 1, egg_mystere: 1 }),
     milestones: [25, 50, 75, 100, 150, 200, 250, 300, 400, 500, 650, 800, 1000, 1250, 1500, 2000, 2500, 3000, 4000, 5000],
     milestoneReward: (m) => ({ gems: 100 + Math.round(m / 2), egg_astral: m >= 100 ? 1 : 0, egg_mystere: 1, cristal: 2 + Math.floor(m / 100) }),
   };
@@ -8926,10 +9123,10 @@ window.G.dailyPopup = function () { return Promise.resolve(window.G.daily30Scree
   G.EVT_TRIES = 3;
   G.EVT_SHOP = [
     { id: 'excl', n: 'Zob exclusif de l\'événement', cost: 400, once: 1 },
-    { id: 'egg', n: 'Œuf Astral', cost: 150, r: { egg_astral: 1 } },
+    { id: 'egg', n: 'Bite Astrale', cost: 150, r: { egg_astral: 1 } },
     { id: 'cristal', n: '5 Cristaux d\'Évolution', cost: 90, r: { cristal: 5 } },
     { id: 'gland', n: 'Gland Mystique', cost: 250, r: { gland: 1 }, max: 2 },
-    { id: 'eclat', n: '8 Éclats d\'Ascension', cost: 80, r: { eclat: 8 } },
+    { id: 'eclat', n: '1 Vœu', cost: 80, r: { eclat: 1 } },
   ];
   G.eventNow = function (t = Date.now()) {
     const week = Math.floor(G.dayIndex() / 7);
@@ -8984,7 +9181,7 @@ window.G.dailyPopup = function () { return Promise.resolve(window.G.daily30Scree
     { st: 'equips', v: 2, n: 'Équiper 2 objets', gems: 30 },
     { st: 'dbossTries', v: 1, n: 'Affronter le boss du jour', gems: 40 },
     { st: 'wins', v: 8, n: 'Gagner 8 combats', gems: 40 },
-    { st: 'pulls', v: 2, n: 'Faire éclore 2 œufs', gems: 35 },
+    { st: 'pulls', v: 2, n: 'Faire 2 invocations', gems: 35 },
   ];
   G.refreshQuests = function () {
     const day = G.today();
@@ -9018,7 +9215,7 @@ window.G.dailyPopup = function () { return Promise.resolve(window.G.daily30Scree
   <script>
 /* =========================================================
    SLIPLAND V6 — Équipement à 6 emplacements visibles sur les Zobs
-   Cou, Tête, Main gauche, Main droite, Pied gauche, Pied droit.
+   V7 : 4 emplacements — Tête, Cou, Mains, Pieds.
    Chaque objet a un type (tete, cou, main, pied), une apparence (lk) dessinée
    en calque sur le Zob, des statistiques et parfois un effet spécial.
    ========================================================= */
@@ -9030,17 +9227,15 @@ window.G.dailyPopup = function () { return Promise.resolve(window.G.daily30Scree
   G.SLOTS = {
     tete: { n: 'Tête', ico: I('hat'), type: 'tete' },
     cou:  { n: 'Cou', ico: I('ring'), type: 'cou' },
-    mg:   { n: 'Main gauche', ico: I('sword'), type: 'main' },
-    md:   { n: 'Main droite', ico: I('shield'), type: 'main' },
-    pg:   { n: 'Pied gauche', ico: I('boot'), type: 'pied' },
-    pd:   { n: 'Pied droit', ico: I('boot'), type: 'pied' },
+    mains: { n: 'Mains', ico: I('sword'), type: 'main' },
+    pieds: { n: 'Pieds', ico: I('boot'), type: 'pied' },
   };
-  G.SLOT_ORDER = ['tete', 'cou', 'mg', 'md', 'pg', 'pd'];
+  G.SLOT_ORDER = ['tete', 'cou', 'mains', 'pieds'];
   G.ITYPE = {
     tete: { n: 'Tête', ico: I('hat'), pos: ['tete'] },
     cou:  { n: 'Cou', ico: I('ring'), pos: ['cou'] },
-    main: { n: 'Main', ico: I('sword'), pos: ['mg', 'md'] },
-    pied: { n: 'Pied', ico: I('boot'), pos: ['pg', 'pd'] },
+    main: { n: 'Mains', ico: I('sword'), pos: ['mains'] },
+    pied: { n: 'Pieds', ico: I('boot'), pos: ['pieds'] },
   };
   // compatibilité : les écrans existants lisent G.SLOTS[I.slot] avec le type de l'objet
   Object.keys(G.ITYPE).forEach(k => { if (!G.SLOTS[k]) Object.defineProperty(G.SLOTS, k, { value: G.ITYPE[k], enumerable: false }); });
@@ -9144,7 +9339,9 @@ window.G.dailyPopup = function () { return Promise.resolve(window.G.daily30Scree
     for (const pos of G.SLOT_ORDER) {
       const iid = e.items[pos]; if (!iid) continue;
       const it = G.S.inv.find(i => i.iid === iid); if (!it || !G.ITEMS[it.id]) continue;
-      const [k, v] = G.ITEMS[it.id].lk; out[pos] = { k, v, id: it.id };
+      const [k, v] = G.ITEMS[it.id].lk, g = { k, v, id: it.id };
+      // V7 : l'objet des mains est tenu en main droite ; les chaussures habillent les deux pieds
+      if (pos === 'mains') out.md = g; else if (pos === 'pieds') { out.pg = g; out.pd = g; } else out[pos] = g;
     }
     return out;
   };
@@ -9252,8 +9449,8 @@ window.G.dailyPopup = function () { return Promise.resolve(window.G.daily30Scree
     tranches: [
       { n: 'Tranche 1', range: '0 à 33 %', rw: (k) => ({ jus: 900 * k, ore: 120 * k }), item: { chance: 0.08, rar: { C: 85, R: 15 } } },
       { n: 'Tranche 2', range: '33 à 66 %', rw: (k) => ({ jus: 2200 * k, ore: 320 * k, cristal: 1 }), item: { chance: 0.25, rar: { C: 50, R: 42, E: 8 } } },
-      { n: 'Tranche 3', range: '66 à 100 %', rw: (k) => ({ jus: 4500 * k, ore: 700 * k, cristal: 2, eclat: 3 }), item: { chance: 0.6, rar: { R: 55, E: 38, L: 7 } } },
-      { n: 'Tranche 4', range: '100 % : victoire', rw: (k) => ({ jus: 7000 * k, ore: 1100 * k, cristal: 3, eclat: 6, gems: 40 }), item: { chance: 1, rar: { R: 45, E: 42, L: 13 } } },
+      { n: 'Tranche 3', range: '66 à 100 %', rw: (k) => ({ jus: 4500 * k, ore: 700 * k, cristal: 2, eclat: 1 }), item: { chance: 0.6, rar: { R: 55, E: 38, L: 7 } } },
+      { n: 'Tranche 4', range: '100 % : victoire', rw: (k) => ({ jus: 7000 * k, ore: 1100 * k, cristal: 3, eclat: 1, gems: 40 }), item: { chance: 1, rar: { R: 45, E: 42, L: 13 } } },
     ],
     // coffre de palier : nombre d'objets et qualité qui montent doucement avec le palier
     chest: (T) => ({
@@ -9460,8 +9657,9 @@ window.G.dailyPopup = function () { return Promise.resolve(window.G.daily30Scree
       if (res.win) {
         const out = G.gouffreWin(n, sids);
         G.sfx('win'); if (big) G.fx.confetti(80);
-        const ups = sids.filter(s => out.ups[s] > 0).map(s => `<p class="center small">${esc(G.formName(s, G.S.coll[s].stage))} : niveau ${G.S.coll[s].lvl}${out.ups[s] > 1 ? ' (+' + out.ups[s] + ')' : ''}</p>`).join('');
-        const go = await G.choose(G.icon('trophy') + ' Niveau ' + n + ' franchi !', `<div class="rw-mats">${G.rewardChips(out.rw)}</div><p class="center">+${G.fmt(out.xp)} XP pour chaque créature de l'équipe</p>${ups}${out.item ? '<p class="center"><b>Équipement obtenu</b></p>' + G.itemRow(out.item) : ''}`, ['Niveau suivant', 'Retour']);
+        const ups = ''; void sids.filter(s => out.ups[s] > 0).map(s => `<p class="center small">${esc(G.formName(s, G.S.coll[s].stage))} : niveau ${G.S.coll[s].lvl}${out.ups[s] > 1 ? ' (+' + out.ups[s] + ')' : ''}</p>`).join('');
+        const hasRw = Object.keys(out.rw).length || out.item;
+        const go = await G.choose(G.icon('trophy') + ' Niveau ' + n + ' franchi !', hasRw ? G.rewardGrid(out.rw, out.item ? [out.item] : []) : `<p class="center">Progression enregistrée : le coffre produit davantage.</p><p class="center small muted">Les étages normaux ne donnent ni XP ni objet. Les étages de boss (tous les 10) donnent des récompenses.</p>`, ['Niveau suivant', 'Retour']);
         if (go === 0) { G.gouffreScreen(); setTimeout(() => { const b = G.$('#gfGo'); if (b) b.click(); }, 50); } else G.gouffreScreen();
       } else {
         g.tries = (g.tries || 0) + 1; G.save();
@@ -9534,7 +9732,7 @@ window.G.dailyPopup = function () { return Promise.resolve(window.G.daily30Scree
   const esc = G.esc;
   const back = (el, fn) => { const b = G.$('[data-close]', el); if (b) b.onclick = () => { G.sfx('click'); (fn || G.home)(); }; };
   const cur = () => [...document.querySelectorAll('#screen > .screen')].pop() || document;
-  const LAYOUT = { tete: 'l1', cou: 'r1', mg: 'l2', md: 'r2', pg: 'l3', pd: 'r3' };
+  const LAYOUT = { tete: 'l1', cou: 'r1', mains: 'l2', pieds: 'r2' };
 
   G.gearScreen = function (sid, back, flash) {
     const e = G.S.coll[sid]; if (!e) return (back || G.home)();
@@ -9703,6 +9901,409 @@ window.G.dailyPopup = function () { return Promise.resolve(window.G.daily30Scree
       el.prepend(d);
     }
     return el;
+  };
+})(window.G);
+
+</script>
+  <script>
+/* =========================================================
+   SLIPLAND V7 — Fidélité au jeu de référence
+   - suppression des mécaniques inventées (voir docs/AUDIT_V7.md)
+   - expérience : uniquement par objets d'XP donnés à la main (aucun gain en combat)
+   - équipement : butin seulement sur les boss et dans les coffres
+   - 4 emplacements : tête, cou, mains, pieds
+   - combats plus lents et lisibles (journal, vitesses normale / accélérée / rapide)
+   ========================================================= */
+(function (G) {
+  'use strict';
+  const I = (n) => G.icon(n);
+
+  /* ================== 1. MÉCANIQUES INVENTÉES : NEUTRALISÉES ================== */
+  // Ultimes et jauge de Raideur, combos de statuts et de compétences : absents du jeu de référence
+  G.NO_ULT = 1; G.ULTS = {}; G.ULT_NAMES = {};
+  G.NO_COMBOS = 1; G.skillCombo = () => null;
+  // Factions, synergies d'équipe, natures, affinité, talents, arbre de la Virilité, maîtrise de faction
+  G.synergies = () => [];
+  G.globalMods = () => ({ m: {}, f: {} });
+  G.affinity = () => 0;
+  G.factionMastered = () => false;
+  (G.NATURES || []).forEach(n => { n.m = {}; n.f = {}; });
+  G.perkPrompt = async () => {};
+  // Entraînement de statistiques (ATQ/DÉF/VIT/PV) : remplacé par les donjons d'entraînement (XP et boss)
+  G.doTrain = () => false;
+  // Évolutions secrètes par condition (Glands Mystiques) : absentes de la référence
+  G.SECRET_FORMS = {};
+  G.secretCheck = () => null;
+  G.doSecret = () => false;
+  // Expéditions (runs à salles, reliques, météo, événements aléatoires, casino...) : retirées
+  G.newRun = () => G.gouffreScreen();
+  G.resumeRun = () => G.gouffreScreen();
+  G.RUN = null;
+  // Écrans retirés (Arbre de la Virilité, Succès, Défis d'étages, Garde-robe) : redirigés
+  G.floorsScreen = () => G.gouffreScreen();
+  G.treeScreen = () => G.home();
+  G.achScreen = () => G.tracksScreen();
+  G.wardrobeScreen = () => G.home();
+  G.checkAch = () => {};
+
+  // Ressources des systèmes retirés : converties en ressources conservées
+  const CONVERT = { poils: ['ore', 1], gland: ['eclat', 1] };
+  const _add = G.addRes;
+  G.addRes = function (obj, mult) {
+    if (!obj) return;
+    const o = {};
+    for (const k in obj) { const c = CONVERT[k]; if (c && obj[k] > 0) o[c[0]] = (o[c[0]] || 0) + obj[k] * c[1]; else o[k] = (o[k] || 0) + obj[k]; }
+    return _add.call(this, o, mult);
+  };
+
+  /* ================== 2. ÉVOLUTION : niveau max + pierres d'évolution ================== */
+  // Référence : il faut des pierres d'évolution pour dépasser les paliers de niveau ; pas de conditions annexes
+  G.evoCheck = function (sid) {
+    const e = G.S.coll[sid]; if (!e) return null;
+    const s = e.evo || 1; if (s >= G.EVO_MAX) return { max: true };
+    const base = G.EVO_REQ[s], k = G.EVO_RAR[G.SPECIES[sid].r] || 1;
+    const R = { lvl: base.lvl, cristal: Math.max(1, Math.round(base.cristal * k)), jus: 0 };
+    const checks = [
+      { n: `Niveau ${R.lvl} (niveau max du stade ${G.ROMAN[s]})`, ok: e.lvl >= R.lvl },
+      { n: `${R.cristal} ${G.RES.cristal.ico} Pierres d'évolution`, ok: G.res('cristal') >= R.cristal, have: G.res('cristal'), need: R.cristal },
+    ];
+    return { s, R, checks, ok: checks.every(c => c.ok) };
+  };
+  G.RES.cristal.n = 'Pierre d\'Évolution';
+  G.RES.gland = G.RES.eclat; // ancienne ressource : affichée et comptée comme un Vœu
+  const _ri = G.resIco, _rn = G.resName;
+  G.resIco = (k) => k === 'poils' ? G.RES.ore.ico : _ri(k);
+  G.resName = (k) => k === 'poils' ? G.RES.ore.n : _rn(k);
+
+  /* ---------- ascension : uniquement des Vœux (référence : « 0/3 Wishes ») ---------- */
+  G.ascNeed = (a) => a + 1;
+  G.ascCheck = function (sid) {
+    const e = G.S.coll[sid]; if (!e) return null; const a = e.asc || 0;
+    if (a >= G.ASC_MAX) return { max: true, a, checks: [], objDone: 0 };
+    const need = G.ascNeed(a), have = G.res('eclat');
+    return { a, need, have, R: { eclat: need }, checks: [{ n: `${need} ${G.RES.eclat.ico} Vœu${need > 1 ? 'x' : ''}`, ok: have >= need }], ok: have >= need, objDone: Math.min(have, need) };
+  };
+  G.doAscend = function (sid) {
+    const c = G.ascCheck(sid); if (!c || !c.ok) return false;
+    G.addRes({ eclat: -c.need }); G.S.coll[sid].asc = c.a + 1;
+    G.stat('ascends'); G.statMax('maxAscCre', c.a + 1); G.addBP(15); G.save(); return true;
+  };
+  // doublon obtenu à l'invocation : il donne un Vœu (au lieu d'étoiles ou de Poils d'Or)
+  const _addC = G.addCreature;
+  G.addCreature = function (sid, opts = {}) {
+    const had = !!G.S.coll[sid];
+    const r = _addC.call(this, sid, Object.assign({ shiny: false }, opts));
+    if (r && had) { r.entry.stars = 1; r.star = false; r.wish = true; G.addRes({ eclat: 1 }); }
+    return r;
+  };
+  G.RES.jus.n = 'Jus de Zob (XP)'; G.RES.jus.d = 'Objet d\'expérience : donne-le à un Zob depuis sa fiche pour le faire monter de niveau.';
+
+  /* ================== 3. EXPÉRIENCE : aucun gain automatique ================== */
+  G.gouffreXp = () => 0;
+  // Les étages normaux ne donnent ni XP ni objet : seulement la progression (qui augmente le coffre).
+  // Les étages de boss donnent des récompenses de progression ; un équipement est possible, jamais garanti.
+  G.GOUFFRE.reward = () => ({});
+  G.GOUFFRE.bossReward = (n) => ({ jus: Math.round(600 + 90 * Math.pow(n, 1.1)), cristal: 1 + Math.floor(n / 60), gems: 20, ore: Math.round(100 + 10 * n) });
+  G.GOUFFRE.majorReward = (n) => ({ gems: 100, jus: Math.round(1500 + 150 * n), cristal: 2, egg_mystere: 1 });
+  G.GOUFFRE.bossItemChance = 0.35;
+  G.gouffreRewards = function (n) {
+    const C = G.GOUFFRE, kind = G.gouffreKind(n), r = {};
+    if (kind === 'boss' || kind === 'major') G.addMods(r, C.bossReward(n));
+    if (kind === 'major') G.addMods(r, C.majorReward(n));
+    for (const k in r) if (!r[k]) delete r[k];
+    return r;
+  };
+  G.gouffreWin = function (n, sids) {
+    const g = G.gouffreState();
+    const rw = G.gouffreRewards(n); if (Object.keys(rw).length) G.addRes(rw);
+    let item = null;
+    const big = G.gouffreKind(n) === 'boss' || G.gouffreKind(n) === 'major';
+    if (big) {
+      if (Math.random() < (G.gouffreKind(n) === 'major' ? 0.7 : G.GOUFFRE.bossItemChance)) {
+        const rar = n >= 300 ? 'L' : n >= 120 ? 'E' : n >= 40 ? 'R' : 'C';
+        item = G.randomItemOfRarity(rar); G.giveItem(item);
+      }
+      G.stat('bosses');
+    }
+    g.best = Math.max(g.best, n); if (g.lvl === n) g.lvl = n + 1;
+    G.stat('gouffre'); G.stat('wins'); G.statMax('gouffreBest', g.best); G.addBP(3);
+    G.save();
+    return { rw, xp: 0, ups: {}, item };
+  };
+
+  /* ================== 4. OBJETS : stats de l'objet, niveau, ascension, effet légendaire ================== */
+  // retirés : sets d'objets, sous-statistiques aléatoires, reforge et éveil de rareté (absents de la référence)
+  G.setCounts = () => ({});
+  const _roll = G.rollInstance;
+  G.rollInstance = function (it, opts) { _roll.call(this, it, opts); it.set = null; it.subs = []; it.subUp = 0; return it; };
+  G.applySubUps = () => [];
+  G.canAwaken = () => false;
+
+  /* ================== 5. QUÊTES DU JOUR : 5 (référence) ================== */
+  G.QUEST_EXTRA = G.QUEST_EXTRA.filter(q => !['equips'].includes(q.st));
+  G.refreshQuests = function () {
+    const day = G.today();
+    if (G.S.quests.date === day && G.S.quests.list.length === 5 && G.S.quests.v7) return;
+    const rng = G.seeded(G.hash(day + (G.S.created || 0) + 'v7'));
+    const extra = G.QUEST_EXTRA.slice(), list = G.QUEST_CORE.slice();
+    while (list.length < 5) list.push(extra.splice(Math.floor(rng() * extra.length), 1)[0]);
+    G.S.quests = { date: day, v7: 1, list: list.map(q => ({ st: q.st, v: q.v, n: q.n, gems: q.gems, base: G.S.stats[q.st] || 0, claimed: false })) };
+  };
+  G.QUEST_EXTRA.forEach(q => { if (q.st === 'pulls') q.n = 'Faire 2 invocations'; });
+
+  /* ================== 6. COMBATS : RYTHME ET VITESSES ================== */
+  G.SPEEDS = { 1: 'Normale', 2: 'Accélérée', 3: 'Rapide' };
+  G.COMBAT_PACE = 1.8; // la vitesse normale est 1,8 fois plus lente qu'avant
+  G.sleep = (ms) => new Promise(r => setTimeout(r, ms * (G.BATTLE && !G.BATTLE.over && !G._testPace ? G.COMBAT_PACE : 1) / G.speedMul));
+  // journal de combat : chaque action est gardée dans l'ordre
+  G.jr = function (html, cls = '') {
+    const B = G.BATTLE; if (!B) return;
+    B.journal = B.journal || []; B.journal.push({ html, cls, t: B.turn });
+    const box = document.getElementById('bjournal'); if (!box) return;
+    box.insertAdjacentHTML('beforeend', `<p class="${cls}">${html}</p>`);
+    while (box.children.length > 80) box.firstElementChild.remove();
+    box.scrollTop = box.scrollHeight;
+  };
+
+  /* ================== 7. MIGRATION ================== */
+  const _mig = G.migrate;
+  G.migrate = function () {
+    _mig();
+    const S = G.S;
+    if (!S.v7) {
+      let extraWish = 0;
+      for (const sid in S.coll) {
+        const e = S.coll[sid];
+        // entraînement de stats, talents, cosmétiques, formes secrètes retirés ; étoiles -> vœux
+        if ((e.stars || 1) > 1) extraWish += e.stars - 1;
+        e.stars = 1; e.train = {}; e.perks = []; e.cos = null; e.sf = 0;
+        // 6 emplacements -> 4
+        const it = e.items || {};
+        e.items = {};
+        if (it.tete) e.items.tete = it.tete; if (it.cou) e.items.cou = it.cou;
+        if (it.md || it.mg) e.items.mains = it.md || it.mg;
+        if (it.pd || it.pg) e.items.pieds = it.pd || it.pg;
+      }
+      (S.inv || []).forEach(it => { it.set = null; it.subs = []; it.subUp = 0; });
+      if (S.run) S.run = null;
+      // anciens éclats (gros nombres) -> vœux ; glands -> vœux ; poils d'or -> minerai
+      S.res.eclat = Math.ceil((S.res.eclat || 0) / 8) + (S.res.gland || 0) + extraWish; S.res.gland = 0;
+      S.res.ore = (S.res.ore || 0) + (S.poils || 0); S.poils = 0;
+      if (S.quests) S.quests.date = '';
+      S.v7 = 1;
+    }
+    if (!S.settings.speed || S.settings.speed > 3) S.settings.speed = 1;
+  };
+})(window.G);
+
+</script>
+  <script>
+/* =========================================================
+   SLIPLAND V7 — Écrans conformes au jeu de référence
+   - accueil sans les systèmes retirés (expédition, arbre, succès, défis d'étages)
+   - entraînement : deux onglets « XP TRAIN » et « BOSS », 10 clés, recharge
+   - ascension par Vœux
+   - écran de récompenses en grille
+   - invocation « Bite à branler » : on la branle, le sperme révèle le Zob
+   ========================================================= */
+(function (G) {
+  'use strict';
+  const esc = (s) => G.esc(s);
+  const wait = (ms) => new Promise(r => setTimeout(r, G.S.settings.reduceMotion ? Math.min(ms, 150) : ms));
+
+  /* ================== ACCUEIL ================== */
+  const _home = G.home;
+  G.home = function () {
+    _home();
+    ['hFloors', 'hTree', 'hAch', 'hRun'].forEach(id => { const b = document.getElementById(id); if (b) b.remove(); });
+  };
+  G.hub = G.home;
+
+  /* ================== FICHE DU ZOB ================== */
+  const _cre = G.creatureScreen;
+  G.creatureScreen = function (sid, back) {
+    _cre(sid, back);
+    const el = document.querySelector('.cre3'); if (!el) return;
+    const e = G.S.coll[sid], again = () => G.creatureScreen(sid, back);
+    // retirés : entraînement de statistiques, garde-robe ; la faction n'existe pas dans la référence
+    const vv = G.$('#cVivid', el); if (vv) vv.remove();
+    const tb = G.$('#cTrain', el); if (tb) tb.onclick = () => G.trainingScreen('xp'); // l'entraînement = donjon XP TRAIN
+    const ch = G.$('.c3-chips', el); if (ch && G.FACTIONS && G.FACTIONS[G.SPECIES[sid].f]) [...ch.children].forEach(s => { if (s.textContent.trim() === G.SPECIES[sid].f) s.remove(); });
+    const c = G.ascCheck(sid), ab = G.$('#cAsc', el);
+    if (ab) {
+      ab.innerHTML = `<x-i class=ic-wish></x-i> ASCENSION${c.max ? '' : `<em class="badge">${Math.min(c.have, c.need)}/${c.need}</em>`}${c.ok ? '<i class="bang">!</i>' : ''}`;
+      ab.onclick = () => G.ascendModal(sid, again);
+    }
+    const lv = G.$('#cLvl em.warn', el); if (lv && /Ascension/.test(lv.textContent)) lv.textContent = (e.evo || 1) < G.EVO_MAX ? 'Évolution requise' : 'Niveau max';
+  };
+
+  /* ================== ASCENSION (Vœux) ================== */
+  G.ascendModal = function (sid, done) {
+    const e = G.S.coll[sid], c = G.ascCheck(sid);
+    if (c.max) { G.alert('<x-i class=ic-wish></x-i> Ascension maximale', `<p class="center">${esc(G.formName(sid, e.stage))} est à l'ascension ${c.a}.</p>`).then(() => done && done()); return; }
+    G.choose('', `<div class="asc7"><small>ASCENSION : ${esc(G.formName(sid, e.stage).toUpperCase())}</small>
+      <div class="big">Ascension ${c.a} → <em>${c.a + 1}</em></div>
+      <div class="ev-spr">${G.speciesSVG(sid, e.stage)}</div>
+      <p class="wish"><x-i class="ic-wish big"></x-i> ${Math.min(c.have, c.need)}/${c.need} VŒUX</p>
+      <p class="muted small">Bonus : ${esc((G.ASC_BONUS[c.a] || {}).d || '')}</p>
+      <p class="muted small">Les vœux s'obtiennent avec les doublons d'invocation, le boss du jour, les coffres et les récompenses de progression.</p></div>`,
+    [c.ok ? 'ASCENSION' : 'Vœux insuffisants', 'Annuler']).then(i => {
+      if (i === 0 && c.ok && G.doAscend(sid)) { G.sfx('rare'); G.fx.confetti(60); G.toast(`<x-i class=ic-wish></x-i> Ascension ${c.a + 1} !`, 'gold'); }
+      done && done();
+    });
+  };
+
+  /* ================== RÉCOMPENSES (grille) ================== */
+  G.rewardGrid = (rw, items = []) => `<div class="rw7">${Object.entries(rw || {}).filter(([, v]) => v > 0).map(([k, v]) => `<div class="t"><i>${G.resIco(k)}</i><b>${G.fmtK(v)}</b><small>${esc(G.resName(k))}</small></div>`).join('')}${items.map(id => `<div class="t"><i class="r-${G.ITEMS[id].r}">${G.ITEMS[id].ico}</i><b>1</b><small>${esc(G.ITEMS[id].n)}</small></div>`).join('')}</div>`;
+  G.rewardsPopup = (rw, items, sub) => G.choose('RÉCOMPENSES', `${sub ? `<p class="center">${sub}</p>` : ''}${Object.keys(rw || {}).length || (items && items.length) ? G.rewardGrid(rw, items) : '<p class="center muted">Aucune récompense sur ce combat.</p>'}`, ['Toucher pour fermer']);
+
+  /* ================== ENTRAÎNEMENT (référence : XP TRAIN / BOSSES) ================== */
+  const KEY_REFRESH_COST = 200;
+  const avgLvl = (sids) => Math.round(sids.reduce((a, s) => a + G.S.coll[s].lvl, 0) / Math.max(1, sids.length));
+  G.trainingScreen = function (tab) {
+    if (tab !== 'boss') tab = 'xp';
+    G.refreshKeys();
+    const team = G.S.team.filter(s => G.S.coll[s]);
+    const L = avgLvl(team.length ? team : Object.keys(G.S.coll).slice(0, 1));
+    const dungBoss = G.BIOMES[G.dayIndex() % 5].boss;
+    const hero = tab === 'xp'
+      ? `<div class="potion3"><i></i><b>XP</b></div><p>${G.fmtK(G.ECO.xpTrain(L, 1))} par clé</p>`
+      : `<div class="tr-boss">${G.speciesSVG(dungBoss, 0, { boss: true })}</div><p>${esc(G.BOSSES[dungBoss].n)}</p>`;
+    const el = G.page('train3 train7', `<button class="tm-back abs" data-close>‹</button>
+      <div class="v3scroll"><h1 class="t7-h">${tab === 'xp' ? 'XP TRAIN' : 'BOSS'}</h1><div class="t7-hero">${hero}</div>
+      <div class="t7-keys"><small>TU AS</small><div class="row"><button class="plus" id="kPlus">+</button><x-i class="ic-key big"></x-i><span>${G.res('keys')}/${G.KEYS_MAX} clés de donjon</span></div>
+        <p class="ref">Recharge des clés dans <em id="kT">--:--:--</em></p></div>
+      <div class="t7-buy center"><small>RECHARGER LES CLÉS</small><button id="kBuy"><x-i class=ic-gem></x-i> ${KEY_REFRESH_COST}</button></div>
+      <button class="v3btn indigo big t7-go" id="kGo">ENTRER (1 clé)</button>
+      <div style="height:140px"></div></div>
+      <div class="t7-tabs"><button class="${tab === 'xp' ? 'on' : ''}" data-t="xp">XP TRAIN</button><button class="${tab === 'boss' ? 'on' : ''}" data-t="boss">BOSS</button></div>`, null);
+    G.$$('[data-t]', el).forEach(b => b.onclick = () => { G.sfx('click'); G.trainingScreen(b.dataset.t); });
+    G.tick(() => { const t = G.$('#kT'); if (t) t.textContent = G.hms(G.nextMidnight() - Date.now()); });
+    const refill = async () => {
+      if (G.res('keys') >= G.KEYS_MAX) { G.toast('Tes clés sont déjà au maximum.'); return; }
+      const i = await G.choose('<x-i class=ic-key></x-i> Recharger les clés', `<p class="center">Remettre tes clés à ${G.KEYS_MAX} pour <x-i class=ic-gem></x-i> ${KEY_REFRESH_COST} ?</p>`, ['Recharger', 'Annuler']);
+      if (i !== 0) return;
+      if (!G.pay({ gems: KEY_REFRESH_COST })) { G.toast('Pas assez de <x-i class=ic-gem></x-i>'); G.sfx('miss'); return; }
+      G.addRes({ keys: G.KEYS_MAX - G.res('keys') }); G.sfx('coin'); G.trainingScreen(tab);
+    };
+    G.$('#kPlus', el).onclick = refill; G.$('#kBuy', el).onclick = refill;
+    G.$('#kGo', el).onclick = () => {
+      if (G.res('keys') < 1) { G.toast('Plus de clé ! Elles se rechargent à minuit, ou recharge-les avec des gemmes.'); G.sfx('miss'); return; }
+      const mk = (sids) => tab === 'xp'
+        ? [0, 1, 2].map(() => { const u = G.makeEnemy('teub', Math.max(1, avgLvl(sids) - 2)); u.name = 'Mannequin'; u.atk = Math.round(u.atk * 0.4); return u; })
+        : [G.makeEnemy(dungBoss, avgLvl(sids) + 2, { boss: true })];
+      G.teamPick({ mode: tab, back: () => G.trainingScreen(tab), foes: mk(team.length ? team : Object.keys(G.S.coll).slice(0, 1)).map(G.foeInfo), onBattle: async (sids) => {
+        G.addRes({ keys: -1 }); G.stat('keysUsed', 1); G.addBP(5);
+        const res = await G.sideBattle(sids, mk(sids), { kind: tab === 'boss' ? 'boss' : 'combat', biome: tab === 'xp' ? 1 : G.dayIndex() % 5, title: tab === 'xp' ? 'XP Train' : 'Donjon de boss' });
+        let rw = {}; const items = [];
+        if (res.win) {
+          const l = avgLvl(sids);
+          // XP TRAIN : des potions d'XP (Jus de Zob) à donner ensuite depuis la fiche du Zob
+          if (tab === 'xp') rw = { jus: G.ECO.xpTrain(l, 1) };
+          else {
+            // BOSS : pierres d'évolution, XP, minerai et parfois un objet (référence : écran « Rewards »)
+            rw = Object.assign(G.ECO.bossDung(l, 1), { jus: Math.round(G.ECO.xpTrain(l, 1) * 0.6) });
+            if (Math.random() < 0.5) { const it = G.rollItem(0.5); G.giveItem(it); items.push(it); }
+          }
+          G.addRes(rw); G.stat('wins');
+        }
+        if (res.win) await G.rewardsPopup(rw, items, tab === 'xp' ? 'Donne le Jus de Zob à tes Zobs depuis leur fiche (bouton NIVEAU).' : '');
+        else await G.alert('<x-i class=ic-skull></x-i> Échec', '<p class="center">La clé est perdue. Renforce ton équipe et reviens !</p>');
+        G.trainingScreen(tab);
+      } });
+    };
+  };
+
+  /* ================== INVOCATION : BITE À BRANLER ================== */
+  const BAB = {
+    mystere:  { skin: '#ffc6d3', tip: '#ff86ad', line: '#7a2847', deco: '' },
+    astral:   { skin: '#bcd6ff', tip: '#6f9bff', line: '#1e3a7a', deco: 'stars' },
+    cosmique: { skin: '#d7b8ff', tip: '#9b5cff', line: '#3a1470', deco: 'galaxy' },
+  };
+  G.babSVG = function (type = 'mystere', uid = '') {
+    const c = BAB[type] || BAB.mystere, id = 'bab' + type + uid;
+    const deco = c.deco === 'stars' ? [[50, 70], [66, 96], [46, 104], [70, 60]].map(([x, y]) => `<path d="M${x} ${y - 4}l1.4 2.8 3 .4-2.2 2.1.5 3-2.7-1.4-2.7 1.4.5-3-2.2-2.1 3-.4z" fill="#fff" opacity=".9"/>`).join('')
+      : c.deco === 'galaxy' ? [[48, 64, 2.4], [70, 80, 1.6], [56, 100, 2], [66, 112, 1.3], [52, 86, 1.2]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" opacity=".85"/>`).join('') + `<path d="M44 92c8-8 22-8 30 2" stroke="#fff" stroke-opacity=".35" stroke-width="3" fill="none"/>` : '';
+    return `<svg viewBox="0 0 120 150"><defs><linearGradient id="${id}s" x1="0" x2="1"><stop offset="0" stop-color="${c.skin}"/><stop offset=".55" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="${c.skin}"/></linearGradient></defs>
+      <ellipse cx="60" cy="144" rx="40" ry="5" fill="rgba(0,0,0,.18)"/>
+      <circle cx="40" cy="122" r="22" fill="${c.skin}" stroke="${c.line}" stroke-width="3"/><circle cx="80" cy="122" r="22" fill="${c.skin}" stroke="${c.line}" stroke-width="3"/>
+      <path d="M41 122V52a19 19 0 0138 0v70z" fill="${c.skin}" stroke="${c.line}" stroke-width="3"/><path d="M41 122V52a19 19 0 0138 0v70z" fill="url(#${id}s)" opacity=".5"/>
+      ${deco}
+      <path d="M33 50c0-22 12-36 27-36s27 14 27 36c0 5-3.5 8-8 8H41c-4.5 0-8-3-8-8z" fill="${c.tip}" stroke="${c.line}" stroke-width="3"/>
+      <path d="M60 17v11" stroke="${c.line}" stroke-width="3" stroke-linecap="round"/>
+      <path d="M43 34c2-8 7-13 12-14" stroke="#fff" stroke-opacity=".7" stroke-width="4" stroke-linecap="round" fill="none"/>
+      <circle cx="51" cy="44" r="3" fill="${c.line}"/><circle cx="69" cy="44" r="3" fill="${c.line}"/><path d="M54 50c3 3 9 3 12 0" stroke="${c.line}" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>`;
+  };
+  function spurt(fromEl, n = 16) {
+    const r = fromEl.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height * 0.12;
+    const box = G.h('<div class="bab-spurt"></div>');
+    for (let i = 0; i < n; i++) {
+      const a = -Math.PI / 2 + (Math.random() - 0.5) * 1.7, d = 120 + Math.random() * 220;
+      box.insertAdjacentHTML('beforeend', `<i style="left:${x - 11}px;top:${y - 15}px;--dx:${Math.cos(a) * d}px;--dy:${Math.sin(a) * d + 60}px;animation-delay:${i * 25}ms"></i>`);
+    }
+    document.body.appendChild(box); setTimeout(() => box.remove(), 1700);
+  }
+  // la goutte de sperme contient la silhouette du Zob, puis la révélation complète
+  function spermReveal(sid, stage) {
+    return new Promise(res => {
+      const m = G.h(`<div class="modal-wrap"><div class="sperm-reveal"><div class="drop"><div>${G.speciesSVG(sid, stage, { plain: true })}</div></div><div class="tail"></div><p class="center" style="margin-top:14px;font-weight:800">Le sperme prend forme...</p></div></div>`);
+      const svg = m.querySelector('.drop > div'); svg.style.filter = 'brightness(0) opacity(.75)';
+      G.$('#modals').appendChild(m);
+      setTimeout(() => { svg.style.transition = 'filter .5s'; svg.style.filter = 'none'; }, 700);
+      setTimeout(() => { m.remove(); res(); }, 1400);
+    });
+  }
+  let babSel = 'mystere';
+  G.hatchScreen = function () {
+    const E = G.EGGS[babSel], stock = G.S.eggs[babSel] || 0;
+    const el = G.page('hatch3 bab3', `<div class="v3pills c top">${G.pills(['ore', 'gems'])}</div><button class="v3corner r" id="btnMis"><span><x-i class=ic-clipboard></x-i></span><b>MISSIONS</b></button>
+      <div class="ht-title"><h1>BITE À BRANLER</h1><button class="ht-info" id="hInfo">i</button></div>
+      <div class="ht-tabs">${Object.keys(G.EGGS).map(k => `<button class="ht-tab ${k === babSel ? 'on' : ''}" data-e="${k}"><div class="egg3 bab-card"><div class="bab" style="width:46px;height:58px">${G.babSVG(k, 't')}</div></div><em>${G.S.eggs[k] || 0}</em></button>`).join('')}</div>
+      <div class="ht-card"><h2>${esc(E.n.toUpperCase())}</h2><div class="ht-glow"><div class="bab big" id="hEgg">${G.babSVG(babSel, 'b')}</div></div>
+        ${stock ? `<button class="ht-btn stock" id="hStock">BRANLER <span>${E.ico} ${stock} en stock</span></button>` : ''}
+        <button class="ht-btn" id="h1">BRANLER <span><x-i class=ic-gem></x-i> ${E.cost}</span></button>
+        <button class="ht-btn sm" id="h10">BRANLER x10 <span><x-i class=ic-gem></x-i> ${E.cost * 10}</span></button>
+        <div class="ht-frag"><i><x-i class=ic-egg></x-i></i><b>${G.res('frag')}/5</b></div></div>`, 'hatch');
+    G.$$('.ht-tab', el).forEach(b => b.onclick = () => { babSel = b.dataset.e; G.sfx('click'); G.hatchScreen(); });
+    G.$('#hInfo', el).onclick = () => oddsModal();
+    const go = async (n, useStock) => {
+      if (!useStock && G.S.gems < E.cost * n) { G.toast('Pas assez de <x-i class=ic-gem></x-i>'); G.sfx('miss'); return; }
+      G.$$('.ht-btn', el).forEach(b => b.disabled = true);
+      const bab = G.$('#hEgg'); bab.classList.add('jerk'); G.sfx('boing');
+      await wait(650); G.sfx('boing'); await wait(650);
+      if (!document.body.contains(el)) return; // écran quitté pendant l'animation : rien n'est consommé
+      bab.classList.remove('jerk'); spurt(bab, n > 1 ? 26 : 16); G.sfx('crit'); G.flash('#fffdf2');
+      await wait(500);
+      const res = []; for (let i = 0; i < n; i++) { const r = G.hatch(babSel, useStock); if (r) res.push(r); }
+      G.save();
+      if (n === 1 && res[0]) { await spermReveal(res[0].sid, res[0].res.entry.stage); await G.revealCreature(res[0].sid, res[0].res, 'Le sperme a donné...'); }
+      else if (res.length) await G.choose('<x-i class=ic-sperm></x-i> Le sperme a donné... x' + res.length, `<div class="pull10">${res.map(({ sid, res: r }, i) => { const sp = G.SPECIES[sid]; return `<div class="p10 r-${sp.r}" style="--i:${i}">${G.speciesSVG(sid, r.entry.stage)}<b>${esc(G.formName(sid, r.entry.stage))}</b><small style="color:${G.RARITY[sp.r].col}">${G.RARITY[sp.r].n}</small>${r.isNew ? '<span class="newtag sm">NEW</span>' : r.wish ? '<span class="star"><x-i class=ic-wish></x-i>+1</span>' : ''}</div>`; }).join('')}</div><p class="center small muted">Les nouveaux Zobs rejoignent ta collection. Un doublon donne 1 Vœu.</p>`, ['Super !']);
+      G.hatchScreen();
+    };
+    G.$('#h1', el).onclick = () => go(1, false);
+    G.$('#h10', el).onclick = () => go(10, false);
+    const st = G.$('#hStock', el); if (st) st.onclick = () => go(1, true);
+  };
+  G.gachaScreen = G.hatchScreen;
+  function oddsModal() {
+    const m = G.h(`<div class="modal-wrap odds-wrap"><div class="odds"><h1>CHANCES D'INVOCATION</h1><small>TAUX & GARANTIE PAR BITE</small><div class="odds-list">${Object.entries(G.EGGS).map(([k, E]) => `<div class="oc"><div class="oc-h"><div class="bab" style="width:40px;height:50px;margin:0">${G.babSVG(k, 'o')}</div><h2>${esc(E.n.toUpperCase())}</h2></div><div class="oc-sec"><x-i class=ic-chart></x-i> TAUX</div>${Object.entries(E.rates).sort((a, b) => G.RARITY[b[0]].ord - G.RARITY[a[0]].ord).map(([r, v]) => `<div class="oc-r"><i style="background:${G.RARITY[r].col}"></i><b>${G.RARITY[r].n.toUpperCase()}</b><span>${v}%</span><s style="width:${v}%;background:${G.RARITY[r].col}"></s></div>`).join('')}<div class="oc-p"><b><x-i class=ic-lock></x-i> PROGRESSION DE GARANTIE</b><span>${G.S.eggPity[k] || 0} / ${E.pity}</span></div><div class="oc-bar"><i style="width:${(G.S.eggPity[k] || 0) / E.pity * 100}%"></i></div><div class="oc-g"><x-i class=ic-shield></x-i> ${G.RARITY[E.pityR].n} garanti à ${E.pity}</div></div>`).join('')}</div><p class="odds-close">TOUCHER POUR FERMER</p></div></div>`);
+    G.$('#modals').appendChild(m); m.onclick = () => { m.classList.add('out'); setTimeout(() => m.remove(), 200); };
+  }
+
+  /* ================== FICHE OBJET : sans éveil ni reforge ================== */
+  const _ii = G.itemInfo;
+  G.itemInfo = function (...args) {
+    _ii.apply(this, args);
+    const el = document.querySelector('.item3'); if (!el) return;
+    const awk = G.$('#iiAwk', el); if (awk) awk.parentElement.remove();
+    G.$$('.ii-stats .muted.small', el).forEach(p => { p.innerHTML = p.innerHTML.replace(' · Sous-stats améliorées tous les 5 niveaux', ''); });
+  };
+
+  /* ================== RÉGLAGES : vitesses nommées ================== */
+  const _set = G.settings3;
+  if (_set) G.settings3 = function () {
+    _set();
+    const v = document.querySelector('#sSpeed .st-v'); if (v && G.SPEEDS) v.textContent = G.SPEEDS[G.speedMul];
   };
 })(window.G);
 
