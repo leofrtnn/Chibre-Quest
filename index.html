@@ -1804,6 +1804,210 @@ body { -webkit-text-size-adjust: 100%; overscroll-behavior: none; }
 .b-cls { display: block; font-size: 12px; opacity: .85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 </style>
+  <style>
+/* ===== SLIPLAND V6 : équipement, boss à paliers, refonte graphique ===== */
+svg.iart { width: 1.5em; height: 1.5em; vertical-align: middle; overflow: visible; }
+.ic-ico svg.iart { width: 70%; height: 62%; margin-top: -10%; } .gs-ico svg.iart { width: 78%; height: 78%; }
+.gslot .gs-ico svg.iart { width: 30px; height: 30px; }
+/* écran d'équipement */
+.gear6 { background: radial-gradient(120% 70% at 50% 30%, #4b2a8f 0%, #2a1658 55%, #150b33 100%); }
+.gd-name { text-align: center; color: #ffd36e; font-family: var(--font-t); font-size: 15px; letter-spacing: .04em; margin-top: -4px; }
+.gd-doll { position: relative; height: min(52vh, 420px); margin: 4px 8px 0; }
+.gd-spr { position: absolute; left: 50%; top: 50%; width: min(52vw, 250px); height: min(46vh, 330px); transform: translate(-50%, -50%); }
+.gd-spr svg { width: 100%; height: 100%; }
+.gd-spr::before { content: ''; position: absolute; inset: 18% 6% 0; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,214,110,.25), transparent 70%); }
+.gd-spr.equip-pop svg { animation: equipPop .45s cubic-bezier(.2,1.6,.4,1); }
+@keyframes equipPop { 0% { transform: scale(.92); filter: brightness(1.6); } 100% { transform: scale(1); filter: none; } }
+.gd-slot { position: absolute; width: min(24vw, 104px); min-height: 78px; padding: 6px 4px; border-radius: 16px; background: linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,.04)); border: 2px solid rgba(255,255,255,.22); color: #fff; display: flex; flex-direction: column; align-items: center; gap: 2px; box-shadow: 0 6px 14px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.2); transition: transform .12s; }
+.gd-slot:active { transform: scale(.94); }
+.gd-slot b { font-size: 11px; font-weight: 900; letter-spacing: .02em; }
+.gd-slot small { font-size: 9.5px; opacity: .85; line-height: 1.15; text-align: center; max-width: 100%; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.gd-slot .gd-ico x-i { width: 28px; height: 28px; opacity: .55; }
+.gd-slot .gd-art svg.iart { width: 38px; height: 38px; }
+.gd-slot.empty { border-style: dashed; background: rgba(0,0,0,.22); }
+.gd-slot.r-C { border-color: #b8c4d6; } .gd-slot.r-R { border-color: #4fb0ff; box-shadow: 0 0 12px rgba(79,176,255,.35); }
+.gd-slot.r-E { border-color: #c065ff; box-shadow: 0 0 14px rgba(192,101,255,.4); } .gd-slot.r-L { border-color: #ffb627; box-shadow: 0 0 16px rgba(255,182,39,.45); }
+.gd-slot.r-M { border-color: #ff4d7a; box-shadow: 0 0 18px rgba(255,77,122,.5); }
+.gd-slot.pop { animation: slotPop .5s cubic-bezier(.2,1.6,.4,1); }
+@keyframes slotPop { 0% { transform: scale(.7); } 100% { transform: scale(1); } }
+.gd-slot.l1 { left: 0; top: 2%; } .gd-slot.l2 { left: 0; top: 36%; } .gd-slot.l3 { left: 0; bottom: 0; }
+.gd-slot.r1 { right: 0; top: 2%; } .gd-slot.r2 { right: 0; top: 36%; } .gd-slot.r3 { right: 0; bottom: 0; }
+.gd-stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin: 8px 10px 0; }
+.gd-stats div { background: rgba(0,0,0,.3); border-radius: 12px; padding: 6px 2px; text-align: center; color: #fff; }
+.gd-stats b { display: block; font-size: 14px; } .gd-stats small { font-size: 9px; opacity: .75; font-weight: 800; }
+.gd-sets { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; margin: 6px 10px 0; }
+.gd-set { background: rgba(255,214,110,.2); color: #ffd36e; border-radius: 999px; padding: 2px 8px; font-size: 11px; font-weight: 800; }
+.gd-btns { display: flex; gap: 8px; margin: 10px 12px; padding-right: 0; }
+.gd-btns .v3btn { flex: 1; font-size: 14px; padding: 10px 6px; }
+.gear6 .v3close { bottom: max(10px, env(safe-area-inset-bottom)); }
+.gear6 .gd-btns { margin-bottom: 96px; }
+.gd-open { border-style: dashed !important; }
+/* boss quotidien à paliers */
+.dboss6 { background: radial-gradient(110% 60% at 50% 22%, #8a1f3a 0%, #3a0f2e 45%, #14061c 100%); }
+.d6-top { display: grid; grid-template-columns: 1fr 1.4fr 1fr; align-items: center; gap: 6px; margin: 0 10px; }
+.d6-el, .d6-tier { background: rgba(0,0,0,.35); border-radius: 16px; padding: 8px 4px; text-align: center; color: #fff; border: 2px solid var(--c, rgba(255,255,255,.2)); }
+.d6-el small, .d6-tier small { display: block; font-size: 9px; font-weight: 900; letter-spacing: .05em; opacity: .8; }
+.d6-el span x-i { width: 34px; height: 34px; } .d6-el b { display: block; font-size: 15px; } .d6-el i { display: block; font-size: 9.5px; font-style: normal; opacity: .85; }
+.d6-tier b { font-family: var(--font-t); font-size: 36px; color: #ffd36e; line-height: 1.1; }
+.d6-spr { height: 170px; } .d6-spr svg { width: 100%; height: 100%; filter: drop-shadow(0 8px 16px rgba(0,0,0,.5)); }
+.d6-name { text-align: center; font-family: var(--font-t); font-size: 20px; color: #fff; letter-spacing: .04em; text-shadow: 0 3px 0 rgba(0,0,0,.4); }
+.d6-hp { margin: 6px 14px; text-align: center; color: #ffd7e0; font-size: 12px; font-weight: 800; }
+.d6-hpbar { position: relative; height: 16px; border-radius: 999px; background: rgba(0,0,0,.45); border: 2px solid rgba(255,255,255,.25); overflow: hidden; margin-bottom: 4px; }
+.d6-hpbar i { position: absolute; inset: 0 auto 0 0; background: linear-gradient(90deg, #ff2e4d, #ff8a3d); transition: width .6s; }
+.d6-hpbar s { position: absolute; top: 0; bottom: 0; width: 2px; background: rgba(255,255,255,.7); }
+.d6-info { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 8px 10px; }
+.d6-info div { background: rgba(0,0,0,.35); border-radius: 14px; padding: 6px 2px; text-align: center; color: #fff; }
+.d6-info small { display: block; font-size: 9px; font-weight: 900; opacity: .75; } .d6-info b { display: block; font-size: 15px; } .d6-info em { font-size: 10px; font-style: normal; opacity: .75; }
+.pip { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin: 2px; background: rgba(255,255,255,.18); border: 2px solid rgba(255,255,255,.3); }
+.pip.on { background: #ffd36e; border-color: #fff3b0; box-shadow: 0 0 6px #ffd36e; }
+.d6-mech { margin: 6px 12px; padding: 10px; border-radius: 14px; background: rgba(0,0,0,.3); color: #ffe6ec; font-size: 12px; }
+.d6-mech p { margin: 4px 0 0; }
+.d6-trs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 0 10px; }
+.d6-tr { border-radius: 14px; padding: 8px; background: rgba(0,0,0,.32); color: #fff; border: 2px solid rgba(255,255,255,.12); min-width: 0; }
+.d6-tr b { display: block; font-size: 13px; } .d6-tr small { font-size: 10px; opacity: .8; } .d6-tr em { display: block; font-size: 10px; font-style: normal; color: #ffd36e; margin-top: 4px; }
+.d6-tr .rw-mats { justify-content: flex-start; margin: 4px 0 0; gap: 3px; } .d6-tr .rchip { font-size: 11px; padding: 2px 6px; }
+.d6-tr.cur { border-color: #ffd36e; box-shadow: 0 0 14px rgba(255,211,110,.35); } .d6-tr.past { opacity: .6; }
+.d6-chest { height: 110px; display: grid; place-items: center; } .d6-chest .chest3 { transform: scale(1.4); animation: chestOpen .9s cubic-bezier(.2,1.5,.4,1); }
+@keyframes chestOpen { 0% { transform: scale(.4) rotate(-12deg); } 50% { transform: scale(1.6) rotate(6deg); } 100% { transform: scale(1.4); } }
+.u-rage { position: absolute; left: 6%; right: 6%; bottom: -14px; height: 12px; border-radius: 999px; background: rgba(0,0,0,.55); border: 1.5px solid rgba(255,255,255,.35); overflow: hidden; z-index: 4; }
+.u-rage i { position: absolute; inset: 0 auto 0 0; background: linear-gradient(90deg, #ffb52e, #ff2e4d); transition: width .3s; }
+.u-rage b { position: relative; display: block; text-align: center; font-size: 9px; line-height: 9px; color: #fff; font-weight: 900; text-shadow: 0 1px 0 #000; }
+.u-rage.hot { box-shadow: 0 0 10px #ff2e4d; animation: rageHot .6s ease-in-out infinite alternate; }
+@keyframes rageHot { to { box-shadow: 0 0 18px #ff2e4d; } }
+/* Accueil : la zone du Zob central recouvrait les raccourcis latéraux (touches perdues sur téléphone) */
+.home3 .h3-side { z-index: 8; }
+.home3 .h3-stage { pointer-events: none; }
+.home3 .h3-stage .h3-lead { pointer-events: auto; }
+.ask-in { width: 100%; box-sizing: border-box; padding: 12px 14px; border-radius: 14px; border: 2px solid rgba(255,255,255,.3); background: rgba(0,0,0,.3); color: #fff; font: 700 18px var(--font, sans-serif); text-align: center; }
+.ask-in:focus { outline: none; border-color: #ffd36e; }
+
+/* boutons de coin et cadeau recouverts par les titres ou le contenu */
+.screen.v3 > .v3corner, .screen.v3 .v3corner { z-index: 12; }
+.screen.v3 > .ev-gift { z-index: 12; }
+
+/* les dernières rangées des grilles restent accessibles au-dessus du bouton de fermeture */
+.d30s .d30-grid { padding-bottom: 110px; }
+.bp3 .bp-list, .tree .tree-wrap { padding-bottom: 110px; }
+
+/* Cadeau du jour : l'écran ne défilait pas, les dernières cases étaient coupées sur petit téléphone */
+.screen.v3.d30s { overflow-y: auto; -webkit-overflow-scrolling: touch; }
+
+</style>
+  <style>
+/* =========================================================
+   SLIPLAND V6 — Thème graphique commun
+   Fonds en profondeur (dégradés, texture, particules lentes), panneaux en verre,
+   boutons en relief avec reflet, fenêtres et transitions rapides.
+   Option « Animations réduites » : classe html.reduce-motion (et préférence système).
+   ========================================================= */
+:root {
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --glass: linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.03));
+  --glass-b: rgba(255,255,255,.16);
+  --deep-shadow: 0 10px 24px rgba(5,2,20,.35), 0 2px 0 rgba(255,255,255,.06) inset;
+}
+
+/* ---------- fonds : profondeur, éclairage, texture ---------- */
+.screen.v3 { isolation: isolate; }
+.screen.v3::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(60% 40% at 15% 8%, rgba(255,255,255,.16), transparent 70%),
+    radial-gradient(50% 35% at 90% 85%, rgba(255,255,255,.08), transparent 70%),
+    radial-gradient(130% 90% at 50% 120%, rgba(0,0,0,.45), transparent 60%),
+    var(--grain);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 160px 160px;
+}
+/* particules lumineuses qui dérivent lentement (sous le contenu) */
+.screen.v3 > .fx6-dust { position: absolute !important; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.fx6-dust i { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,.9), rgba(255,255,255,0) 70%); opacity: .0; animation: dust 14s linear infinite; }
+@keyframes dust { 0% { transform: translateY(20px) scale(.6); opacity: 0; } 15% { opacity: .55; } 85% { opacity: .4; } 100% { transform: translateY(-120vh) scale(1.1); opacity: 0; } }
+
+.pets3, .team3, .train3, .bp3 { background: radial-gradient(120% 75% at 50% -5%, #8a98ff 0%, #5466e4 42%, #2d3aa6 78%, #1c2470 100%); }
+.lb3, .fl3, .ev3 { background: radial-gradient(120% 75% at 50% -5%, #7d8cff 0%, #3c4bc4 45%, #1b2575 100%); }
+.bag3 { background: radial-gradient(120% 75% at 50% -5%, #ef86ff 0%, #b745d0 45%, #6d1f8c 85%, #4a1262 100%); }
+.shop3 { background: radial-gradient(120% 75% at 50% -5%, #8ff0dc 0%, #3cb9a2 45%, #1d7d6d 85%, #11524a 100%); }
+.cre3, .prof3 { background: radial-gradient(120% 75% at 50% 10%, #6d7a88 0%, #424d58 50%, #232a32 100%); }
+.hatch3 { background: radial-gradient(120% 75% at 50% 30%, #4a3550 0%, #241d2a 55%, #0e0a10 100%); }
+.mis3 { background: radial-gradient(120% 75% at 50% -5%, #ffa08c 0%, #e0604c 45%, #8e2a1f 100%); }
+.home3 { background: radial-gradient(120% 80% at 50% 0%, #4a3a8c 0%, #2a2350 60%, #140f2c 100%); }
+.dq3, .dex3, .set3 { background: linear-gradient(180deg, #ffffff 0%, #f1eff8 60%, #e6e2f2 100%); }
+.dq3::before, .dex3::before, .set3::before { opacity: .5; }
+
+/* ---------- titres : relief et lumière ---------- */
+.v3head h1, .tm-title h1, .tr-h, .db-title h1, .lb-title h1, .fl-h, .d30-h, .bp3 h1 { text-shadow: 0 4px 0 rgba(0,0,0,.22), 0 0 26px rgba(255,255,255,.28); letter-spacing: .02em; }
+.tr-h { padding: 0 70px; font-size: clamp(28px, 9vw, 40px); }
+
+/* ---------- boutons : relief, reflet, éclat ---------- */
+.v3btn { overflow: hidden; text-shadow: 0 2px 0 rgba(0,0,0,.22); transition: transform .08s, filter .15s; }
+.v3btn::after { content: ''; position: absolute; left: 8%; right: 8%; top: 3px; height: 42%; border-radius: 99px; background: linear-gradient(180deg, rgba(255,255,255,.38), rgba(255,255,255,0)); pointer-events: none; }
+.v3btn.red.big::before, .v3btn.gold::before { content: ''; position: absolute; top: -20%; bottom: -20%; width: 34%; left: -50%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.45), transparent); transform: skewX(-18deg); animation: shine 3.6s ease-in-out infinite; pointer-events: none; }
+@keyframes shine { 0%, 62% { left: -50%; } 100% { left: 140%; } }
+.v3btn:active:not(:disabled) { transform: scale(.95) translateY(1px); filter: brightness(.95); }
+.v3btn:focus-visible, button:focus-visible { outline: 3px solid #ffd36e; outline-offset: 2px; }
+.v3btn.grey { box-shadow: inset 0 -6px 0 rgba(0,0,0,.18), 0 0 0 4px #8a84a8; }
+
+/* ---------- panneaux en verre ---------- */
+.gf-card, .gfm, .ev5-box, .ev5-boss, .ev5-excl, .ev5-it, .d6-info > div, .d6-tr, .d6-mech, .gf-top > div, .gd-stats > div, .p3-card, .card-p {
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); box-shadow: var(--deep-shadow);
+}
+.gf-card, .ev5-boss, .ev5-excl, .d6-mech { background-image: var(--glass); border-color: var(--glass-b); }
+.rchip { box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 2px 6px rgba(0,0,0,.25); }
+
+/* ---------- fenêtres : apparition rapide, fond flouté ---------- */
+.modal-wrap { backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); animation: mIn .18s ease; }
+.modal { animation: pop6 .26s cubic-bezier(.2,1.35,.4,1); box-shadow: 0 20px 50px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.08) inset, 0 0 40px rgba(120,90,255,.25); background-image: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,0) 40%); }
+@keyframes pop6 { from { transform: translateY(14px) scale(.9); opacity: 0; } to { transform: none; opacity: 1; } }
+.modal-wrap.out, .modal-wrap.closing { animation: mOut .16s ease forwards; }
+@keyframes mOut { to { opacity: 0; } }
+.toast { animation: toast6 .22s cubic-bezier(.2,1.4,.4,1); box-shadow: 0 10px 24px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.2); }
+@keyframes toast6 { from { transform: translateY(-14px) scale(.92); opacity: 0; } }
+
+/* ---------- transitions d'écran : courtes et fluides ---------- */
+.enter-fade { animation: sFade6 .22s cubic-bezier(.2,.9,.3,1); }
+@keyframes sFade6 { from { opacity: 0; transform: translateY(10px) scale(.992); } to { opacity: 1; transform: none; } }
+/* apparition en cascade des cartes et listes */
+.pgrid > *, .igrid > *, .tm-grid > *, .d6-trs > *, .gf-ms > *, .ev5-shop > *, .quest { animation: rise6 .28s cubic-bezier(.2,.9,.3,1) both; }
+.pgrid > :nth-child(2), .igrid > :nth-child(2), .tm-grid > :nth-child(2) { animation-delay: .02s; } .pgrid > :nth-child(3), .igrid > :nth-child(3), .tm-grid > :nth-child(3) { animation-delay: .04s; }
+.pgrid > :nth-child(4), .igrid > :nth-child(4), .tm-grid > :nth-child(4) { animation-delay: .06s; } .pgrid > :nth-child(n+5), .igrid > :nth-child(n+5), .tm-grid > :nth-child(n+5) { animation-delay: .08s; }
+@keyframes rise6 { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+/* sélection d'un Zob dans l'équipe */
+.tmc.sel { animation: pick6 .24s cubic-bezier(.2,1.5,.4,1); }
+@keyframes pick6 { 0% { transform: scale(.9); } 100% { transform: scale(1); } }
+/* montée de niveau : éclat sur le portrait */
+.c3-spr.lvlup svg { animation: lvl6 .6s cubic-bezier(.2,1.5,.4,1); }
+@keyframes lvl6 { 0% { filter: brightness(2.2) drop-shadow(0 0 20px #ffd36e); transform: scale(1.08); } 100% { filter: none; transform: none; } }
+
+/* ---------- anciens écrans (v1) : même identité ---------- */
+.screen.page .topbar { background: linear-gradient(180deg, rgba(20,12,50,.85), rgba(20,12,50,.55)); backdrop-filter: blur(6px); box-shadow: 0 6px 16px rgba(0,0,0,.3); }
+.screen.page .card-p, .screen.page .ach, .screen.page .tnode { background-image: var(--glass); box-shadow: var(--deep-shadow); }
+
+/* ---------- animations réduites ---------- */
+html.reduce-motion *, html.reduce-motion *::before, html.reduce-motion *::after { animation-duration: .001s !important; animation-iteration-count: 1 !important; animation-delay: 0s !important; transition-duration: .05s !important; }
+html.reduce-motion .fx6-dust { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .fx6-dust { display: none; }
+  .v3btn.red.big::before, .v3btn.gold::before { animation: none; }
+  .enter-fade, .modal, .pgrid > *, .igrid > *, .tm-grid > * { animation-duration: .12s; }
+}
+/* Entraînement : titre et onglets lisibles sur téléphone */
+.train3 .tr-h { color: #fff; font-size: clamp(22px, 7vw, 32px); padding: 0 64px; white-space: nowrap; }
+.tr-tabs > * { min-width: 0; flex: 1 1 0; font-size: clamp(9px, 2.8vw, 12px) !important; padding-left: 4px !important; padding-right: 4px !important; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.train3 .v3scroll { padding-bottom: 110px; }
+
+/* petits écrans (iPhone SE, 375 px) : rien ne sort de l'écran */
+.d30-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(4px, 1.6vw, 8px); }
+.d30 { min-width: 0; }
+.d30 b { font-size: clamp(22px, 7.6vw, 34px); }
+.d30 em { font-size: clamp(8px, 2.4vw, 10px); }
+.h3-chest { min-width: 0; }
+.h3c-txt { min-width: 0; overflow: hidden; }
+.h3c-txt b { font-size: clamp(12px, 3.9vw, 16px); white-space: nowrap; }
+.h3c-txt span { font-size: clamp(11px, 3.5vw, 15px); white-space: nowrap; }
+.h3-chest { width: 44%; }
+.h3c-txt span { font-size: clamp(10px, 3.05vw, 15px); letter-spacing: -.02em; }
+
+</style>
   <link rel="manifest" href="manifest.json">
 </head>
 <body>
@@ -2809,6 +3013,7 @@ window.G = window.G || {};
     dotr: `<circle cx="12" cy="12" r="6" fill="#ff4d5e" stroke="${O}" stroke-width="1.6"/>`,
     dotb: `<circle cx="12" cy="12" r="6" fill="#4f8bff" stroke="${O}" stroke-width="1.6"/>`,
     nav_hatch: P('M12 2.5c3.8 0 7 6.3 7 11a7 7 0 01-14 0c0-4.7 3.2-11 7-11z', '#fff3d6') + L('M5.6 12.5l2.6 2 2.4-2.4 2.6 2.4 2.4-2.4 2.8 2', O, 1.6),
+    boot: P('M7 3h7v9l6 3.5c1.6.9 2 2.5 2 4V21H4v-3l1.4-1.6c.4-.5.6-1.1.6-1.7V3z', '#a86b33') + L('M7 7h7M4 18h18', O, 1.6),
     vibrate: P('M8 3h8v18H8z', '#dfe8ff') + L('M4.5 8v8M19.5 8v8M2 10v4M22 10v4', O, 1.6),
   };
 
@@ -3104,7 +3309,12 @@ window.G = window.G || {};
     const body = hsl(h, s, l), dark = hsl(h, s, l - 20), light = hsl(h, s - 5, l + 16);
     const gl = hsl(h + 8, s + 8, l + 6), glD = hsl(h + 8, s + 5, l - 14), glL = hsl(h + 8, s, l + 22);
     const OL = opt.silhouette ? '#05020a' : hsl(h, 45, 13);
-    const ex = lk.ex || [];
+    const GE = opt.gear || {};
+    // couches d'équipement : chaque emplacement remplace la partie correspondante du rendu
+    if (GE.tete && GE.tete.k === 'hat') lk = Object.assign({}, lk, { hat: GE.tete.v });
+    if (GE.cou && GE.cou.k === 'acc') lk = Object.assign({}, lk, { acc: GE.cou.v });
+    const ex = (lk.ex || []).slice();
+    if (GE.cou && GE.cou.k === 'cape') ex.push('cape');
     const has = (k) => ex.includes(k);
 
     const cx = 120, ballY = 218;
@@ -3171,6 +3381,10 @@ window.G = window.G || {};
       <rect x="${cx + lx - 7}" y="${ballY + ballR - 14}" width="14" height="${30 - ballR * 0.1 + 10}" rx="6"/>
       <ellipse cx="${cx - lx - 6}" cy="${Math.min(258, ballY + ballR + 22)}" rx="15" ry="8" fill="${lk.shiny ? '#8a5a00' : '#3a2a4a'}"/>
       <ellipse cx="${cx + lx + 6}" cy="${Math.min(258, ballY + ballR + 22)}" rx="15" ry="8" fill="${lk.shiny ? '#8a5a00' : '#3a2a4a'}"/></g>`;
+    // chaussures (pied gauche à l'écran / pied droit)
+    const footY = Math.min(258, ballY + ballR + 22);
+    if (GE.pg && !opt.silhouette) mid += shoe(GE.pg.v, cx - lx - 6, footY, OL, -1, u);
+    if (GE.pd && !opt.silhouette) mid += shoe(GE.pd.v, cx + lx + 6, footY, OL, 1, u);
     // pattes de crabe
     if (has('crab')) {
       let cl = '';
@@ -3217,7 +3431,7 @@ window.G = window.G || {};
     const shL = cx - sw / 2 + 5, shR = cx + sw / 2 - 5;
     const handL = [shL - 26, armY + 22], handR = [shR + 26, armY + 12];
     const arm = (x0, y0, x1, y1, qx, qy) => `<path d="M${x0} ${y0} Q ${qx} ${qy} ${x1} ${y1}" stroke="${OL}" stroke-width="15" fill="none" stroke-linecap="round"/><path d="M${x0} ${y0} Q ${qx} ${qy} ${x1} ${y1}" stroke="${body}" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="${x1}" cy="${y1}" r="8" fill="${light}" stroke="${OL}" stroke-width="3.5"/>`;
-    g += `<g class="arm-back">${arm(shL, armY, handL[0], handL[1], shL - 22, armY - 4)}</g>`;
+    g += `<g class="arm-back">${arm(shL, armY, handL[0], handL[1], shL - 22, armY - 4)}${GE.mg && !opt.silhouette ? `<g class="hand-l">${weapon2(GE.mg.v, handL[0], handL[1], u, OL, -1)}</g>` : ''}</g>`;
     if (lk.wpn === 'daggers') g += weapon('dagger', handL[0], handL[1], u, OL, -1);
     if (lk.wpn === 'claws') g += weapon('claw', handL[0], handL[1], u, OL, -1);
     // tige
@@ -3225,6 +3439,7 @@ window.G = window.G || {};
     g += `<rect x="${cx - sw / 2 + sw * 0.2}" y="${shaftTop + gry}" width="${sw * 0.12}" height="${Math.max(10, shaftBottom - shaftTop - gry - 30)}" rx="${sw * 0.06}" fill="#fff" opacity=".22"/>`;
     g += `<path d="M${cx + sw / 2 - 5} ${shaftTop + gry + 6} V ${shaftBottom - 14}" stroke="${light}" stroke-width="3" stroke-linecap="round" opacity=".55"/>`;
     if (lk.pat && !opt.silhouette) g += pattern(lk.pat, { cx, sw, shaftTop, shaftBottom, gry, armY, u, OL, dark, light, h, s, l });
+    if (lk.stageMark && !opt.silhouette) { const n = Math.min(4, lk.stageMark - 1); for (let i = 0; i < n; i++) g += `<path d="M${cx - 9 + i * 0} ${armY + 22 + i * 9} l 9 -6 l 9 6" stroke="${light}" stroke-width="3.2" fill="none" stroke-linecap="round" opacity=".9"/>`; }
     if (lk.spots) g += `<g fill="${dark}" opacity=".55"><ellipse cx="${cx + 8}" cy="${armY + 6}" rx="9" ry="6"/><ellipse cx="${cx - 10}" cy="${armY + 34}" rx="6" ry="5"/><ellipse cx="${cx + 12}" cy="${shaftBottom - 24}" rx="7" ry="4"/></g>`;
     if (has('cyber')) g += `<g stroke="#2d3a4a" stroke-width="2.5" fill="none" opacity=".8"><path d="M${cx - sw / 2 + 6} ${armY + 10} h ${sw - 12}"/><path d="M${cx - sw / 2 + 6} ${armY + 40} h ${sw - 12}"/><path d="M${cx} ${armY + 10} v 30"/></g><g fill="#9fb3c8" stroke="#2d3a4a" stroke-width="1.5"><circle cx="${cx - sw / 2 + 11}" cy="${armY + 25}" r="3"/><circle cx="${cx + sw / 2 - 11}" cy="${armY + 25}" r="3"/></g><circle cx="${cx}" cy="${armY + 60}" r="6" fill="#ff2e4d" class="blink"/>`;
     if (has('spikes')) { for (let i = 0; i < 4; i++) { const yy = gcy + gry + 10 + i * 22; g += `<path d="M${cx - sw / 2 + 2} ${yy} l -16 8 l 16 8 Z" fill="${hsl(h + 30, 70, 55)}" stroke="${OL}" stroke-width="3"/>`; } }
@@ -3246,13 +3461,16 @@ window.G = window.G || {};
     if (has('clown')) g += `<circle cx="${gcx}" cy="${eyeY + 12}" r="7" fill="#ff2a3d" stroke="${OL}" stroke-width="2.5"/><circle cx="${gcx - 2}" cy="${eyeY + 10}" r="2" fill="#fff"/>`;
     // bouche
     if (!opt.silhouette) g += mouth(lk.mouth || 'smile', gcx, mouthY, OL, grx);
+    if (GE.tete && GE.tete.k === 'glasses' && !opt.silhouette) g += glasses(GE.tete.v, gcx, eyeY, eDX, eR, OL);
+    if (GE.tete && GE.tete.k === 'earring' && !opt.silhouette) g += `<circle cx="${gcx - grx + 2}" cy="${gcy + gry * 0.35}" r="7" fill="none" stroke="#ffd23f" stroke-width="3.5"/><circle cx="${gcx - grx + 2}" cy="${gcy + gry * 0.35 + 7}" r="3" fill="#ff5fd0" stroke="${OL}" stroke-width="1.5"/>`;
     if (lk.acc === 'earring' && !opt.silhouette) g += `<circle cx="${gcx - grx + 2}" cy="${gcy + gry * 0.35}" r="7" fill="none" stroke="#ffd23f" stroke-width="3.5"/><circle cx="${gcx - grx + 2}" cy="${gcy + gry * 0.35 + 7}" r="2.5" fill="#fff6b0"/>`;
     if (lk.hat === 'ninja') g += `<path d="M${gcx - grx + 2} ${eyeY + 11} Q ${gcx} ${eyeY + 6} ${gcx + grx - 2} ${eyeY + 11} Q ${gcx + grx * 0.8} ${gcy + gry} ${gcx} ${gcy + gry + 2} Q ${gcx - grx * 0.8} ${gcy + gry} ${gcx - grx + 2} ${eyeY + 11} Z" fill="#1d1430" stroke="${OL}" stroke-width="3"/>`;
     // chapeau
-    g += hat(lk.hat, gcx, gcy, grx, gry, top, OL, u, body, dark, light);
+    g += hat2(lk.hat, gcx, gcy, grx, gry, top, OL, u, body, dark, light);
     // bras avant + arme
     g += `<g class="arm-front">${arm(shR, armY, handR[0], handR[1], shR + 24, armY - 10)}`;
-    if (lk.wpn && lk.wpn !== 'none' && !opt.silhouette) g += weapon(lk.wpn === 'daggers' ? 'dagger' : lk.wpn === 'claws' ? 'claw' : lk.wpn, handR[0], handR[1], u, OL, 1);
+    if (GE.md && !opt.silhouette) g += `<g class="hand-r">${weapon2(GE.md.v, handR[0], handR[1], u, OL, 1)}</g>`;
+    else if (lk.wpn && lk.wpn !== 'none' && !opt.silhouette) g += weapon(lk.wpn === 'daggers' ? 'dagger' : lk.wpn === 'claws' ? 'claw' : lk.wpn, handR[0], handR[1], u, OL, 1);
     g += `</g>`;
 
     mid += `<g class="lean" transform="rotate(${curve} ${cx} ${ballY - 10})">${g}</g>`;
@@ -3367,6 +3585,81 @@ window.G = window.G || {};
     }
   }
 
+
+  /* ---------- Illustration d'un objet seul (même dessin que sur le Zob) ---------- */
+  G.itemSVG = function (id) {
+    const I = G.ITEMS[id]; if (!I || !I.lk) return '';
+    const [k, v] = I.lk, u = 'it' + (++UID), OL = '#23153f';
+    const defs = `<defs><linearGradient id="${u}m" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#eef3f8"/><stop offset="1" stop-color="#8d9aab"/></linearGradient><linearGradient id="${u}o" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffe680"/><stop offset="1" stop-color="#e09a12"/></linearGradient></defs>`;
+    let body = '', vb = '0 0 100 100';
+    if (k === 'hat') { body = hat2(v, 50, 70, 30, 24, 46, OL, u, '#ffb3c8', '#c26a8a', '#ffe0ec'); vb = '0 -10 100 100'; }
+    else if (k === 'weapon') { body = weapon2(v, 50, 86, u, OL, 1); vb = '0 0 100 110'; }
+    else if (k === 'acc') { body = `<path d="M28 20 h44 v40 h-44 Z" fill="rgba(255,255,255,.08)"/>` + accessory(v, { cx: 50, sw: 44, gcy: 20, gry: 6, armY: 38, shaftBottom: 92, OL, h: 300, u }); vb = '10 10 80 80'; }
+    else if (k === 'cape') { body = `<path d="M36 20 Q 10 70 16 92 L 84 92 Q 90 70 64 20 Z" fill="#c0163f" stroke="${OL}" stroke-width="3.5"/><path d="M38 28 Q 50 36 62 28" stroke="#ffd23f" stroke-width="5" fill="none"/>`; }
+    else if (k === 'glasses') { body = glasses(v, 50, 50, 16, 9, OL); vb = '10 20 80 60'; }
+    else if (k === 'earring') { body = `<circle cx="50" cy="44" r="14" fill="none" stroke="#ffd23f" stroke-width="6"/><circle cx="50" cy="60" r="6" fill="#ff5fd0" stroke="${OL}" stroke-width="2.5"/>`; }
+    else if (k === 'shoe') { body = shoe(v, 50, 66, OL, 1, u); vb = '18 26 64 56'; }
+    return `<svg class="iart" viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${defs}${body}</svg>`;
+  };
+
+  /* ---------- Équipements supplémentaires (calques) ---------- */
+  function hat2(type, cx, cy, rx, ry, top, OL, u, body, dark, light) {
+    const S = `stroke="${OL}" stroke-width="3.5" stroke-linejoin="round"`;
+    switch (type) {
+      case 'slip': case 'slipneant': {
+        const c = type === 'slip' ? '#f4f6ff' : '#1b1240', b = type === 'slip' ? '#3b6dff' : '#b77bff';
+        return `<path d="M${cx - rx - 6} ${cy - ry * 0.35} Q ${cx - rx - 2} ${top - 18} ${cx} ${top - 20} Q ${cx + rx + 2} ${top - 18} ${cx + rx + 6} ${cy - ry * 0.35} L ${cx + rx * 0.45} ${cy - ry * 0.55} Q ${cx} ${top + 6} ${cx - rx * 0.45} ${cy - ry * 0.55} Z" fill="${c}" ${S}/><rect x="${cx - rx - 8}" y="${cy - ry * 0.45}" width="${rx * 2 + 16}" height="9" rx="4" fill="${b}" ${S}/>` + (type === 'slipneant' ? [[-0.4, -0.95], [0.3, -1.1], [0.05, -0.8]].map(([a, bb]) => `<circle cx="${cx + rx * a}" cy="${cy + ry * bb}" r="2.4" fill="#fff6b0"/>`).join('') : `<circle cx="${cx + rx * 0.3}" cy="${top - 6}" r="4" fill="#ff6b9d"/>`);
+      }
+      case 'unicorn': return `<path d="M${cx - 8} ${top + 4} L ${cx + 6} ${top - 50} L ${cx + 10} ${top + 4} Z" fill="#fff3a0" ${S}/><path d="M${cx - 4} ${top - 8} l 12 -6 M${cx - 1} ${top - 22} l 10 -5 M${cx + 2} ${top - 36} l 7 -4" stroke="#e0a012" stroke-width="2.5"/>`;
+      default: return hat(type, cx, cy, rx, ry, top, OL, u, body, dark, light);
+    }
+  }
+  function weapon2(type, x, y, u, OL, dir) {
+    const S = `stroke="${OL}" stroke-width="3" stroke-linejoin="round"`;
+    switch (type) {
+      case 'bracelet': return `<ellipse cx="${x}" cy="${y - 6}" rx="11" ry="5" fill="none" stroke="${OL}" stroke-width="7"/><ellipse cx="${x}" cy="${y - 6}" rx="11" ry="5" fill="none" stroke="#ffc233" stroke-width="4"/>`;
+      case 'ring': return `<circle cx="${x}" cy="${y}" r="6" fill="none" stroke="#ffc233" stroke-width="4"/><path class="orb" d="M${x} ${y - 16} l 6 7 l -6 7 l -6 -7 Z" fill="#ff4d7a" ${S}/>`;
+      case 'spray': return `<g transform="translate(${x} ${y - 8}) rotate(${dir > 0 ? 12 : -12})"><rect x="-8" y="-26" width="16" height="34" rx="5" fill="#ff5a1f" ${S}/><rect x="-5" y="-34" width="10" height="9" rx="2" fill="#dfe8ff" ${S}/><path d="M-4 -14 h 8" stroke="#ffe066" stroke-width="3"/></g>`;
+      case 'dumbbell': return `<g transform="translate(${x} ${y})"><rect x="-22" y="-4" width="44" height="8" rx="3" fill="#a9b8cc" ${S}/><rect x="-28" y="-12" width="10" height="24" rx="3" fill="#ff6fa8" ${S}/><rect x="18" y="-12" width="10" height="24" rx="3" fill="#ff6fa8" ${S}/></g>`;
+      case 'spikyshield': return `<g transform="translate(${x + 6 * dir} ${y + 2})"><circle r="22" fill="#5a2a6e" ${S}/>${Array.from({ length: 10 }, (_, i) => { const a = i * Math.PI / 5; return `<path d="M${Math.cos(a) * 20} ${Math.sin(a) * 20} L ${Math.cos(a) * 32} ${Math.sin(a) * 32}" stroke="#1d1430" stroke-width="4" stroke-linecap="round"/>`; }).join('')}<circle r="8" fill="#b77bff" ${S}/></g>`;
+      case 'hourglass': return `<g transform="translate(${x} ${y - 14})"><path d="M-12 -18 h 24 M-12 18 h 24" stroke="#8a5a2b" stroke-width="6" stroke-linecap="round"/><path d="M-9 -16 Q 0 0 -9 16 H 9 Q 0 0 9 -16 Z" fill="#dff6ff" ${S}/><path d="M-5 13 Q 0 4 5 13 Z" fill="#ffc233"/></g>`;
+      case 'pill': return `<g transform="translate(${x} ${y - 10}) rotate(${dir > 0 ? -35 : 35})"><rect x="-9" y="-22" width="18" height="44" rx="9" fill="#4f8bff" ${S}/><path d="M-9 0 h 18 v 13 a 9 9 0 0 1 -18 0 Z" fill="#fff"/><rect x="-9" y="-22" width="18" height="44" rx="9" fill="none" ${S}/></g>`;
+      case 'dentures': return `<g transform="translate(${x} ${y - 8})"><path d="M-18 -4 Q 0 -18 18 -4 Q 0 4 -18 -4 Z" fill="#ff7fa3" ${S}/><path d="M-18 2 Q 0 16 18 2 Q 0 -6 -18 2 Z" fill="#ff7fa3" ${S}/>${[-10, -4, 2, 8].map(dx => `<rect x="${dx}" y="-7" width="5" height="6" rx="1" fill="#fff"/>`).join('')}</g>`;
+      case 'woodsword': return weapon('sword', x, y, u, OL, dir).replace(/url\(#\w+m\)/, '#c98b4f');
+      case 'goldsword': return weapon('sword', x, y, u, OL, dir).replace(/url\(#\w+m\)/, `url(#${u}o)`);
+      case 'woodshield': return `<g transform="translate(${x + 6 * dir} ${y + 4})"><circle r="22" fill="#a86b33" ${S}/><circle r="22" fill="none" stroke="#6b4310" stroke-width="3" stroke-dasharray="4 6"/><circle r="6" fill="#a9b8cc" ${S}/></g>`;
+      case 'royalshield': return weapon('shield', x, y, u, OL, dir).replace(/url\(#\w+m\)/, `url(#${u}o)`).replace('#2f6bff', '#c0163f');
+      default: return weapon(type, x, y, u, OL, dir);
+    }
+  }
+  function glasses(type, cx, y, dx, r, OL) {
+    const xL = cx - dx, xR = cx + dx;
+    switch (type) {
+      case 'sun': return `<path d="M${xL - r - 6} ${y - 6} L ${xR + r + 6} ${y - 6} L ${xR + r + 3} ${y + 4} Q ${xR} ${y + 11} ${xR - r + 1} ${y + 4} L ${cx + 3} ${y - 1} L ${cx - 3} ${y - 1} L ${xL + r - 1} ${y + 4} Q ${xL} ${y + 11} ${xL - r - 3} ${y + 4} Z" fill="#14101f" stroke="${OL}" stroke-width="2"/><path d="M${xL - r} ${y - 3} l 7 0 M${xR - r} ${y - 3} l 7 0" stroke="#7ad0ff" stroke-width="2.5" stroke-linecap="round"/>`;
+      case 'round': return `<g fill="rgba(200,240,255,.25)" stroke="#2b2b3b" stroke-width="3.2"><circle cx="${xL}" cy="${y}" r="${r + 4}"/><circle cx="${xR}" cy="${y}" r="${r + 4}"/></g><path d="M${xL + r + 4} ${y} L ${xR - r - 4} ${y}" stroke="#2b2b3b" stroke-width="3"/>`;
+      case 'monocle': return `<circle cx="${xR}" cy="${y}" r="${r + 4}" fill="rgba(255,240,180,.2)" stroke="#e8b800" stroke-width="3"/><path d="M${xR + r + 3} ${y + 3} q 6 18 -4 34" stroke="#e8b800" stroke-width="1.8" fill="none"/>`;
+      case 'visor': return `<rect x="${xL - r - 6}" y="${y - 7}" width="${(dx + r + 6) * 2}" height="14" rx="7" fill="#1a1020" stroke="${OL}" stroke-width="2.5"/><rect class="scan" x="${xL - r - 2}" y="${y - 3}" width="${(dx + r + 2) * 2}" height="6" rx="3" fill="#3dffd0"/>`;
+      default: return '';
+    }
+  }
+  function shoe(type, x, y, OL, dir, u) {
+    const S = `stroke="${OL}" stroke-width="3" stroke-linejoin="round"`;
+    const base = (fill, h = 12) => `<path d="M${x - 15} ${y + 5} Q ${x - 17} ${y - h} ${x - 4} ${y - h} L ${x + 4} ${y - h} Q ${x + 10} ${y - 4} ${x + 17} ${y - 2} Q ${x + 20} ${y + 6} ${x + 12} ${y + 7} L ${x - 13} ${y + 7} Z" fill="${fill}" ${S} transform="${dir < 0 ? `translate(${2 * x} 0) scale(-1 1)` : ''}"/>`;
+    switch (type) {
+      case 'sock': return `<rect x="${x - 9}" y="${y - 26}" width="18" height="24" rx="5" fill="#f4f6ff" ${S}/><path d="M${x - 9} ${y - 20} h 18 M${x - 9} ${y - 14} h 18" stroke="#ff4d7a" stroke-width="3"/>` + base('#f4f6ff', 8);
+      case 'sneaker': return base('#3dffd0') + `<path d="M${x - 14} ${y + 5} h 28" stroke="#fff" stroke-width="3"/><circle cx="${x}" cy="${y - 6}" r="2.5" fill="#ff4d7a"/>`;
+      case 'boot': return `<rect x="${x - 10}" y="${y - 24}" width="20" height="22" rx="4" fill="#7a4a24" ${S}/>` + base('#7a4a24') + `<path d="M${x - 14} ${y + 5} h 28" stroke="#3b2414" stroke-width="3"/>`;
+      case 'sandal': return `<path d="M${x - 16} ${y + 6} h 32" stroke="${OL}" stroke-width="7" stroke-linecap="round"/><path d="M${x - 16} ${y + 6} h 32" stroke="#ffc93c" stroke-width="4" stroke-linecap="round"/><path d="M${x - 6} ${y + 4} l 6 -9 l 6 9" stroke="#ff6a3d" stroke-width="3.5" fill="none" stroke-linecap="round"/>`;
+      case 'skate': return base('#ff6fa8') + `<path d="M${x - 14} ${y + 11} h 28" stroke="${OL}" stroke-width="3"/><circle cx="${x - 9}" cy="${y + 14}" r="3.5" fill="#ffe066" ${S}/><circle cx="${x + 9}" cy="${y + 14}" r="3.5" fill="#ffe066" ${S}/>`;
+      case 'slipper': return base('#ffb3d1', 10) + `<ellipse cx="${x + dir * 4}" cy="${y - 10}" rx="4" ry="9" fill="#ffb3d1" ${S} transform="rotate(${-dir * 20} ${x + dir * 4} ${y - 10})"/><circle cx="${x + dir * 6}" cy="${y - 2}" r="2" fill="${OL}"/>`;
+      case 'cowboyboot': return `<path d="M${x - 10} ${y - 26} h 20 l -2 22 h -16 Z" fill="#a86b33" ${S}/>` + base('#a86b33') + `<path d="M${x - 6} ${y - 18} q 6 6 12 0" stroke="#ffc233" stroke-width="2.5" fill="none"/><circle cx="${x - dir * 15}" cy="${y + 4}" r="3" fill="#dfe8ff" ${S}/>`;
+      case 'winged': case 'wingedgold': { const c = type === 'winged' ? '#fff' : '#ffd36e'; return base(type === 'winged' ? '#4fc3ff' : '#ffc93c') + `<path d="M${x - dir * 8} ${y - 8} q ${-dir * 14} -16 ${-dir * 22} -8 q ${dir * 8} 2 ${dir * 6} 6 q ${-dir * 10} -2 ${-dir * 14} 4 q ${dir * 8} 0 ${dir * 30} -2 Z" fill="${c}" ${S}/>`; }
+      case 'armored': return `<rect x="${x - 11}" y="${y - 24}" width="22" height="22" rx="3" fill="url(#${u}m)" ${S}/>` + base(`url(#${u}m)`) + `<path d="M${x - 11} ${y - 16} h 22 M${x - 11} ${y - 9} h 22" stroke="${OL}" stroke-width="2"/>`;
+      case 'void': return base('#1b1240', 10) + `<circle cx="${x - 4}" cy="${y - 2}" r="1.8" fill="#fff6b0"/><circle cx="${x + 6}" cy="${y + 2}" r="1.4" fill="#b77bff"/>`;
+      default: return base('#3a2a4a');
+    }
+  }
+
   function hat(type, cx, cy, rx, ry, top, OL, u, body, dark, light) {
     const S = `stroke="${OL}" stroke-width="3.5" stroke-linejoin="round"`;
     switch (type) {
@@ -3430,8 +3723,11 @@ window.G = window.G || {};
   /* Rendu d'une forme à partir de l'espèce */
   G.speciesSVG = function (sid, stage, opt = {}) {
     const sp = G.SPECIES[sid];
-    const lk = G.lookFor(sid, stage, opt.shiny, opt.boss);
+    let lk = G.lookFor(sid, stage, opt.shiny, opt.boss);
+    // skin de base neutre : aucun objet porté par défaut (les boss gardent leur tenue)
+    if (!opt.boss && G.neutralLook) lk = G.neutralLook(lk);
     const ce = !opt.boss && !opt.silhouette && G.S && G.S.coll && G.S.coll[sid];
+    if (ce && opt.plain !== true && opt.gear === undefined && G.gearLook) opt = Object.assign({}, opt, { gear: G.gearLook(ce) });
     if (ce && opt.plain !== true) {
       if (stage === ce.stage) {
         const ev = opt.evo || ce.evo || 1;
@@ -3439,13 +3735,13 @@ window.G = window.G || {};
         lk.ex = (lk.ex || []).slice();
         if (ev >= 4 && !lk.ex.includes('aura')) lk.ex.push('aura');
         if (ev >= 5 && !lk.ex.includes('stars')) lk.ex.push('stars');
-        if (ev >= 2 && !lk.acc) lk.acc = 'medal';
+        if (ev >= 2) lk.stageMark = ev;
         if (ce.sf && G.SECRET_FORMS[sid] && opt.sf !== false) Object.assign(lk, G.SECRET_FORMS[sid].lk);
       }
       if (opt.asc === undefined) opt = Object.assign({}, opt, { asc: ce.asc || 0 });
     }
     if (opt.cos === undefined && !opt.boss && !opt.silhouette && G.S && G.S.coll[sid]) opt = Object.assign({}, opt, { cos: G.S.coll[sid].cos });
-    if (opt.cos) { if (opt.cos.hat) lk.hat = opt.cos.hat; if (opt.cos.dye !== undefined && opt.cos.dye !== null && !lk.shiny) { lk.h = (lk.h + opt.cos.dye) % 360; if (lk.s < 30) lk.s = 60; } }
+    if (opt.cos) { if (opt.cos.hat && !(opt.gear && opt.gear.tete)) lk.hat = opt.cos.hat; if (opt.cos.dye !== undefined && opt.cos.dye !== null && !lk.shiny) { lk.h = (lk.h + opt.cos.dye) % 360; if (lk.s < 30) lk.s = 60; } }
     return G.creatureSVG(lk, Object.assign({ rar: sp && !opt.boss ? sp.r : null }, opt));
   };
 
@@ -3898,7 +4194,7 @@ window.G = window.G || {};
   function bossBar(u) {
     const bb = G.$('#bossBar'); if (!bb) return;
     const p = Math.max(0, u.hp / u.maxhp);
-    bb.innerHTML = `<div class="bb-name"><x-i class=ic-crown></x-i> ${G.esc(u.name)} <span>Phase ${u.phase + 1}/3</span></div><div class="bb-bar"><i style="width:${p * 100}%"></i><b style="width:${Math.min(100, u.shield / u.maxhp * 100)}%"></b><s style="left:66%"></s><s style="left:33%"></s><em>${Math.max(0, Math.ceil(u.hp))} / ${u.maxhp}</em></div>${B.timeLimit ? `<div class="bb-score"><x-i class=ic-burst></x-i> Dégâts : <b>${G.fmt(B.bossDmg)}</b> (${Math.min(100, Math.floor(B.bossDmg / u.maxhp * 100))}%) · <x-i class=ic-clock></x-i> ${B.bossTurns || 0}/${B.timeLimit}</div>` : ''}`;
+    bb.innerHTML = `<div class="bb-name"><x-i class=ic-crown></x-i> ${G.esc(u.name)} <span>${u.noPhase ? 'Rage x' + (1 + G.DB6.rageK * (u.rage || 0)).toFixed(2).replace('.', ',') : 'Phase ' + (u.phase + 1) + '/3'}</span></div><div class="bb-bar"><i style="width:${p * 100}%"></i><b style="width:${Math.min(100, u.shield / u.maxhp * 100)}%"></b><s style="left:66%"></s><s style="left:33%"></s><em>${Math.max(0, Math.ceil(u.hp))} / ${u.maxhp}</em></div>${B.timeLimit || u.noPhase ? `<div class="bb-score"><x-i class=ic-burst></x-i> Dégâts : <b>${G.fmt(B.bossDmg)}</b> (${Math.min(100, Math.floor(B.bossDmg / u.maxhp * 100))}%) · ${B.timeLimit ? `<x-i class=ic-clock></x-i> ${B.bossTurns || 0}/${B.timeLimit}` : ''}</div>` : ''}`;
     bb.className = 'boss-bar ph' + u.phase;
   }
   function refreshAll() { B.units.forEach(refresh); }
@@ -3997,13 +4293,14 @@ window.G = window.G || {};
     for (const [k, d0] of dots) {
       await G.sleep(160);
       let d = d0;
-      if (u.isBoss) d *= 0.3;
+      // contre un boss, les effets en % des PV sont plafonnés par l'attaque de celui qui les a posés
+      if (u.isBoss) { const S0 = u.st[k] || {}, cf = { brule: 0.6, irrite: 0.25 * (S0.stacks || 1), saigne: 0.2 * (S0.stacks || 1) }[k]; d = S0.src ? Math.min(d * 0.3, S0.src * cf) : d * 0.3; }
       if (u.mech === 'armor' && !u.st.faible) d *= 0.25;
       if (u.mech === 'resist') d *= 0.35;
       hurt(u, Math.max(1, Math.round(d)), null, { dot: k });
       if (!u.alive) { await G.sleep(300); return; }
     }
-    if (B.turn > 70) {
+    if (B.turn > 70 && !u.isBoss) {
       const k = 0.05 * Math.ceil((B.turn - 70) / 12);
       if (B.turn === 71 || (B.turn - 71) % 12 === 0) log('<x-i class=ic-mask></x-i> <b>LES CRAMPES ARRIVENT !</b> Le combat dure trop, tout le monde fatigue...');
       hurt(u, Math.max(1, Math.round(u.maxhp * k)), null, { dot: 'brule' });
@@ -4157,6 +4454,7 @@ window.G = window.G || {};
       return null;
     };
     // soins prioritaires
+    if (u.altSkills) { const ask = u.skills[((u.mturn || 1) - 1) % u.skills.length]; return { sk: ask, target: pickTarget(ask) }; }
     const res = avail.find(s => s.revive) ; if (res && dead.length) return { sk: res, target: dead[0] };
     if (hurtFr.length) {
       const hz = avail.find(s => s.heal && s.t === 'aa'); if (hz && hurtFr.length >= 2) return { sk: hz, target: null };
@@ -4301,7 +4599,7 @@ window.G = window.G || {};
     if (u.f.rageLow && pct(u) < 0.5) atk *= 1 + u.f.rageLow;
     if (u.f.berserk) atk *= 1 + u.f.berserk * Math.floor((1 - pct(u)) * 10);
     if (sk.defScale) atk = u.atk * 0.45 + u.def * 0.85;
-    const def = t.def * (t.st.faible ? 0.65 : 1) * (t.st.defup ? 1.4 : 1) * (1 - (sk.pierce || 0));
+    const def = t.def * (t.st.faible ? 0.65 : 1) * (t.st.defup ? 1.4 : 1) * (1 - (sk.pierce || 0)) * (1 - Math.min(0.5, u.f.pen || 0));
     let dmg = (sk.p || 1) * (sk.pw || 1) * 1.75 * atk * atk / (atk + def);
     const el = sk.el || u.type; let tag = '';
     const tm = G.typeMult(el, t.type);
@@ -4314,6 +4612,7 @@ window.G = window.G || {};
     if (u.side === 'A' && (t.isBoss || t.isElite)) dmg *= 1 + G.runBonus(G.RUN, 'bossDmg');
     if (G.RUN && G.RUN.weather) dmg *= G.weatherMul(G.RUN.weather, el);
     if (u.f.dmgUp) dmg *= 1 + u.f.dmgUp;
+    if (u.rage) dmg *= 1 + (sk.rageX ? G.DB6.rageKB : G.DB6.rageK) * u.rage;
     if (u.side === 'A' && B.skMul) dmg *= B.skMul;
     if (u.f.execBonus && pct(t) < 0.3) dmg *= 1 + u.f.execBonus;
     if (t.mech === 'resist' && tag !== 'super') dmg *= 0.35;
@@ -4331,6 +4630,7 @@ window.G = window.G || {};
     vfxHit(u, t, sk, crit, col);
     dmg *= 0.92 + Math.random() * 0.16;
     if (t.st.blinde) dmg *= 0.6;
+    if (t.f.dmgRed) dmg *= 1 - Math.min(0.4, t.f.dmgRed);
     dmg = Math.max(1, Math.round(dmg));
     const dealt = hurt(t, dmg, u, { crit, tag, col });
     if (u.side === 'A') { G.stat('damage', dealt); if (crit) { G.stat('crits'); gainEnergy(5); } if (G.RUN) G.RUN.stats.damage += dealt; }
@@ -4348,8 +4648,8 @@ window.G = window.G || {};
     }
     // statuts
     if (t.alive) {
-      if (sk.st && t.side !== u.side) sk.st.forEach(([id, tu, ch, stk]) => applyStatus(t, id, tu, ch, stk));
-      if (u.f.burnOnHit && Math.random() < u.f.burnOnHit) applyStatus(t, 'brule', 2, 1);
+      if (sk.st && t.side !== u.side) sk.st.forEach(([id, tu, ch, stk]) => { applyStatus(t, id, tu, ch, stk); if (t.st[id]) t.st[id].src = Math.max(t.st[id].src || 0, u.atk); });
+      if (u.f.burnOnHit && Math.random() < u.f.burnOnHit) { applyStatus(t, 'brule', 2, 1); if (t.st.brule) t.st.brule.src = Math.max(t.st.brule.src || 0, u.atk); }
       if (u.f.stunOnHit && Math.random() < u.f.stunOnHit) applyStatus(t, 'mou', 1, 1);
     }
     if (u.f.echo && !B.inEcho && t.alive && u.alive && Math.random() < u.f.echo) {
@@ -4375,7 +4675,7 @@ window.G = window.G || {};
     const spr = t.el.querySelector('.u-sprite');
     spr.classList.remove('hit'); void spr.offsetWidth; spr.classList.add('hit');
     expr(t, 'hurt', 600);
-    if (t.isBoss && t.hp > 0) { const np = pct(t) < 0.33 ? 2 : pct(t) < 0.66 ? 1 : 0; if (np > t.phase) { t.phase = np; B.phasePending = t; } }
+    if (t.isBoss && t.hp > 0 && !t.noPhase) { const np = pct(t) < 0.33 ? 2 : pct(t) < 0.66 ? 1 : 0; if (np > t.phase) { t.phase = np; B.phasePending = t; } }
     if (t.hp <= 0) die(t, src);
     refresh(t);
     if (B.phasePending && !B.phaseBusy) bossPhase();
@@ -5571,7 +5871,7 @@ window.G = window.G || {};
         <div class="logo" id="logo"><span class="l1">CHIBRE</span><span class="l2">QUEST</span><span class="l3">Les Donjons du Zob Éternel</span></div>
         <div class="ts-heroes">${show.map((s, i) => `<div class="tsh" style="--i:${i}">${G.speciesSVG(s, i === 0 ? 1 : 0)}</div>`).join('')}</div>
         <button class="btn big primary pulse" id="tsPlay">► JOUER</button>
-        <div class="ts-foot">Un RPG 100% absurde · v5.0</div>
+        <div class="ts-foot">Un RPG 100% absurde · v6.0</div>
       </div></div>`);
     G.setScreen(scr, 'fade');
     let taps = 0;
@@ -5777,7 +6077,7 @@ window.G = window.G || {};
       const maxSt = G.maxStage(sid);
       const xpPct = e.lvl >= G.lvlCap(e) ? 100 : Math.round(e.xp / G.xpNeed(e.lvl) * 100);
       const ecx = G.evoCheck(sid);
-      const evoBlock = `<div class="dt-evo"><div><b>Stade ${G.ROMAN[e.evo || 1]} / VIII</b> · Ascension ★${e.asc || 0}<br><small class="muted">${ecx.max ? 'Stade maximum atteint' + (G.SECRET_FORMS[sid] && !e.sf ? ' — une forme secrète existe...' : '') : 'Prochain stade : ' + ecx.checks.map(c => (c.ok ? '✓ ' : '✗ ') + c.n).join(' · ')}</small></div>
+      const evoBlock = `<div class="dt-evo"><div><b>Stade ${G.ROMAN[e.evo || 1]} / V</b> · Ascension ★${e.asc || 0}<br><small class="muted">${ecx.max ? 'Stade maximum atteint' + (G.SECRET_FORMS[sid] && !e.sf ? ' — une forme secrète existe...' : '') : 'Prochain stade : ' + ecx.checks.map(c => (c.ok ? '✓ ' : '✗ ') + c.n).join(' · ')}</small></div>
           <button class="btn ${ecx.ok ? 'primary pulse' : ''}" id="dtEvo">${ecx.max ? 'Voir' : ecx.ok ? 'ÉVOLUER !' : 'Détails'}</button></div>`;
       d.innerHTML = `<button class="btn-icon dt-close">✕</button>
         <div class="dt-head">
@@ -5817,7 +6117,7 @@ window.G = window.G || {};
       };
       G.$('#dtCos', d).onclick = () => G.cosPicker(sid, draw);
       G.$('#dtEq', d).onclick = () => G.itemPicker(sid, draw);
-      const un = G.$('#dtUneq', d); if (un) un.onclick = () => { G.unequip(sid, G.ITEMS[it.id].slot); G.sfx('click'); draw(); };
+      const un = G.$('#dtUneq', d); if (un) un.onclick = () => { G.unequipItem(it.iid); G.sfx('click'); draw(); };
       const ev = G.$('#dtEvo', d); if (ev) ev.onclick = () => G.evolveModal(sid, draw);
     };
     draw();
@@ -6810,6 +7110,8 @@ window.G = window.G || {};
     const el = G.h(`<div class="screen v3 ${cls}">${inner}${nav ? G.navHTML(nav) : ''}</div>`);
     G.setScreen(el, 'fade'); if (nav) G.bindNav(el); G._tickEl = el;
     G.$$('[data-close]', el).forEach(b => b.onclick = () => { G.sfx('click'); (b._back || G.home)(); });
+    const bm = G.$('#btnMis', el); if (bm) bm.onclick = () => { G.sfx('click'); G.missionsScreen(); };
+    const bd = G.$('#btnDex', el); if (bd) bd.onclick = () => { G.sfx('click'); G.dex3(); };
     return el;
   };
   G.closeBtn = (cls = '') => `<button class="v3close ${cls}" data-close>✕</button>`;
@@ -6849,7 +7151,7 @@ window.G = window.G || {};
       <div class="h3-stage"><div class="h3-plinth"></div><div class="h3-lead" id="hLead">${lead ? G.speciesSVG(lead, G.S.coll[lead].stage) : ''}</div></div>
       <div class="h3-row">
         <button class="h3-mini" id="hEv"><div class="h3m-spr">${G.speciesSVG(ev.boss, 0, { boss: true })}</div><b>BOSS MENSUEL</b><small>Stade ${ev.stage}</small></button>
-        <button class="h3-mini" id="hDB"><div class="h3m-spr">${G.speciesSVG('db_' + db.id, 0, { boss: true })}</div><b>BOSS DU JOUR</b><small>${G.S.dboss.chances}/${G.DB_CHANCES} chances</small></button>
+        <button class="h3-mini" id="hDB"><div class="h3m-spr">${G.speciesSVG('db_' + db.id, 0, { boss: true })}</div><b>BOSS · PALIER ${G.S.dboss.tier}</b><small>${G.TYPES[db.t].ico} ${G.S.dboss.chances}/${G.DB_CHANCES} essais</small></button>
         <button class="h3-chest" id="hChest"><div class="chest3 ${G.chestElapsed() >= G.CHEST_MAX ? 'full' : ''}"><i></i></div><div class="h3c-txt"><b>NIV ${G.chestLv()}</b><span id="chestT">00:00:00</span></div><small><x-i class=ic-gem></x-i> 100</small></button>
       </div>
       <div class="h3-btns">
@@ -6867,18 +7169,17 @@ window.G = window.G || {};
     // popups d'arrivée
     setTimeout(async () => {
       if (!G.$('.home3') || G.$('.modal-wrap')) return;
-      if (G.S.dboss.pending) { const r = G.dbClaimPending(); if (r) await dbResultPopup(r); }
+      if (G.dbState().pending) { const r = G.dbClaimPending(); if (r) await dbResultPopup(r); }
       if (G.S.ev.chestPending) await evChestPopup();
       if (G.dailyAvailable() && !G.dailyShownThisSession) { G.dailyShownThisSession = true; G.daily30Screen(); }
     }, 500);
   };
   G.hub = G.home;
   async function dbResultPopup(r) {
-    const B = G.DAILY_BOSSES.find(x => x.id === r.boss) || G.dailyBoss();
     G.sfx('rare');
-    await G.choose('<x-i class=ic-chart></x-i> Résultats du Boss du jour', `<div class="center"><div class="ev-spr">${G.speciesSVG('db_' + B.id, 0, { boss: true })}</div><b>${esc(B.n)}</b>
-      ${r.lines.map(l => `<p>${G.DB_DIFF[l.diff].n} : <b>${Math.round(l.pct * 100)}%</b> ${'<x-i class=ic-medal></x-i>'.repeat(l.tier) || '—'}</p>`).join('')}
-      <div class="rw-mats">${G.rewardChips(r.total)}</div>${r.items.map(i => G.itemRow(i)).join('')}</div>`, ['Récupérer']);
+    await G.choose('<x-i class=ic-chart></x-i> Boss quotidien : bilan d\'hier', `<div class="center"><div class="ev-spr">${G.speciesSVG('db_couillo', 0, { boss: true })}</div><b>Palier ${r.tier}</b>
+      <p>Dégâts cumulés : <b>${Math.floor(r.pct * 1000) / 10} %</b> · ${r.n}</p>
+      <div class="rw-mats">${G.rewardChips(r.res)}</div>${r.items.map(i => G.itemRow(i)).join('')}</div>`, ['Récupérer']);
     G.updatePills();
   }
   async function evChestPopup() {
@@ -7069,9 +7370,9 @@ window.G = window.G || {};
   };
 
   G.gearPicker = function (sid, slot, done) {
-    const list = G.S.inv.filter(i => G.ITEMS[i.id].slot === slot).sort((a, b) => G.RARITY[G.ITEMS[b.id].r].ord - G.RARITY[G.ITEMS[a.id].r].ord || (b.lv || 0) - (a.lv || 0));
+    const list = G.S.inv.filter(i => G.ITEMS[i.id].slot === G.slotType(slot)).sort((a, b) => G.RARITY[G.ITEMS[b.id].r].ord - G.RARITY[G.ITEMS[a.id].r].ord || (b.lv || 0) - (a.lv || 0));
     G.choose(`${G.SLOTS[slot].ico} Équiper : ${G.SLOTS[slot].n}`, list.length ? `<div class="igrid sm">${list.map(it => G.itemCard(it)).join('')}</div><p class="muted center small">Touche un objet pour l'équiper.</p>` : `<p class="center muted">Aucun objet « ${G.SLOTS[slot].n} » dans ton sac. Ouvre le coffre, bats des boss et fais des donjons !</p>`, ['Annuler'], (box, close) => {
-      G.$$('.icard', box).forEach(c => c.onclick = () => { G.equip(sid, +c.dataset.iid); G.sfx('coin'); close(); done(); });
+      G.$$('.icard', box).forEach(c => c.onclick = () => { G.equip(sid, +c.dataset.iid, slot); G.sfx('coin'); close(); done(); });
     });
   };
 
@@ -7245,7 +7546,7 @@ window.G = window.G || {};
         G.$$('.pcard', box).forEach(c => c.onclick = () => { G.equip(c.dataset.sid, iid); G.sfx('coin'); close(); again(); });
       });
     };
-    const un = G.$('#iiUn', el); if (un) un.onclick = () => { G.unequip(own, I.slot); G.sfx('click'); again(); };
+    const un = G.$('#iiUn', el); if (un) un.onclick = () => { G.unequipItem(iid); G.sfx('click'); again(); };
     const rc = G.$('#iiRec', el); if (rc) rc.onclick = async () => {
       const v = ({ C: 3, R: 8, E: 20, L: 50, M: 120 }[I.r]) * (1 + lv); const ore = 50 * (1 + lv);
       const i = await G.choose('<x-i class=ic-recycle></x-i> Recycler ?', `<p class="center">Recycler <b>${esc(I.n)}</b> contre <x-i class=ic-poil></x-i> ${v} et <x-i class=ic-ore></x-i> ${ore} ?</p>`, ['Recycler', 'Annuler']);
@@ -7267,12 +7568,12 @@ window.G = window.G || {};
           <div class="sh-icons">${(o.eggs || []).slice(0, 2).map(egg).join('')}<span class="sh-gem">${G.resIco(Object.keys(o.give)[o.eggs ? 1 : 0] || Object.keys(o.give)[0])}</span></div>
           <div class="sh-in"><div class="sh-ribbon">${left > 0 ? left + ' disponible' + (left > 1 ? 's' : '') : 'ÉPUISÉ'}</div><h3><x-i class=ic-sparkle></x-i> ${o.n} <x-i class=ic-sparkle></x-i></h3><p>${esc(o.sub)}</p></div>
           <button class="sh-price" data-o="${o.id}" ${left <= 0 ? 'disabled' : ''}>${o.was ? `<s>${G.resIco(curK)} ${o.was}</s>` : ''}<b>${G.resIco(curK)} ${G.fmt(o.cost[curK])}</b></button></div>`; }).join('')}
-        <div class="sh-more"><button class="v3btn blue" id="shGacha"><x-i class=ic-dice></x-i> Ancien Distributeur</button><button class="v3btn dark" id="shWard"><x-i class=ic-hat></x-i> Garde-robe</button></div>
+        <div class="sh-more"><button class="v3btn blue" id="shGacha"><x-i class=ic-egg></x-i> Éclosion d'œufs</button><button class="v3btn dark" id="shWard"><x-i class=ic-hat></x-i> Garde-robe</button></div>
         <div style="height:30px"></div>
       </div>`, 'shop');
     corners(el);
     G.tick(() => { const t = G.$('#shT'); if (t) t.textContent = G.hms(G.nextMidnight() - Date.now()); });
-    G.$('#shGacha', el).onclick = () => G.gachaScreen();
+    G.$('#shGacha', el).onclick = () => G.hatchScreen();
     G.$('#shWard', el).onclick = () => G.wardrobeScreen();
     G.$$('[data-o]', el).forEach(b => b.onclick = async () => {
       const o = G.SHOP.find(x => x.id === b.dataset.o);
@@ -7407,7 +7708,7 @@ window.G = window.G || {};
     G.$('#ltX', m).onclick = close;
     G.$$('[data-pick]', m).forEach(b => b.onclick = () => { const k = b.dataset.pick; pick(k === 'last' ? G.S.lastTeam : G.S.teams[+k].sids); close(); });
     G.$$('[data-del]', m).forEach(b => b.onclick = () => { G.S.teams.splice(+b.dataset.del, 1); G.save(); close(); loadTeams(cur, pick); });
-    G.$$('[data-ren]', m).forEach(b => b.onclick = () => { const n = prompt('Nom de l\'équipe :', G.S.teams[+b.dataset.ren].name); if (n) { G.S.teams[+b.dataset.ren].name = n.slice(0, 20); G.save(); close(); loadTeams(cur, pick); } });
+    G.$$('[data-ren]', m).forEach(b => b.onclick = () => { const i0 = +b.dataset.ren; G.askText('Nom de l\'équipe', G.S.teams[i0].name).then(n => { if (n) { G.S.teams[i0].name = n.slice(0, 20); G.save(); } close(); loadTeams(cur, pick); }); });
     G.$('#ltSave', m).onclick = () => { if (!cur.length) return; if (G.S.teams.length >= 6) { G.toast('6 équipes maximum.'); return; } G.S.teams.push({ name: ['Boss', 'Équipe', 'Rush', 'Tank', 'Farm', 'Fun'][G.S.teams.length], sids: cur.slice() }); G.save(); close(); loadTeams(cur, pick); };
   }
 
@@ -7623,7 +7924,7 @@ window.G = window.G || {};
   /* ================== RÉCOMPENSE QUOTIDIENNE (30 jours) ================== */
   G.daily30Screen = function () {
     const c = G.S.daily.count || 0, avail = G.dailyAvailable(), base = Math.floor((avail ? c : c - 1) / 30) * 30;
-    const el = G.page('d30', `<h1 class="d30-h">CADEAU DU JOUR</h1><p class="d30-s">Série : ${G.S.daily.streak} jour(s) <x-i class=ic-fire></x-i></p>
+    const el = G.page('d30s', `<h1 class="d30-h">CADEAU DU JOUR</h1><p class="d30-s">Série : ${G.S.daily.streak} jour(s) <x-i class=ic-fire></x-i></p>
       <div class="d30-grid">${G.DAILY30.map((r, i) => { const n = base + i, got = n < c, today = avail && n === c; const k = Object.keys(r)[0]; return `<button class="d30 ${got ? 'got' : ''} ${today ? 'today' : ''}" data-i="${i}"><span>${G.resIco(k)}</span><em>${G.fmtK(r[k])}</em>${got ? '<b>✓</b>' : ''}<i>${i + 1}</i></button>`; }).join('')}</div>
       ${G.closeBtn()}`, null);
     back(el);
@@ -7669,7 +7970,7 @@ window.G = window.G || {};
   const LB = {
     floor: { n: 'Classement des étages', ico: '<x-i class=ic-crown></x-i>', col: 'ÉTAGE', me: () => (G.S.stats.floorsCleared || 0) + 1, base: 40 },
     score: { n: 'Meilleur score', ico: '<x-i class=ic-trophy></x-i>', col: 'SCORE', me: () => G.S.stats.bestScore || 0, base: 30000 },
-    dboss: { n: 'Boss du jour', ico: null, boss: () => 'db_' + G.dailyBoss().id, col: 'DÉGÂTS', me: () => { const d = G.S.dboss; return Math.max(0, ...Object.values(d.best || {}).map(b => b.dmg)); }, base: 20000 },
+    dboss: { n: 'Boss quotidien', ico: null, boss: () => 'db_couillo', col: 'PALIER', me: () => (G.dbState().tier || 1), base: 12 },
     event: { n: 'Boss mensuel', ico: null, boss: () => G.S.ev.boss, col: 'STADE', me: () => (G.S.ev.stage || 1) - 1, base: 18 },
     hard: { n: 'Mode Raideur', ico: '<x-i class=ic-dice></x-i>', col: 'RAIDEUR', me: () => G.S.maxAsc || 0, base: 8 },
     dmg: { n: 'Dégâts totaux', ico: '<x-i class=ic-fire></x-i>', col: 'DÉGÂTS', me: () => G.S.stats.damage || 0, base: 900000 },
@@ -7684,8 +7985,8 @@ window.G = window.G || {};
       <div class="v3scroll lb-list">${all.map((r, i) => `<div class="lb-r ${r.me ? 'me' : ''}"><b>#${i + 1}</b><div class="lb-av">${r.s && G.SPECIES[r.s] ? G.speciesSVG(r.s, 0, { plain: true }) : ''}</div><span>${esc(r.n)}</span><em>${G.fmtK(r.v)}</em></div>`).join('')}<p class="v3hint light">Classement local : tes records contre les légendes de Slipland. Recalculé chaque jour.</p><div style="height:120px"></div></div>${G.closeBtn()}`, null);
     back(el);
     G.$('#lbCat', el).onclick = () => {
-      const m = G.h(`<div class="modal-wrap sheet-wrap"><div class="lbsheet"><div class="lbs-top"><div class="lbs-me">${G.speciesSVG(G.S.team[0], G.S.coll[G.S.team[0]].stage)}<div><b>Slipland</b><small>${esc(G.S.name)}</small></div></div><div class="lbs-glob"><x-i class=ic-planet></x-i> Local</div></div><small class="lbs-c">Catégorie</small>
-        <div class="lbs-list">${Object.entries(LB).map(([k, c]) => `<button class="lbs ${k === lbCat ? 'on' : ''}" data-k="${k}"><span class="lbs-ico">${c.boss ? G.speciesSVG(c.boss(), 0, { boss: true }) : c.ico}</span><b>${c.n}</b>${k === 'event' ? '<em><x-i class=ic-trophy></x-i> Prix</em>' : ''}${k === lbCat ? '<i>✓</i>' : ''}</button>`).join('')}</div><p class="lbs-note">LES CLASSEMENTS SE RECALCULENT CHAQUE JOUR.</p></div></div>`);
+      const m = G.h(`<div class="modal-wrap sheet-wrap"><div class="lbsheet"><div class="lbs-top"><div class="lbs-me">${(() => { const ld = G.S.team.find(x => G.S.coll[x]) || Object.keys(G.S.coll)[0]; return ld ? G.speciesSVG(ld, G.S.coll[ld].stage) : ''; })()}<div><b>Slipland</b><small>${esc(G.S.name)}</small></div></div><div class="lbs-glob"><x-i class=ic-planet></x-i> Local</div></div><small class="lbs-c">Catégorie</small>
+        <div class="lbs-list">${Object.entries(LB).map(([k, c]) => `<button class="lbs ${k === lbCat ? 'on' : ''}" data-k="${k}"><span class="lbs-ico">${c.boss && (G.BOSSES[c.boss()] || G.SPECIES[c.boss()]) ? G.speciesSVG(c.boss(), 0, { boss: true }) : (c.ico || G.icon('trophy'))}</span><b>${c.n}</b>${k === 'event' ? '<em><x-i class=ic-trophy></x-i> Prix</em>' : ''}${k === lbCat ? '<i>✓</i>' : ''}</button>`).join('')}</div><p class="lbs-note">LES CLASSEMENTS SE RECALCULENT CHAQUE JOUR.</p></div></div>`);
       G.$('#modals').appendChild(m);
       m.onclick = (e) => { if (e.target === m) { m.classList.add('out'); setTimeout(() => m.remove(), 200); } };
       G.$$('.lbs', m).forEach(b => b.onclick = () => { lbCat = b.dataset.k; m.remove(); G.leaderScreen(); });
@@ -7724,14 +8025,14 @@ window.G = window.G || {};
     }
     const el = G.page('dex3 ' + tab, `<h1 class="dx-h">DEX</h1><div class="dx-tabs">${[['pets', 'ZOBS'], ['items', 'OBJETS'], ['bosses', 'BOSS']].map(([k, n]) => `<button class="${k === tab ? 'on' : ''}" data-t="${k}">${n}</button>`).join('')}</div>
       ${tab === 'pets' ? `<div class="dx-sub">${[['base', 'BASE'], ['forms', '<x-i class=ic-planet></x-i> FORMES'], ['asc', 'ASCENSION']].map(([k, n]) => `<button class="${k === sub ? 'on' : ''}" data-s="${k}">${n}</button>`).join('')}</div>` : ''}
-      <div class="v3scroll"><div class="${tab === 'bosses' ? 'dxb-grid' : 'dx-grid'}">${grid}</div><p class="v3hint">${Object.keys(G.S.coll).length}/${G.SPECIES_LIST.length} espèces · <button class="linkb" id="dxOld">Bitedex détaillé & paliers</button></p><div style="height:120px"></div></div>${G.closeBtn()}`, null);
+      <div class="v3scroll"><div class="${tab === 'bosses' ? 'dxb-grid' : 'dx-grid'}">${grid}</div><p class="v3hint">${Object.keys(G.S.coll).length}/${G.SPECIES_LIST.length} espèces</p><div style="height:120px"></div></div>${G.closeBtn()}`, null);
     back(el);
     G.$$('.dx-tabs button', el).forEach(b => b.onclick = () => G.dex3(b.dataset.t));
     G.$$('.dx-sub button', el).forEach(b => b.onclick = () => G.dex3('pets', b.dataset.s));
     G.$$('.dx[data-sid]', el).forEach(b => b.onclick = () => G.creatureDetail(b.dataset.sid, () => G.dex3(tab, sub)));
     G.$$('.dx[data-it]', el).forEach(b => b.onclick = () => { const I = G.ITEMS[b.dataset.it]; G.alert(I.ico + ' ' + I.n, G.itemRow(b.dataset.it) + `<p class="center muted small">Emplacement : ${G.SLOTS[I.slot].n}${G.ITEM_SRC[b.dataset.it] ? ' · ' + esc(G.ITEM_SRC[b.dataset.it]) : ''}</p>`); });
     G.$$('.dxb', el).forEach(b => b.onclick = () => { const B = G.BOSSES[b.dataset.b]; G.alert('<x-i class=ic-skull></x-i> ' + B.n, `<div class="center"><div class="ev-spr">${G.speciesSVG(b.dataset.b, 0, { boss: true })}</div><p>${G.TYPES[B.t].ico} ${G.TYPES[B.t].n}</p><p class="dt-quote">« ${esc(B.intro)} »</p>${B.mech ? `<p><x-i class=ic-gear></x-i> ${esc(G.DAILY_BOSSES.find(x => 'db_' + x.id === b.dataset.b).md)}</p>` : ''}</div>`); });
-    G.$('#dxOld', el).onclick = () => G.dexScreen();
+    const dxo = G.$('#dxOld', el); if (dxo) dxo.onclick = () => G.dex3();
   };
 
   /* ================== PARAMÈTRES ================== */
@@ -7749,7 +8050,7 @@ window.G = window.G || {};
       ${row('sName', '@', 'Changer de pseudo')}${row('sAva', '<x-i class=ic-screen></x-i>', 'Changer d\'avatar')}
       <small class="set-sec">GÉNÉRAL</small>
       ${row('sSound', '<x-i class=ic-music></x-i>', 'Sons & vibrations', `<em class="st-v">${st.sound ? 'ON' : 'OFF'} / ${st.vibe ? 'ON' : 'OFF'}</em>`)}
-      ${row('sGfx', '<x-i class=ic-screen></x-i>', 'Graphismes', `<em class="st-v">${st.fx ? 'Effets élevés' : 'Effets réduits'}</em>`)}
+      ${row('sGfx', '<x-i class=ic-screen></x-i>', 'Graphismes', `<em class="st-v">${st.fx ? 'Effets élevés' : 'Effets réduits'}</em>`)}${row('sMotion', '<x-i class=ic-fast></x-i>', 'Animations', `<em class="st-v">${st.reduce ? 'Réduites' : 'Normales'}</em>`)}
       ${row('sSpeed', '<x-i class=ic-fast></x-i>', 'Vitesse de combat', `<em class="st-v">x${G.speedMul}</em>`)}
       ${row('sLang', '<x-i class=ic-planet></x-i>', 'Langue', '<em class="st-v">Français</em>')}
       ${row('sInstall', '<x-i class=ic-screen></x-i>', 'Installer sur l\'écran d\'accueil', `<em class="st-v">${G.isStandalone && G.isStandalone() ? 'Installé ✓' : ''}</em>`)}
@@ -7761,10 +8062,11 @@ window.G = window.G || {};
     back(el);
     const on = (id, fn) => { G.$('#' + id, el).onclick = () => { G.sfx('click'); fn(); }; };
     on('sAcc', () => G.alert('<x-i class=ic-person></x-i> Profil', `<div class="center"><div class="ev-spr">${lead ? G.speciesSVG(lead, G.S.coll[lead].stage) : ''}</div><h2>${esc(G.S.name)}</h2><p>Espèces : ${Object.keys(G.S.coll).length} · Étages franchis : ${G.S.stats.floorsCleared || 0} · Record : ${G.fmt(G.S.stats.bestScore || 0)}</p><p>Victoires : ${G.S.stats.wins || 0} · Boss : ${G.S.stats.bosses || 0}</p></div>`));
-    on('sName', () => { const n = prompt('Nouveau pseudo :', G.S.name); if (n && n.trim()) { G.S.name = n.trim().slice(0, 20); G.save(); G.settings3(); } });
+    on('sName', async () => { const n = await G.askText('Nouveau pseudo', G.S.name); if (n && n.trim()) { G.S.name = n.trim().slice(0, 20); G.save(); G.settings3(); } });
     on('sAva', () => G.choose('<x-i class=ic-screen></x-i> Choisis ton avatar', `<div class="pgrid sm">${G.sortedOwned().map(s => G.petCard(s)).join('')}</div>`, ['Annuler'], (box, close) => { G.$$('.pcard', box).forEach(c => c.onclick = () => { G.S.avatar = c.dataset.sid; G.S.avatarHome = c.dataset.sid; G.save(); close(); G.settings3(); }); }));
     on('sSound', async () => { const i = await G.choose('<x-i class=ic-music></x-i> Sons & vibrations', '', [`Sons : ${st.sound ? 'ON' : 'OFF'}`, `Vibrations : ${st.vibe ? 'ON' : 'OFF'}`, 'Fermer']); if (i === 0) st.sound = st.sound ? 0 : 1; if (i === 1) st.vibe = st.vibe ? 0 : 1; G.save(); G.settings3(); });
     on('sGfx', () => { st.fx = st.fx ? 0 : 1; document.documentElement.classList.toggle('lowfx', !st.fx); G.save(); G.settings3(); });
+    on('sMotion', () => { st.reduce = st.reduce ? 0 : 1; document.documentElement.classList.toggle('reduce-motion', !!st.reduce); G.save(); G.settings3(); G.toast(st.reduce ? 'Animations réduites' : 'Animations normales'); });
     on('sSpeed', () => { const sp = [1, 2, 3]; G.speedMul = sp[(sp.indexOf(G.speedMul) + 1) % 3]; st.speed = G.speedMul; G.save(); G.settings3(); });
     on('sLang', () => G.toast('<x-i class=ic-flag></x-i><x-i class=ic-flag></x-i> Seul le français est disponible. Le zob est universel.'));
     on('sInstall', () => G.installApp());
@@ -8240,11 +8542,13 @@ window.G.dailyPopup = function () { return Promise.resolve(window.G.daily30Scree
       });
     };
     G.$('#iiEq', el).onclick = () => {
+      // depuis l'écran d'équipement d'un Zob : on équipe directement sur l'emplacement choisi
+      if (sidCtx && G.equipTarget && G.equipTarget.sid === sidCtx) { G.equip(sidCtx, iid); G.sfx('coin'); (backFn || again)(); return; }
       G.choose('Équiper sur qui ?', `<div class="pgrid sm">${G.sortedOwned().map(s => { const c = G.compareGear(s, iid); return G.petCard(s).replace('<div class="pc-bot">', `<div class="pc-delta ${c.dBP >= 0 ? 'up' : 'down'}">${c.dBP >= 0 ? '▲' : '▼'}${G.fmtK(Math.abs(c.dBP))}</div><div class="pc-bot">`); }).join('')}</div>`, ['Annuler'], (box, close) => {
         G.$$('.pcard', box).forEach(c => c.onclick = () => { G.equip(c.dataset.sid, iid); G.sfx('coin'); close(); again(); });
       });
     };
-    const un = G.$('#iiUn', el); if (un) un.onclick = () => { G.unequip(own, I.slot); G.sfx('click'); again(); };
+    const un = G.$('#iiUn', el); if (un) un.onclick = () => { G.unequipItem(iid); G.sfx('click'); again(); };
     const rc = G.$('#iiRec', el); if (rc) rc.onclick = async () => {
       const v = G.recycleValue(it);
       const i = await G.choose('<x-i class=ic-recycle></x-i> Recycler ?', `<p class="center">Recycler <b>${esc(I.n)}</b> contre :</p><div class="rw-mats">${G.rewardChips(Object.fromEntries(Object.entries(v).map(([k, x]) => [k, Math.round(x)])))}</div>`, ['Recycler', 'Annuler']);
@@ -8266,7 +8570,8 @@ window.G.dailyPopup = function () { return Promise.resolve(window.G.daily30Scree
 
   /* ---------- sélecteur d'équipement avec écart de puissance ---------- */
   G.gearPicker = function (sid, slot, done) {
-    const list = G.S.inv.filter(i => G.ITEMS[i.id].slot === slot).map(it => ({ it, d: G.compareGear(sid, it.iid).dBP })).sort((a, b) => b.d - a.d);
+    G.equipTarget = { sid, pos: slot };
+    const list = G.S.inv.filter(i => G.ITEMS[i.id].slot === G.slotType(slot)).map(it => ({ it, d: G.compareGear(sid, it.iid, slot).dBP })).sort((a, b) => b.d - a.d);
     G.choose(`${G.SLOTS[slot].ico} Équiper : ${G.SLOTS[slot].n}`, list.length ? `<p class="muted center small">Triés par gain de puissance. ▲ = meilleur que l'actuel.</p><div class="igrid sm">${list.map(x => G.itemCard(x.it, { delta: x.d })).join('')}</div>` : `<p class="center muted">Aucun objet « ${G.SLOTS[slot].n} ». Fais le Donjon d'Équipement ou ouvre le coffre !</p>`, ['Annuler'], (box, close) => {
       G.$$('.icard', box).forEach(c => c.onclick = () => { close(); G.itemInfo(+c.dataset.iid, done, sid); });
     });
@@ -8546,7 +8851,7 @@ window.G.dailyPopup = function () { return Promise.resolve(window.G.daily30Scree
   // élément dominant du bloc de 10 niveaux (rotation) : à contrer avec le bon élément
   G.gouffreTheme = (n) => G.TYPE_ORDER[Math.floor((n - 1) / 10) % 5];
   G.gouffreKind = (n) => n % G.GOUFFRE.majorEvery === 0 ? 'major' : n % G.GOUFFRE.bossEvery === 0 ? 'boss' : n % G.GOUFFRE.eliteEvery === 0 ? 'elite' : 'normal';
-  const BOSS_POOL = () => Object.keys(G.BOSSES).filter(k => !k.startsWith('db_') && G.BOSSES[k].sk);
+  const BOSS_POOL = () => Object.keys(G.BOSSES).filter(k => k !== 'db_couillo' && G.BOSSES[k].sk);
   function scaleUnit(u, k) { if (k === 1) return u; u.maxhp = Math.round(u.maxhp * k); u.hp = u.maxhp; u.atk = Math.round(u.atk * Math.pow(k, 0.8)); u.def = Math.round(u.def * Math.pow(k, 0.6)); return u; }
   G.gouffreFoes = function (n) {
     const rng = G.seeded(G.hash('gouffre' + n));
@@ -8559,6 +8864,7 @@ window.G.dailyPopup = function () { return Promise.resolve(window.G.daily30Scree
     if (kind === 'boss' || kind === 'major') {
       const bp = BOSS_POOL(); const bid = bp[Math.floor(n / C.bossEvery) % bp.length];
       const b = G.makeEnemy(bid, lvl + (kind === 'major' ? 3 : 1), { boss: true });
+      if (G.BOSSES[bid].mech) b.mech = G.BOSSES[bid].mech;
       b.type = theme; b.maxhp = Math.round(b.maxhp * 1.3); b.hp = b.maxhp; if (kind === 'major') { b.maxhp = Math.round(b.maxhp * 1.6); b.hp = b.maxhp; b.atk = Math.round(b.atk * 1.15); b.name = 'Gardien ' + b.name; }
       foes.push(scaleUnit(b, k));
       const adds = Math.min(3, Math.floor(n / 30) + (kind === 'major' ? 1 : 0));
@@ -8612,9 +8918,9 @@ window.G.dailyPopup = function () { return Promise.resolve(window.G.daily30Scree
   /* ================== ÉVÉNEMENTS TEMPORAIRES (données) ================== */
   // Un événement dure 7 jours ; ils tournent automatiquement. Pour en ajouter un, il suffit d'ajouter une entrée.
   G.EVENTS_CAL = [
-    { id: 'eclipse', n: 'Éclipse du Gland', t: 'COSMIQUE', boss: 'debandade', excl: 'zoblunaire', d: 'Le ciel s\'assombrit. Les zobs de Métal sont renforcés et un zob lunaire attend son dresseur.' },
+    { id: 'eclipse', n: 'Éclipse du Gland', t: 'COSMIQUE', boss: 'debandade', excl: 'zobeclipse', d: 'Le ciel s\'assombrit. Les zobs de Métal sont renforcés et un zob lunaire attend son dresseur.' },
     { id: 'braise', n: 'Festival de la Braise', t: 'CHAUD', boss: 'priapos', excl: 'braisouille', d: 'Les volcans du Slip entrent en fête. Les zobs de Feu sont à l\'honneur.' },
-    { id: 'maree', n: 'Grande Marée Molle', t: 'FROID', boss: 'reinemorpion', excl: 'zoblunaire', d: 'La marée monte sur les Caleçons Humides. Les zobs d\'Eau se déchaînent.' },
+    { id: 'maree', n: 'Grande Marée Molle', t: 'FROID', boss: 'reinemorpion', excl: 'zobeclipse', d: 'La marée monte sur les Caleçons Humides. Les zobs d\'Eau se déchaînent.' },
     { id: 'mue', n: 'La Grande Mue', t: 'POILU', boss: 'prepuceancestral', excl: 'braisouille', d: 'Saison de la mue : les poils repoussent plus forts que jamais.' },
   ];
   G.EVT_TRIES = 3;
@@ -8641,12 +8947,12 @@ window.G.dailyPopup = function () { return Promise.resolve(window.G.daily30Scree
 
   /* Créatures exclusives d'événement (absentes des œufs) */
   const EV_SPECIES = [
-    { id: 'zoblunaire', n: 'Zob Lunaire', c: 'MAGE', t: 'COSMIQUE', f: 'COSMIC', r: 'L', b: [4], event: 1, secret: 'Exclusif à un événement temporaire',
+    { id: 'zobeclipse', n: 'Zob Éclipsé', c: 'MAGE', t: 'COSMIQUE', f: 'COSMIC', r: 'L', b: [4], event: 1, secret: 'Exclusif à un événement temporaire',
       lk: { h: 230, s: 30, l: 80, len: 1.1, eyes: 'star', mouth: 'smile', hat: 'halo', wpn: 'wand', ex: ['stars', 'aura'] },
       sk: ['etincelle', 'foudre', 'laser'], ps: 'assomme', pers: 'Rêveur cosmique',
       d: 'Il n\'apparaît que pendant les éclipses et les grandes marées. Personne ne sait d\'où il vient. Lui non plus.',
       q: ['La lune me parle.', 'Éclipse totale !', 'Je brille dans le noir.'], v: 'La nuit est à nous.',
-      evo: [{ n: 'Zob Lunaire Plein', lk: { len: 1.25, hat: 'crown' } }, { n: 'Zob Éclipse', lk: { h: 260, l: 55, ex: ['stars', 'aura', 'wings'] } }] },
+      evo: [{ n: 'Zob Éclipsé Total', lk: { len: 1.25, hat: 'crown' } }, { n: 'Zob Éclipse', lk: { h: 260, l: 55, ex: ['stars', 'aura', 'wings'] } }] },
     { id: 'braisouille', n: 'Braisouille', c: 'BERSERKER', t: 'CHAUD', f: 'VELU', r: 'E', b: [3], event: 1, secret: 'Exclusif à un événement temporaire',
       lk: { h: 18, s: 95, l: 55, w: 1.2, eyes: 'angry', mouth: 'fangs', hat: 'horns', wpn: 'none', ex: ['flames'] },
       sk: ['claque', 'rage', 'saignee'], ps: 'brulant', pers: 'Fêtard incandescent',
@@ -8705,6 +9011,382 @@ window.G.dailyPopup = function () { return Promise.resolve(window.G.daily30Scree
       S.v5 = 1;
     }
     G.gouffreState(); G.evtState();
+  };
+})(window.G);
+
+</script>
+  <script>
+/* =========================================================
+   SLIPLAND V6 — Équipement à 6 emplacements visibles sur les Zobs
+   Cou, Tête, Main gauche, Main droite, Pied gauche, Pied droit.
+   Chaque objet a un type (tete, cou, main, pied), une apparence (lk) dessinée
+   en calque sur le Zob, des statistiques et parfois un effet spécial.
+   ========================================================= */
+(function (G) {
+  'use strict';
+  const I = (n) => G.icon(n);
+
+  /* ---------- emplacements et types ---------- */
+  G.SLOTS = {
+    tete: { n: 'Tête', ico: I('hat'), type: 'tete' },
+    cou:  { n: 'Cou', ico: I('ring'), type: 'cou' },
+    mg:   { n: 'Main gauche', ico: I('sword'), type: 'main' },
+    md:   { n: 'Main droite', ico: I('shield'), type: 'main' },
+    pg:   { n: 'Pied gauche', ico: I('boot'), type: 'pied' },
+    pd:   { n: 'Pied droit', ico: I('boot'), type: 'pied' },
+  };
+  G.SLOT_ORDER = ['tete', 'cou', 'mg', 'md', 'pg', 'pd'];
+  G.ITYPE = {
+    tete: { n: 'Tête', ico: I('hat'), pos: ['tete'] },
+    cou:  { n: 'Cou', ico: I('ring'), pos: ['cou'] },
+    main: { n: 'Main', ico: I('sword'), pos: ['mg', 'md'] },
+    pied: { n: 'Pied', ico: I('boot'), pos: ['pg', 'pd'] },
+  };
+  // compatibilité : les écrans existants lisent G.SLOTS[I.slot] avec le type de l'objet
+  Object.keys(G.ITYPE).forEach(k => { if (!G.SLOTS[k]) Object.defineProperty(G.SLOTS, k, { value: G.ITYPE[k], enumerable: false }); });
+
+  /* ---------- objets existants : nouveau type et apparence ---------- */
+  const RE = {
+    slip:       ['tete', ['hat', 'slip']],        chaussette: ['pied', ['shoe', 'sock']],
+    gourmette:  ['main', ['weapon', 'bracelet']], bonnet:     ['tete', ['hat', 'beanie']],
+    baskets:    ['pied', ['shoe', 'sneaker']],    pommade:    ['main', ['weapon', 'flask']],
+    piercing:   ['tete', ['earring', 'gold']],    string:     ['cou', ['acc', 'scarf']],
+    noeudpap:   ['cou', ['acc', 'bowtie']],       spray:      ['main', ['weapon', 'spray']],
+    haltere:    ['main', ['weapon', 'dumbbell']], armure:     ['cou', ['acc', 'collar']],
+    dentier:    ['main', ['weapon', 'dentures']], oursin:     ['main', ['weapon', 'spikyshield']],
+    sablier:    ['main', ['weapon', 'hourglass']], marteau:   ['main', ['weapon', 'hammer']],
+    capesuper:  ['cou', ['cape', 'red']],         couronne:   ['tete', ['hat', 'crown']],
+    pilule:     ['main', ['weapon', 'pill']],     excalibite: ['main', ['weapon', 'goldsword']],
+    aureole:    ['tete', ['hat', 'halo']],        slipneant:  ['tete', ['hat', 'slipneant']],
+    cornezob:   ['tete', ['hat', 'unicorn']],     echarpemor: ['cou', ['acc', 'scarf']],
+    capotetit:  ['main', ['weapon', 'shield']],   bagueraid:  ['main', ['weapon', 'ring']],
+    casqueviki: ['tete', ['hat', 'viking']],      lanterne:   ['tete', ['hat', 'hardhat']],
+    talisman:   ['cou', ['acc', 'necklace']],     monocle:    ['tete', ['glasses', 'monocle']],
+    chemisette: ['cou', ['acc', 'flowerlei']],    lunsoleil:  ['tete', ['glasses', 'sun']],
+    collierdent:['cou', ['acc', 'chain']],        toque:      ['tete', ['hat', 'chef']],
+  };
+  // nouveaux objets : chaque emplacement a des choix dans chaque rareté
+  Object.assign(G.ITEMS, {
+    // tête
+    casque:      { n: 'Casque Cabossé', r: 'C', ico: I('hat'), d: 'Il a pris des coups pour toi.', m: { def: 0.12 } },
+    bandeau:     { n: 'Bandeau de Sueur', r: 'C', ico: I('hat'), d: 'Pour courir sans transpirer des yeux.', m: { spd: 0.06, atk: 0.04 } },
+    lunrondes:   { n: 'Lunettes Rondes', r: 'C', ico: I('glasses'), d: 'On voit mieux où taper.', m: { crit: 0.05 }, f: { dodge: 0.03 } },
+    pirate:      { n: 'Tricorne de Corsaire', r: 'R', ico: I('hat'), d: 'À l\'abordage des points faibles.', m: { crit: 0.1 }, f: { critDmg: 0.2 } },
+    cowboy:      { n: 'Chapeau de Cow-Zob', r: 'R', ico: I('hat'), d: 'Dégaine plus vite que son ombre.', m: { atk: 0.1, spd: 0.05 } },
+    sorcier:     { n: 'Chapeau de Mage Mou', r: 'E', ico: I('hat'), d: 'Les soins et les sorts gagnent en puissance.', m: { atk: 0.15 }, f: { healBoost: 0.2 } },
+    visiere:     { n: 'Visière Tactique', r: 'E', ico: I('glasses'), d: 'Repère les failles de l\'armure.', m: { crit: 0.06 }, f: { pen: 0.2 } },
+    // cou
+    cravate:     { n: 'Cravate du Lundi', r: 'C', ico: I('ring'), d: 'Sérieux et résistant.', m: { def: 0.08, hp: 0.04 } },
+    collier:     { n: 'Collier Clouté', r: 'C', ico: I('ring'), d: 'Un peu punk.', m: { hp: 0.08 } },
+    medaille:    { n: 'Médaille du Courage', r: 'R', ico: I('medal'), d: 'Décernée pour bravoure en slip.', m: { hp: 0.1 }, f: { regen: 0.02 } },
+    chaineor:    { n: 'Chaîne en Or Massif', r: 'R', ico: I('ring'), d: 'Lourde, donc elle tape fort.', m: { atk: 0.12 } },
+    // mains
+    epeebois:    { n: 'Épée en Bois', r: 'C', ico: I('sword'), d: 'Ça pique quand même.', m: { atk: 0.1 } },
+    bouclierbois:{ n: 'Bouclier en Bois', r: 'C', ico: I('shield'), d: 'Absorbe une partie des coups.', m: { def: 0.1 }, f: { dmgRed: 0.04 } },
+    dague:       { n: 'Dague Rouillée', r: 'C', ico: I('dagger'), d: 'Petite, rapide, critique.', m: { crit: 0.08, atk: 0.04 } },
+    fiole:       { n: 'Fiole de Jus Tiède', r: 'C', ico: I('flask'), d: 'Une gorgée de temps en temps.', f: { regen: 0.03 } },
+    micro:       { n: 'Micro de Karaoké', r: 'C', ico: I('music'), d: 'Motive toute l\'équipe.', f: { auraAtk: 0.03 } },
+    baguette:    { n: 'Baguette Magique', r: 'R', ico: I('sparkle'), d: 'Renforce les soins et les boucliers.', m: { atk: 0.06 }, f: { healBoost: 0.2 } },
+    baton:       { n: 'Bâton de Druide', r: 'R', ico: I('tree'), d: 'Un soigneur ne sort jamais sans.', m: { hp: 0.08 }, f: { healBoost: 0.15 } },
+    hache:       { n: 'Hache de Bûcheron', r: 'R', ico: I('axe'), d: 'Fend les armures.', m: { atk: 0.14 }, f: { pen: 0.08 } },
+    guitare:     { n: 'Guitare Électrique', r: 'R', ico: I('music'), d: 'Le solo galvanise les alliés.', m: { spd: 0.04 }, f: { auraAtk: 0.05 } },
+    grimoire:    { n: 'Grimoire Interdit', r: 'E', ico: I('book'), d: 'Recharge plus vite les compétences.', m: { atk: 0.08 }, f: { cdr: 1 } },
+    trident:     { n: 'Trident des Abysses', r: 'E', ico: I('wave'), d: 'Perce la défense.', m: { atk: 0.18 }, f: { pen: 0.12 } },
+    griffes:     { n: 'Griffes d\'Acier', r: 'E', ico: I('dagger'), d: 'Coups critiques dévastateurs.', m: { crit: 0.12 }, f: { critDmg: 0.25 } },
+    eclair:      { n: 'Sceptre de Foudre', r: 'L', ico: I('bolt'), d: 'Chaque coup peut étourdir.', m: { atk: 0.25 }, f: { stunOnHit: 0.1 } },
+    bouclieroyal:{ n: 'Bouclier Royal', r: 'L', ico: I('shield'), d: 'Le meilleur ami d\'un tank.', m: { def: 0.3 }, f: { dmgRed: 0.12, startShield: 0.1 } },
+    // pieds
+    bottes:      { n: 'Bottes de Pluie', r: 'C', ico: I('shirt'), d: 'Les pieds au sec, la défense en hausse.', m: { def: 0.08, hp: 0.04 } },
+    tongs:       { n: 'Tongs de Plage', r: 'C', ico: I('shirt'), d: 'Flip, flop, esquive.', m: { spd: 0.03 }, f: { dodge: 0.05 } },
+    patins:      { n: 'Patins à Roulettes', r: 'R', ico: I('shirt'), d: 'Part en tête du combat.', m: { spd: 0.12 }, f: { first: 0.2 } },
+    chaussons:   { n: 'Chaussons Lapin', r: 'R', ico: I('shirt'), d: 'Confortables et réparateurs.', m: { hp: 0.1 }, f: { regen: 0.02 } },
+    santiags:    { n: 'Santiags à Éperons', r: 'E', ico: I('shirt'), d: 'Des coups de pied précis.', m: { atk: 0.12, crit: 0.06 } },
+    bottesailees:{ n: 'Bottes Ailées', r: 'E', ico: I('shirt'), d: 'Légères comme une plume.', m: { spd: 0.15 }, f: { dodge: 0.08 } },
+    solerets:    { n: 'Solerets d\'Acier', r: 'L', ico: I('shield'), d: 'Ancrés dans le sol, imperturbables.', m: { def: 0.2 }, f: { dmgRed: 0.1 } },
+    septlieues:  { n: 'Bottes de Sept Lieues', r: 'L', ico: I('fast'), d: 'Toujours le premier à agir.', m: { spd: 0.22 }, f: { first: 0.4 } },
+    pantoufles:  { n: 'Pantoufles du Néant', r: 'M', ico: I('planet'), d: 'Marchent sur le vide.', m: { spd: 0.2, hp: 0.15 }, f: { dodge: 0.1 } },
+  });
+  Object.assign(RE, {
+    casque: ['tete', ['hat', 'helmet']], bandeau: ['tete', ['hat', 'headband']], lunrondes: ['tete', ['glasses', 'round']],
+    pirate: ['tete', ['hat', 'pirate']], cowboy: ['tete', ['hat', 'cowboy']], sorcier: ['tete', ['hat', 'wizard']], visiere: ['tete', ['glasses', 'visor']],
+    cravate: ['cou', ['acc', 'tie']], collier: ['cou', ['acc', 'collar']], medaille: ['cou', ['acc', 'medal']], chaineor: ['cou', ['acc', 'chain']],
+    epeebois: ['main', ['weapon', 'woodsword']], bouclierbois: ['main', ['weapon', 'woodshield']], dague: ['main', ['weapon', 'dagger']],
+    fiole: ['main', ['weapon', 'flask']], micro: ['main', ['weapon', 'mic']], baguette: ['main', ['weapon', 'wand']], baton: ['main', ['weapon', 'staff']],
+    hache: ['main', ['weapon', 'axe']], guitare: ['main', ['weapon', 'guitar']], grimoire: ['main', ['weapon', 'book']], trident: ['main', ['weapon', 'trident']],
+    griffes: ['main', ['weapon', 'claw']], eclair: ['main', ['weapon', 'lightning']], bouclieroyal: ['main', ['weapon', 'royalshield']],
+    bottes: ['pied', ['shoe', 'boot']], tongs: ['pied', ['shoe', 'sandal']], patins: ['pied', ['shoe', 'skate']], chaussons: ['pied', ['shoe', 'slipper']],
+    santiags: ['pied', ['shoe', 'cowboyboot']], bottesailees: ['pied', ['shoe', 'winged']], solerets: ['pied', ['shoe', 'armored']],
+    septlieues: ['pied', ['shoe', 'wingedgold']], pantoufles: ['pied', ['shoe', 'void']],
+  });
+  const FALLBACK = { tete: ['hat', 'beanie'], cou: ['acc', 'necklace'], main: ['weapon', 'wand'], pied: ['shoe', 'sneaker'] };
+  const SLOT_LEGACY = { tete: 'tete', cou: 'cou', corps: 'cou', charme: 'main' };
+  for (const k in G.ITEMS) {
+    const it = G.ITEMS[k], r = RE[k];
+    it.slot = r ? r[0] : (SLOT_LEGACY[it.slot] || 'main');
+    it.lk = r ? r[1] : FALLBACK[it.slot];
+  }
+  // illustration de chaque objet : le même dessin que celui porté par le Zob
+  for (const k in G.ITEMS) { G.ITEMS[k].ico = G.itemSVG(k) || G.ITEMS[k].ico; }
+  G.slotType = (pos) => (G.SLOTS[pos] && G.SLOTS[pos].type) || pos;
+  G.itemType = (it) => G.ITEMS[(it && it.id) || it].slot;
+
+  /* ---------- apparence : skin neutre + calques ---------- */
+  const WEAR = ['cape', 'bandana', 'briefs', 'chest'];
+  G.neutralLook = function (lk) {
+    const o = Object.assign({}, lk);
+    o.hat = 'none'; o.wpn = 'none'; delete o.acc;
+    o.ex = (lk.ex || []).filter(x => !WEAR.includes(x));
+    if (['glasses', 'shades', 'monocle'].includes(o.eyes)) o.eyes = 'round';
+    return o;
+  };
+  G.gearLook = function (e) {
+    const out = {}; if (!e || !e.items) return out;
+    for (const pos of G.SLOT_ORDER) {
+      const iid = e.items[pos]; if (!iid) continue;
+      const it = G.S.inv.find(i => i.iid === iid); if (!it || !G.ITEMS[it.id]) continue;
+      const [k, v] = G.ITEMS[it.id].lk; out[pos] = { k, v, id: it.id };
+    }
+    return out;
+  };
+
+  /* ---------- équiper / retirer / remplacer ---------- */
+  G.itemsOf = (e) => G.SLOT_ORDER.map(p => e.items && e.items[p]).filter(Boolean).map(iid => G.S.inv.find(i => i.iid === iid)).filter(Boolean);
+  G.posOf = (e, iid) => { if (!e || !e.items) return null; for (const p of G.SLOT_ORDER) if (e.items[p] === iid) return p; return null; };
+  G.itemOwner = function (iid) { for (const sid in G.S.coll) if (G.posOf(G.S.coll[sid], iid)) return sid; return null; };
+  G.equipTarget = null; // emplacement visé par le sélecteur d'équipement
+  G.freePos = function (e, type) {
+    const ps = G.ITYPE[type].pos;
+    return ps.find(p => !(e.items || {})[p]) || ps[0];
+  };
+  G.equip = function (sid, iid, pos) {
+    const it = G.S.inv.find(i => i.iid === iid); const e = G.S.coll[sid]; if (!it || !e) return false;
+    const type = G.itemType(it);
+    if (!pos && G.equipTarget && G.equipTarget.sid === sid && G.slotType(G.equipTarget.pos) === type) pos = G.equipTarget.pos;
+    if (!pos || G.slotType(pos) !== type) pos = G.freePos(e, type);
+    const own = G.itemOwner(iid); if (own) { const oe = G.S.coll[own]; const p0 = G.posOf(oe, iid); if (p0) delete oe.items[p0]; }
+    e.items = e.items || {}; e.items[pos] = iid; e.item = null;
+    G.equipTarget = null; G.stat('equips'); G.save();
+    return pos;
+  };
+  G.unequip = function (sid, posOrType) {
+    const e = G.S.coll[sid]; if (!e || !e.items) return;
+    if (G.SLOT_ORDER.includes(posOrType)) delete e.items[posOrType];
+    else { const ps = (G.ITYPE[posOrType] || {}).pos || []; const p = ps.find(x => e.items[x]); if (p) delete e.items[p]; }
+    G.save();
+  };
+  G.unequipItem = function (iid) { const sid = G.itemOwner(iid); if (!sid) return; delete G.S.coll[sid].items[G.posOf(G.S.coll[sid], iid)]; G.save(); };
+  G.compareGear = function (sid, iid, pos) {
+    const e = G.S.coll[sid], it = G.S.inv.find(i => i.iid === iid); if (!e || !it) return null;
+    const type = G.itemType(it);
+    if (!pos && G.equipTarget && G.equipTarget.sid === sid && G.slotType(G.equipTarget.pos) === type) pos = G.equipTarget.pos;
+    if (!pos || G.slotType(pos) !== type) pos = G.freePos(e, type);
+    const before = G.calcStats(sid, e, { global: G.globalMods(null) });
+    const items = Object.assign({}, e.items); for (const p in items) if (items[p] === iid) delete items[p];
+    items[pos] = iid;
+    const after = G.calcStats(sid, Object.assign({}, e, { items }), { global: G.globalMods(null) });
+    return { before, after, pos, dBP: G.power(after) - G.power(before) };
+  };
+
+  /* ---------- plafonds contre les combinaisons abusives ---------- */
+  G.FLAG_CAP = { lifesteal: 0.35, reflect: 0.5, cdr: 1, dmgRed: 0.4, pen: 0.5, regen: 0.1, startShield: 0.5, stunOnHit: 0.25, burnOnHit: 0.6, dodge: 0.4, first: 1, healBoost: 0.8, critDmg: 1.5, auraAtk: 0.2, startEnergy: 60, rampAtk: 0.06, echo: 0.3 };
+  G.ITEM_CAP = { hp: 2.5, atk: 2.5, def: 2.5, spd: 1.6, crit: 0.4 }; // multiplicateur max dû à l'équipement (crit : +40 points)
+  const _calc = G.calcStats;
+  G.calcStats = function (sid, e, ctx = {}) {
+    const full = _calc(sid, e, ctx);
+    if (e && e.items && Object.keys(e.items).length) {
+      const bare = _calc(sid, Object.assign({}, e, { items: {} }), ctx);
+      ['hp', 'atk', 'def', 'spd'].forEach(k => { if (bare[k] > 0 && full[k] / bare[k] > G.ITEM_CAP[k]) full[k] = Math.round(bare[k] * G.ITEM_CAP[k]); });
+      if (full.crit - bare.crit > G.ITEM_CAP.crit) full.crit = bare.crit + G.ITEM_CAP.crit;
+    }
+    for (const k in G.FLAG_CAP) if (full.f[k] > G.FLAG_CAP[k]) full.f[k] = G.FLAG_CAP[k];
+    return full;
+  };
+  const _fn = G.flagName;
+  G.flagName = function (k, v) {
+    const p = Math.round(v * 100);
+    return ({ pen: `Ignore ${p}% de la DÉF`, dmgRed: `-${p}% de dégâts subis`, healBoost: `+${p}% de soins et boucliers` })[k] || _fn(k, v);
+  };
+
+  /* ---------- migration : anciens emplacements (tête, cou, corps, accessoire) ---------- */
+  const _mig = G.migrate;
+  G.migrate = function () {
+    _mig();
+    const S = G.S;
+    if (!S.v6) {
+      for (const sid in S.coll) {
+        const e = S.coll[sid]; const old = Object.values(e.items || {}).filter(Boolean); e.items = {};
+        old.forEach(iid => { const it = S.inv.find(i => i.iid === iid); if (!it || !G.ITEMS[it.id]) return; const ps = G.ITYPE[G.itemType(it)].pos; const p = ps.find(x => !e.items[x]); if (p) e.items[p] = iid; });
+      }
+      S.v6 = 1;
+    }
+  };
+})(window.G);
+
+</script>
+  <script>
+/* =========================================================
+   SLIPLAND V6 — Boss quotidien à paliers : le Couillosaure
+   - un seul boss permanent, élément qui change chaque jour
+   - paliers sans limite (1, 2, 3...), progression jamais perdue
+   - 5 essais par jour, remise à zéro à 20 h (heure locale), calculée depuis la date
+   - les dégâts s'additionnent sur la journée (les PV du boss ne remontent qu'au reset)
+   - 4 tranches de récompenses (0-33 %, 33-66 %, 66-100 %, 100 % = victoire + coffre)
+   - comportement : actions A (coup + Brise-armure) et B (coup de rage) en alternance,
+     la rage monte à chaque tour joué ; Rétréci / Ralentissement / Étourdissement la freinent
+   ========================================================= */
+(function (G) {
+  'use strict';
+  const I = (n) => G.icon(n);
+
+  /* ---------- configuration (toutes les valeurs sont modifiables ici) ---------- */
+  G.DB6 = {
+    tries: 5,
+    resetHour: 20,
+    rageK: 0.12,        // +12 % de dégâts par tour joué (toutes ses attaques)
+    rageKB: 0.2,        // l'action B profite de +20 % par tour joué
+    lvl: (T) => Math.min(80, Math.round(3 + 2.5 * (T - 1))),
+    over: (T) => T > 32 ? 1 + 0.05 * (T - 32) : 1,                       // au-delà du niveau 80 : croissance linéaire
+    hpK: (T) => 45 * (1 + 0.11 * (T - 1)) * Math.pow(1 + 0.15 * (T - 1), 0.8), // PV : croissance polynomiale douce (environ +4 % par palier vers le palier 45)
+    atkK: (T) => 1.7 * (1 + 0.05 * (T - 1)) * Math.sqrt(1 + 0.06 * (T - 1)),  // attaque : croissance polynomiale douce
+    k: (T) => 1 + 0.12 * (T - 1),                                         // multiplicateur des récompenses
+    tranches: [
+      { n: 'Tranche 1', range: '0 à 33 %', rw: (k) => ({ jus: 900 * k, ore: 120 * k }), item: { chance: 0.08, rar: { C: 85, R: 15 } } },
+      { n: 'Tranche 2', range: '33 à 66 %', rw: (k) => ({ jus: 2200 * k, ore: 320 * k, cristal: 1 }), item: { chance: 0.25, rar: { C: 50, R: 42, E: 8 } } },
+      { n: 'Tranche 3', range: '66 à 100 %', rw: (k) => ({ jus: 4500 * k, ore: 700 * k, cristal: 2, eclat: 3 }), item: { chance: 0.6, rar: { R: 55, E: 38, L: 7 } } },
+      { n: 'Tranche 4', range: '100 % : victoire', rw: (k) => ({ jus: 7000 * k, ore: 1100 * k, cristal: 3, eclat: 6, gems: 40 }), item: { chance: 1, rar: { R: 45, E: 42, L: 13 } } },
+    ],
+    // coffre de palier : nombre d'objets et qualité qui montent doucement avec le palier
+    chest: (T) => ({
+      rolls: Math.min(5, 1 + Math.floor(T / 8)),
+      rar: { C: Math.max(0, 40 - 2 * T), R: 40, E: 15 + T, L: 3 + 0.6 * T, M: T >= 20 ? Math.min(8, 0.3 * (T - 19)) : 0 },
+      gland: Math.min(0.35, 0.04 + 0.01 * T),
+      egg: T % 5 === 0 ? 'egg_astral' : 'egg_mystere',
+    }),
+  };
+
+  /* ---------- le boss ---------- */
+  G.SKILLS.db6a = { n: 'Massue Velue', d: 'Frappe puissante sur une cible et Brise-armure (-35 % de DÉF) pendant 2 tours.', t: 'e', p: 1.25, st: [['faible', 2, 1]], a: 'melee' };
+  G.SKILLS.db6b = { n: 'Rage du Colosse', d: 'Coup très puissant, augmenté par toute la rage accumulée.', t: 'e', p: 1.7, rageX: 1, a: 'slam', fx: 'shock' };
+  G.BOSSES.db_couillo = {
+    n: 'Le Couillosaure', c: 'BERSERKER', t: 'CHAUD', hpM: 1, atkM: 1, daily: 1, mech: 'bogar',
+    lk: { h: 270, s: 55, l: 42, w: 1.6, len: 1.25, bs: 1.5, eyes: 'angry', mouth: 'toothy', hat: 'horns', wpn: 'axe', ex: ['spikes', 'aura'], hair: 3, pat: 'scales', brow: 'thick' },
+    sk: ['db6a', 'db6b'],
+    intro: 'Chaque jour je reviens. Chaque jour je suis plus fort. Et chaque coup que je donne fait plus mal que le précédent.',
+    phase: 'Tu sens la rage monter ?', phase3: 'PLUS RIEN NE M\'ARRÊTE !', death: 'Grr... Demain, je serai encore plus fort.',
+  };
+
+  /* ---------- temps : cycle de 20 h à 20 h ---------- */
+  G.now = () => Date.now() + (G._timeShift || 0);
+  G.db6CycleStart = function (t = G.now()) {
+    const d = new Date(t); const s = new Date(d.getFullYear(), d.getMonth(), d.getDate(), G.DB6.resetHour, 0, 0, 0);
+    if (d < s) s.setDate(s.getDate() - 1);
+    return s;
+  };
+  G.db6CycleKey = (t) => { const s = G.db6CycleStart(t); return s.getFullYear() + '-' + String(s.getMonth() + 1).padStart(2, '0') + '-' + String(s.getDate()).padStart(2, '0'); };
+  G.db6NextReset = (t = G.now()) => { const s = G.db6CycleStart(t); s.setDate(s.getDate() + 1); return s.getTime(); };
+  // élément du jour : change à chaque reset, parcourt les 5 éléments
+  G.db6Element = (t) => { const s = G.db6CycleStart(t); const idx = Math.floor(Date.UTC(s.getFullYear(), s.getMonth(), s.getDate()) / 86400000); return G.TYPE_ORDER[((idx % 5) + 5) % 5]; };
+
+  /* ---------- statistiques du boss selon le palier ---------- */
+  G.db6MaxHp = function (T) {
+    const u = G.makeEnemy('db_couillo', G.DB6.lvl(T), { boss: true });
+    return Math.round(u.maxhp * G.DB6.hpK(T) * G.DB6.over(T));
+  };
+  G.db6Boss = function (st) {
+    const T = st.tier, u = G.makeEnemy('db_couillo', G.DB6.lvl(T), { boss: true });
+    const o = G.DB6.over(T);
+    u.maxhp = G.db6MaxHp(T); u.hp = Math.max(1, st.hpLeft);
+    u.atk = Math.round(u.atk * o * G.DB6.atkK(T)); u.def = Math.round(u.def * Math.pow(o, 0.6));
+    u.type = G.db6Element(); u.mech = 'bogar'; u.altSkills = 1; u.noPhase = 1; u.rage = 0; u.f.tenace = 0;
+    u.name = 'Couillosaure · palier ' + T;
+    u.skills = ['db6a', 'db6b'].map(k => Object.assign({ id: k, cdLeft: 0, pw: 1 }, G.SKILLS[k]));
+    return u;
+  };
+
+  /* ---------- état et remise à zéro fiable ---------- */
+  G.dbState = function () {
+    let d = G.S.dboss;
+    const key = G.db6CycleKey();
+    if (!d || !d.v6) {
+      // ancienne sauvegarde : on part du palier 1, sans rien perdre d'autre
+      d = G.S.dboss = { v6: 1, tier: 1, cycle: key, chances: G.DB6.tries, hpLeft: 0, best: 0, done: 0, pending: null, wins: 0 };
+      d.hpLeft = G.db6MaxHp(1);
+    }
+    if (d.cycle !== key) {
+      // fin de journée : récompense des dégâts sur le palier en cours si elle n'a pas été donnée
+      const max = G.db6MaxHp(d.tier);
+      if (!d.done && d.hpLeft < max) d.pending = { tier: d.tier, removed: max - d.hpLeft, max };
+      Object.assign(d, { cycle: key, chances: G.DB6.tries, hpLeft: max, best: 0, done: 0 });
+      G.save();
+    }
+    return d;
+  };
+  G.dailyBoss = () => ({ id: 'couillo', n: 'Le Couillosaure', t: G.db6Element() });
+  G.DB_CHANCES = G.DB6.tries;
+  // tranche exacte en nombres entiers : 33 % et 66 % tombent toujours dans la tranche supérieure
+  G.db6Tranche = (removed, max) => removed >= max ? 4 : removed * 100 >= 66 * max ? 3 : removed * 100 >= 33 * max ? 2 : 1;
+  G.dbTier = (pct) => pct >= 1 ? 3 : pct >= 0.66 ? 2 : pct >= 0.33 ? 1 : 0; // ancienne échelle (classement)
+
+  function rollItem(rar) { const r = G.wpick(rar); const id = G.randomItemOfRarity(r); G.giveItem(id); return id; }
+  G.db6TrancheReward = function (tr, T) {
+    const D = G.DB6.tranches[tr - 1], k = G.DB6.k(T);
+    const res = {}; const raw = D.rw(k); for (const x in raw) res[x] = Math.round(raw[x]);
+    G.addRes(res);
+    const items = []; if (Math.random() < D.item.chance) items.push(rollItem(D.item.rar));
+    return { res, items, tranche: tr, n: D.n };
+  };
+  G.db6Chest = function (T) {
+    const C = G.DB6.chest(T), items = [], res = {};
+    for (let i = 0; i < C.rolls; i++) items.push(rollItem(C.rar));
+    if (Math.random() < C.gland) res.gland = 1;
+    res[C.egg] = 1;
+    G.addRes(res);
+    return { items, res };
+  };
+  G.dbClaimPending = function () {
+    const d = G.dbState(); const P = d.pending; if (!P) return null;
+    const tr = G.db6Tranche(P.removed, P.max);
+    const r = G.db6TrancheReward(tr, P.tier);
+    d.pending = null; G.save();
+    return Object.assign(r, { pct: P.removed / P.max, tier: P.tier });
+  };
+
+  /* ---------- un essai : appliqué après chaque combat ---------- */
+  G.db6Apply = function (removed) {
+    const d = G.dbState(), T = d.tier, max = G.db6MaxHp(T);
+    removed = Math.max(0, Math.min(Math.round(removed), d.hpLeft));
+    d.hpLeft -= removed; d.best = Math.max(d.best, removed);
+    const out = { tier: T, removed, total: max - d.hpLeft, max };
+    if (d.hpLeft <= 0) {
+      // victoire : récompense de tranche 4 + coffre du palier, puis palier suivant (PV pleins)
+      out.win = true;
+      out.reward = G.db6TrancheReward(4, T);
+      out.chest = G.db6Chest(T);
+      d.tier = T + 1; d.wins = (d.wins || 0) + 1; d.done = 0; d.best = 0;
+      d.hpLeft = G.db6MaxHp(d.tier);
+      G.stat('dbossWins'); G.stat('bosses'); G.statMax('dbTier', d.tier);
+    } else if (d.chances <= 0 && !d.done) {
+      // 5 essais utilisés sans le tuer : récompense selon les dégâts cumulés, palier conservé
+      d.done = 1;
+      out.reward = G.db6TrancheReward(G.db6Tranche(max - d.hpLeft, max), T);
+    }
+    G.statMax('dbBest', removed); G.save();
+    return out;
+  };
+
+  /* ---------- comportement en combat (appelé au début de chaque tour du boss) ---------- */
+  const _mech = G.dailyMech;
+  G.dailyMech = async function (u, api) {
+    if (u.mech !== 'bogar') return _mech(u, api);
+    u.mturn = (u.mturn || 0) + 1;
+    u.rage = u.mturn - 1;
+    const mult = 1 + G.DB6.rageK * u.rage;
+    let bar = u.el && u.el.querySelector('.u-rage');
+    if (u.el && !bar) { u.el.insertAdjacentHTML('beforeend', '<div class="u-rage"><i></i><b></b></div>'); bar = u.el.querySelector('.u-rage'); }
+    if (bar) { bar.querySelector('i').style.width = Math.min(100, u.rage * 8) + '%'; bar.querySelector('b').textContent = 'RAGE x' + mult.toFixed(2).replace('.', ','); bar.classList.toggle('hot', u.rage >= 6); }
+    const next = u.skills[(u.mturn - 1) % 2];
+    if (next.id === 'db6b') await api.banner(`${I('skull')} RAGE DU COLOSSE ${I('skull')}<small>Dégâts x${(1 + G.DB6.rageKB * u.rage).toFixed(2).replace('.', ',')} · Rétréci, Ralentissement ou Étourdissement le freinent</small>`, 'charge-warn');
+    else api.log(`${I('warning')} <b>Le Couillosaure</b> lève sa massue : <b>Massue Velue</b> (Brise-armure). Rage : x${mult.toFixed(2).replace('.', ',')}`);
   };
 })(window.G);
 
@@ -8845,6 +9527,188 @@ window.G.dailyPopup = function () { return Promise.resolve(window.G.daily30Scree
 </script>
   <script>
 /* =========================================================
+   SLIPLAND V6 — Interface : écran d'équipement (Zob et 6 emplacements)
+   ========================================================= */
+(function (G) {
+  'use strict';
+  const esc = G.esc;
+  const back = (el, fn) => { const b = G.$('[data-close]', el); if (b) b.onclick = () => { G.sfx('click'); (fn || G.home)(); }; };
+  const cur = () => [...document.querySelectorAll('#screen > .screen')].pop() || document;
+  const LAYOUT = { tete: 'l1', cou: 'r1', mg: 'l2', md: 'r2', pg: 'l3', pd: 'r3' };
+
+  G.gearScreen = function (sid, back, flash) {
+    const e = G.S.coll[sid]; if (!e) return (back || G.home)();
+    const st = G.calcStats(sid, e, { global: G.globalMods(null) });
+    const sets = G.setCounts ? G.setCounts(e) : {};
+    const slotBtn = (pos) => {
+      const S = G.SLOTS[pos], iid = e.items && e.items[pos], it = iid && G.S.inv.find(i => i.iid === iid);
+      if (!it) return `<button class="gd-slot empty ${LAYOUT[pos]}" data-pos="${pos}"><span class="gd-ico">${S.ico}</span><b>${S.n}</b><small>Vide</small></button>`;
+      const I = G.ITEMS[it.id], r = G.itR ? G.itR(it) : I.r;
+      return `<button class="gd-slot r-${r} ${LAYOUT[pos]} ${flash === pos ? 'pop' : ''}" data-pos="${pos}"><span class="gd-art">${I.ico}</span><b>${S.n}</b><small>${esc(I.n)} · Niv${(it.lv || 0) + 1}</small></button>`;
+    };
+    const setTxt = Object.entries(sets).filter(([k, n]) => n >= 2 && G.SETS && G.SETS[k]).map(([k, n]) => `<span class="gd-set">${esc(G.SETS[k].n)} x${n}</span>`).join('');
+    const el = G.page('gear6', `
+      <div class="v3head"><h1>ÉQUIPEMENT</h1></div>
+      <div class="gd-name">${esc(G.formName(sid, e.stage).toUpperCase())} · Niv${e.lvl}</div>
+      <div class="gd-doll">
+        <div class="gd-spr ${flash ? 'equip-pop' : ''}">${G.speciesSVG(sid, e.stage, { shiny: e.shiny })}</div>
+        ${G.SLOT_ORDER.map(slotBtn).join('')}
+      </div>
+      <div class="gd-stats">
+        <div><x-i class=ic-heart></x-i><b>${G.fmt(st.hp)}</b><small>PV</small></div>
+        <div><x-i class=ic-sword></x-i><b>${G.fmt(st.atk)}</b><small>ATQ</small></div>
+        <div><x-i class=ic-shield></x-i><b>${G.fmt(st.def)}</b><small>DÉF</small></div>
+        <div><x-i class=ic-fast></x-i><b>${G.fmt(st.spd)}</b><small>VIT</small></div>
+        <div><x-i class=ic-target></x-i><b>${Math.round(st.crit * 100)}%</b><small>CRIT</small></div>
+      </div>
+      ${setTxt ? `<div class="gd-sets">${setTxt}</div>` : ''}
+      <div class="gd-btns"><button class="v3btn blue" id="gdAuto">Équiper le meilleur</button><button class="v3btn grey" id="gdNone">Tout retirer</button></div>
+      ${G.closeBtn()}`, null);
+    G.$('[data-close]', el).onclick = () => { G.sfx('click'); (back || G.home)(); };
+    const again = (p) => G.gearScreen(sid, back, p);
+    G.$$('.gd-slot', el).forEach(b => b.onclick = () => {
+      G.sfx('click'); const pos = b.dataset.pos, iid = e.items && e.items[pos];
+      G.equipTarget = { sid, pos };
+      if (iid) G.itemInfo(iid, () => again(pos), sid); else G.gearPicker(sid, pos, () => again(pos));
+    });
+    G.$('#gdNone', el).onclick = () => { e.items = {}; G.save(); G.sfx('click'); again(); };
+    G.$('#gdAuto', el).onclick = () => {
+      // pour chaque emplacement, l'objet libre qui augmente le plus la puissance
+      let n = 0;
+      for (const pos of G.SLOT_ORDER) {
+        const type = G.slotType(pos);
+        const cand = G.S.inv.filter(i => G.ITEMS[i.id].slot === type && (!G.itemOwner(i.iid) || G.itemOwner(i.iid) === sid) && G.posOf(e, i.iid) !== (pos === 'mg' ? 'md' : pos === 'md' ? 'mg' : pos === 'pg' ? 'pd' : pos === 'pd' ? 'pg' : '-'));
+        let best = null, bd = 0;
+        cand.forEach(i => { const c = G.compareGear(sid, i.iid, pos); if (c && c.dBP > bd) { bd = c.dBP; best = i; } });
+        if (best) { G.equip(sid, best.iid, pos); n++; }
+      }
+      G.sfx(n ? 'coin' : 'click'); G.toast(n ? `${n} emplacement${n > 1 ? 's' : ''} amélioré${n > 1 ? 's' : ''}` : 'Déjà le meilleur équipement disponible'); again();
+    };
+  };
+
+  // la fiche du Zob ouvre l'écran d'équipement
+  const _cs = G.creatureScreen;
+  G.creatureScreen = function (sid, back) {
+    _cs(sid, back);
+    const gear = G.$('.c3-gear');
+    if (gear && !G.$('#cGear6')) {
+      gear.insertAdjacentHTML('beforeend', `<button class="gslot gd-open" id="cGear6"><span class="gs-ico">${G.icon('person')}</span><i>ÉQUIPER</i></button>`);
+      G.$('#cGear6').onclick = () => { G.sfx('click'); G.gearScreen(sid, () => G.creatureScreen(sid, back)); };
+    }
+  };
+
+  /* ================== BOSS QUOTIDIEN À PALIERS ================== */
+  const pctTxt = (removed, max) => (Math.floor(removed / max * 1000) / 10).toString().replace('.', ',') + ' %';
+  G.dailyBossScreen = function () {
+    const d = G.dbState(), T = d.tier, el0 = G.db6Element(), TY = G.TYPES[el0];
+    const max = G.db6MaxHp(T), removed = max - d.hpLeft, tr = G.db6Tranche(removed, max);
+    const k = G.DB6.k(T);
+    const trCard = (i) => { const D = G.DB6.tranches[i]; const raw = D.rw(k); const rw = {}; for (const x in raw) rw[x] = Math.round(raw[x]); return `<div class="d6-tr ${tr === i + 1 ? 'cur' : tr > i + 1 ? 'past' : ''}"><b>${D.n}</b><small>${D.range}</small><div class="rw-mats">${G.rewardChips(rw)}</div><em>${i === 3 ? 'Coffre du palier ' + T : 'Équipement : ' + Math.round(D.item.chance * 100) + ' %'}</em></div>`; };
+    const el = G.page('dboss6', `
+      <div class="v3head"><h1>BOSS QUOTIDIEN</h1></div>
+      <div class="v3scroll">
+        <div class="d6-top">
+          <div class="d6-el" style="--c:${TY.col}"><small>ÉLÉMENT DU JOUR</small><span>${TY.ico}</span><b>${TY.n}</b><i>Bat-le avec : ${G.TYPES[G.weakTo(el0)].ico} ${G.TYPES[G.weakTo(el0)].n}</i></div>
+          <div class="d6-spr">${G.speciesSVG('db_couillo', 0, { boss: true })}</div>
+          <div class="d6-tier"><small>PALIER</small><b>${T}</b></div>
+        </div>
+        <div class="d6-name">LE COUILLOSAURE</div>
+        <div class="d6-hp"><div class="d6-hpbar"><i style="width:${d.hpLeft / max * 100}%"></i><s style="left:33%"></s><s style="left:66%"></s></div><span>${G.fmt(d.hpLeft)} / ${G.fmt(max)} PV · dégâts du jour ${pctTxt(removed, max)}</span></div>
+        <div class="d6-info">
+          <div><small>ESSAIS</small><b>${'<i class="pip on"></i>'.repeat(d.chances)}${'<i class="pip"></i>'.repeat(Math.max(0, G.DB6.tries - d.chances))}</b><em>${d.chances}/${G.DB6.tries}</em></div>
+          <div><small>RESET À 20 H DANS</small><b id="d6T">--:--:--</b></div>
+          <div><small>MEILLEUR ESSAI</small><b>${G.fmt(d.best)}</b><em>dégâts</em></div>
+        </div>
+        <div class="d6-mech"><b>${G.icon('skull')} COMPORTEMENT</b><p>Il alterne <b>Massue Velue</b> (coup + Brise-armure) et <b>Rage du Colosse</b> (coup très puissant). Chaque tour joué ajoute de la <b>rage</b> : +12 % de dégâts par tour, +20 % pour la Rage du Colosse. <b>Rétréci</b> réduit son attaque, <b>Ralentissement</b> lui fait jouer moins de tours, <b>Étourdissement</b> lui fait sauter un tour sans gagner de rage.</p></div>
+        <div class="gf-sec">RÉCOMPENSES DU PALIER ${T}</div>
+        <div class="d6-trs">${[0, 1, 2, 3].map(trCard).join('')}</div>
+        <p class="v3hint">Les dégâts de tous tes essais s'additionnent. Tue-le pour ouvrir le coffre et passer au palier ${T + 1}. Sinon, après tes 5 essais, tu reçois la récompense de ta tranche et tu gardes ton palier. Ses PV reviennent à 20 h.</p>
+        <div style="height:110px"></div>
+      </div>
+      <div class="gf-btns"><button class="v3btn red big" id="dbGo" ${d.chances > 0 ? '' : 'disabled'}>${d.chances > 0 ? 'DÉFIER' : 'REVIENS À 20 H'}</button></div>${G.closeBtn()}`, null);
+    back(el);
+    G.tick(() => { const t = G.$('#d6T'); if (t) t.textContent = G.hms(G.db6NextReset() - G.now()); if (G.db6CycleKey() !== d.cycle && G.$('.dboss6')) G.dailyBossScreen(); });
+    const go = G.$('#dbGo', el); if (go) go.onclick = () => {
+      if (G.dbState().chances <= 0) return;
+      G.teamPick({ mode: 'daily', back: G.dailyBossScreen, foes: [G.foeInfo(G.db6Boss(G.dbState()))], onBattle: async (sids) => {
+        const st = G.dbState(); if (st.chances <= 0) { G.dailyBossScreen(); return; }
+        st.chances--; G.stat('dbossTries'); G.addBP(10); G.save();
+        const boss = G.db6Boss(st);
+        const hp0 = boss.hp;
+        const res = await G.sideBattle(sids, [boss], { kind: 'boss', biome: 4, daily: 1, title: 'Boss quotidien' });
+        sids.forEach(s => { G.S.coll[s].dbk = (G.S.coll[s].dbk || 0) + 1; });
+        const out = G.db6Apply(hp0 - Math.max(0, boss.hp));
+        await G.db6ResultPopup(out);
+        G.dailyBossScreen();
+      } });
+    };
+  };
+  G.db6ResultPopup = async function (out) {
+    const tr = out.win ? 4 : G.db6Tranche(out.total, out.max);
+    const rwHTML = (r) => r ? `<p class="center"><b>${r.n}</b></p><div class="rw-mats">${G.rewardChips(r.res)}</div>${r.items.map(i => G.itemRow(i)).join('')}` : '';
+    if (out.win) {
+      G.sfx('rare'); G.fx.confetti(160);
+      await G.choose(`${G.icon('trophy')} PALIER ${out.tier} TERMINÉ !`, `<div class="center d6-win"><div class="d6-chest"><div class="chest3 full open"><i></i></div></div><p>Tu as abattu le Couillosaure !</p>${rwHTML(out.reward)}<p class="center"><b>Coffre du palier ${out.tier}</b></p><div class="rw-mats">${G.rewardChips(out.chest.res)}</div>${out.chest.items.map(i => G.itemRow(i)).join('')}<p class="center">Prochain palier : <b>${out.tier + 1}</b></p></div>`, ['Continuer']);
+    } else {
+      G.sfx(out.removed > 0 ? 'win' : 'lose');
+      await G.choose(`${G.icon('chart')} Résultat de l'essai`, `<div class="center"><p class="big">${G.fmt(out.removed)} dégâts</p><div class="d6-hpbar"><i style="width:${(1 - out.total / out.max) * 100}%"></i><s style="left:33%"></s><s style="left:66%"></s></div><p>Total du jour : <b>${pctTxt(out.total, out.max)}</b> · ${G.DB6.tranches[tr - 1].n}</p>${out.reward ? '<p class="center">Plus d\'essais aujourd\'hui : récompense de ta tranche.</p>' + rwHTML(out.reward) : '<p class="muted small">Récompense de tranche à la fin de tes essais (ou au reset de 20 h).</p>'}</div>`, ['OK']);
+    }
+    G.updatePills && G.updatePills();
+  };
+
+  /* ================== SAISIE DE TEXTE INTÉGRÉE ================== */
+  G.askText = function (title, val) {
+    let v = val || '';
+    return G.choose(esc(title), `<input id="askT" class="ask-in" maxlength="20" autocomplete="off" value="${esc(v)}">`, ['Valider', 'Annuler'], (box) => {
+      const i = G.$('#askT', box); i.oninput = () => { v = i.value; }; setTimeout(() => { try { i.focus(); i.select(); } catch (e) { } }, 60);
+      i.onkeydown = (e) => { if (e.key === 'Enter') { v = i.value; const b0 = box.parentElement.querySelector('.modal-f .btn'); if (b0) b0.click(); } };
+    }).then(k => k === 0 ? v : null);
+  };
+
+  /* ================== TUILES D'INFORMATION : aucun bouton sans réponse ================== */
+  const _d30 = G.daily30Screen;
+  G.daily30Screen = function () {
+    _d30.apply(this, arguments);
+    G.$$('.d30:not(.today)', cur()).forEach(b => { if (!b.onclick) b.onclick = () => { G.sfx('click'); const i = +b.dataset.i; G.toast(b.classList.contains('got') ? `Jour ${i + 1} : déjà récupéré` : `Jour ${i + 1} : reviens ce jour-là pour le récupérer`); }; });
+  };
+  const _fl = G.floorsScreen;
+  G.floorsScreen = function () {
+    _fl.apply(this, arguments);
+    G.$$('.flr', cur()).forEach((b, i) => { if (!b.classList.contains('can') && !b.onclick) b.onclick = () => { G.sfx('click'); const m = G.FLOOR_MS[i]; G.toast(b.classList.contains('got') ? 'Récompense déjà récupérée' : `Franchis ${m ? m.f : ''} étages en expédition pour la débloquer`); }; });
+  };
+  const _evb = G.eventBossScreen;
+  G.eventBossScreen = function () {
+    _evb.apply(this, arguments);
+    const loot = G.evLoot ? G.evLoot() : [];
+    G.$$('.ev-items .evi', cur()).forEach((b, i) => { b.style.cursor = 'pointer'; b.onclick = () => { const id = loot[i]; if (id) G.alert(G.ITEMS[id].ico + ' ' + esc(G.ITEMS[id].n), G.itemRow(id)); }; });
+  };
+
+  /* ================== DOUBLONS : un seul écran par fonctionnalité ================== */
+  G.dexScreen = () => G.dex3();
+  G.bagScreen = () => G.bagGrid();
+  G.gachaScreen = () => G.hatchScreen();
+  G.questScreen = () => G.dailyQuests3();
+  G.rankScreen = () => G.leaderScreen();
+  G.prepScreen = () => G.teamPick({ mode: 'run' });
+  G.itemPicker = (sid, done) => G.gearScreen(sid, done);
+
+  /* ================== AMBIANCE : particules lumineuses lentes derrière chaque écran ================== */
+  const _page = G.page;
+  G.page = function (cls, inner, nav) {
+    const el = _page(cls, inner, nav);
+    const H = document.documentElement;
+    if (!H.classList.contains('reduce-motion') && !H.classList.contains('lowfx') && !/\b(team3|cre3|dq3|dex3|set3)\b/.test(cls)) {
+      const d = document.createElement('div'); d.className = 'fx6-dust';
+      d.innerHTML = Array.from({ length: 10 }, (_, i) => `<i style="left:${(i * 37 + 11) % 100}%;bottom:-10px;animation-delay:${-(i * 1.7).toFixed(1)}s;animation-duration:${12 + (i % 4) * 3}s;transform:scale(${0.6 + (i % 3) * 0.3})"></i>`).join('');
+      el.prepend(d);
+    }
+    return el;
+  };
+})(window.G);
+
+</script>
+  <script>
+/* =========================================================
    SLIPLAND — Application installable (PWA), mobile, sauvegarde persistante
    ========================================================= */
 (function (G) {
@@ -8927,6 +9791,7 @@ window.G.dailyPopup = function () { return Promise.resolve(window.G.daily30Scree
     G.checkAch();
     document.documentElement.style.setProperty('--spd', G.speedMul);
     document.documentElement.classList.toggle('lowfx', G.S.settings.fx === 0);
+    document.documentElement.classList.toggle('reduce-motion', !!G.S.settings.reduce);
     // débloque l'audio au premier contact
     const unlock = () => { G.sfx('click'); window.removeEventListener('pointerdown', unlock); };
     window.addEventListener('pointerdown', unlock);
