@@ -1,6 +1,6 @@
 /* Service worker de Slipland : chargement instantané et jeu hors ligne.
    Changer VERSION à chaque mise à jour pour forcer le rafraîchissement du cache. */
-const VERSION = 'slipland-v9';
+const VERSION = 'slipland-v10';
 const APP = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(APP)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
